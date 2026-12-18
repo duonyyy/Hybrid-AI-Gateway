@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: .github/workflows/release.yml
+# Milestone: M8
+# Owner: M8-T01
+#
+# Purpose / responsibilities:
+# Build and publish reviewed immutable release artifacts.
+#
+# Boundaries / invariants:
+# Do not activate production or bypass security and approval gates.
+#
+# Dependency boundary:
+# Approved toolchain, runtime configuration and deployment/CI contracts; no bypass of activation or security gates.
+#
+# Verification expectations:
+# Verify artifact provenance, permissions and failure behavior.
+#
+# Task requirement context: GW-M8-T01-R01
+# Task prerequisites: M5-T03
+# References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T01-DEPLOYMENT/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

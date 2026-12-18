@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/identity/auth_test.go
+// Milestone: M2
+// Owner: M2-T01
+//
+// Purpose / responsibilities:
+// Verify auth.go: authenticate keys and derive scoped authorization context.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Constant-time verification, revocation and no raw key logging. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Scoped tenant context, cryptographic verification and persistence; no routing or provider dispatch.
+//
+// Verification expectations:
+// Test invalid/revoked keys and cross-tenant access.
+//
+// Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+// Task prerequisites: M0-T04
+// References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

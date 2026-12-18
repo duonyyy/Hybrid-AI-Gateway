@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00002_app_schema_usage.sql
+-- Milestone: M0
+-- Owner: M0-T02
+--
+-- Purpose / responsibilities:
+-- Apply reviewed app schema usage privileges without granting ownership.
+--
+-- Boundaries / invariants:
+-- Do not rewrite existing migration history or grant bypass privileges.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test app access and forbidden DDL with real PostgreSQL.
+--
+-- Task requirement context: GW-M0-T02-R01, GW-M0-T02-R02, GW-M0-T02-R03
+-- Task prerequisites: M0-T01
+-- References: tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/reliability/backoff.go
+// Milestone: M4
+// Owner: M4-T02
+//
+// Purpose / responsibilities:
+// Calculate bounded retry delays with jitter within remaining deadline.
+//
+// Boundaries / invariants:
+// No sleep without cancellation or unbounded retry policy.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test caps, deterministic jitter and retry-after handling.
+//
+// Task requirement context: GW-M4-T02-R01, GW-M4-T02-R02
+// Task prerequisites: M3-T02, M4-T01
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/identity/store.go
+// Milestone: M2
+// Owner: M2-T01
+//
+// Purpose / responsibilities:
+// Persist scoped key metadata, verifier and revocation state.
+//
+// Boundaries / invariants:
+// No plaintext keys or unscoped reads.
+//
+// Dependency boundary:
+// Scoped tenant context, cryptographic verification and persistence; no routing or provider dispatch.
+//
+// Verification expectations:
+// Test RLS, ownership and concurrent rotation.
+//
+// Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+// Task prerequisites: M0-T04
+// References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

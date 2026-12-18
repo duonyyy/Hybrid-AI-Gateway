@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/routing/strategy/direct.go
+// Milestone: M3
+// Owner: M3-T02
+//
+// Purpose / responsibilities:
+// Select the explicitly requested eligible logical model or approved alias.
+//
+// Boundaries / invariants:
+// No unregistered model or policy override.
+//
+// Dependency boundary:
+// Read-only catalog/governance snapshots, eligible candidates, balancing contracts and approved advisory features; no provider or billing persistence.
+//
+// Verification expectations:
+// Test unknown model, alias and denied candidate.
+//
+// Task requirement context: GW-M3-T02-R01, GW-M3-T02-R02
+// Task prerequisites: M3-T01, M1-T03
+// References: tasks/M3-HYBRID-ROUTING/M3-T02-ROUTING-PLAN/TASK.md, docs/ROUTING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

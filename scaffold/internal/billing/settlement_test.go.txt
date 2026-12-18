@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/billing/settlement_test.go
+// Milestone: M5
+// Owner: M5-T02
+//
+// Purpose / responsibilities:
+// Verify settlement.go: derive idempotent settlement from verified usage, pricing and reservation state.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Unknown is not zero; only release funds when justified; no client-context dependency. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// PostgreSQL persistence, immutable pricing and attempt/usage contracts; no provider inference or execution implementation import cycle.
+//
+// Verification expectations:
+// Test missing usage, overage, duplicate and safe release.
+//
+// Task requirement context: GW-M5-T02-R01, GW-M5-T02-R02
+// Task prerequisites: M5-T01
+// References: tasks/M5-USAGE-BILLING/M5-T02-SETTLEMENT-AND-RECOVERY/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

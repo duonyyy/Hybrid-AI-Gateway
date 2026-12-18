@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/catalog/endpoints.sql
+-- Milestone: M2
+-- Owner: M2-T02
+--
+-- Purpose / responsibilities:
+-- Define registered endpoint and model-version resolution queries.
+--
+-- Boundaries / invariants:
+-- No secret exposure or caller-provided URL substitution.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test scoped lookup and historical identity.
+--
+-- Task requirement context: GW-M2-T02-R01, GW-M2-T02-R02
+-- Task prerequisites: M1-T01, M2-T01
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

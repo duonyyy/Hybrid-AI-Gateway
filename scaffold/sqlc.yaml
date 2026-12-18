@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: sqlc.yaml
+# Milestone: M2
+# Owner: M2-T01
+#
+# Purpose / responsibilities:
+# Configure generation from approved schemas and queries when required.
+#
+# Boundaries / invariants:
+# Do not generate from future empty migrations or hand-edit generated code.
+#
+# Dependency boundary:
+# Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+#
+# Verification expectations:
+# Run sqlc validation/generation against active schema.
+#
+# Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+# Task prerequisites: M0-T04
+# References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

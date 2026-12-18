@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: cmd/migrate/main.go
+// Milestone: M0
+// Owner: M0-T02
+//
+// Purpose / responsibilities:
+// Run explicit Goose migration commands with dedicated credentials and lock lifecycle.
+//
+// Boundaries / invariants:
+// Do not run migrations as app role or silently ignore lock errors.
+//
+// Dependency boundary:
+// Owning composition/lifecycle contracts; keep executable entry point thin.
+//
+// Verification expectations:
+// Test concurrent migrations and up/down/up with real PostgreSQL.
+//
+// Task requirement context: GW-M0-T02-R01, GW-M0-T02-R02, GW-M0-T02-R03
+// Task prerequisites: M0-T01
+// References: tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

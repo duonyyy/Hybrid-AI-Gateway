@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/routing/semantic_test.go
+// Milestone: M7
+// Owner: M7-T02
+//
+// Purpose / responsibilities:
+// Verify semantic.go: integrate permitted advisory semantic features into routing with deterministic fallback.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Do not transmit prompts without policy or replace hard authorization. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Read-only catalog/governance snapshots, eligible candidates, balancing contracts and approved advisory features; no provider or billing persistence.
+//
+// Verification expectations:
+// Test deadline, unsupported version, missing confidence and privacy.
+//
+// Task requirement context: GW-M7-T02-R01
+// Task prerequisites: M7-T01
+// References: tasks/M7-SEMANTIC-ROUTING/M7-T02-ADAPTIVE-ROUTING/TASK.md, docs/ROUTING_DESIGN.md, docs/SECURITY_MODEL.md, docs/EVALUATION_PROTOCOL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/identity/tenants.sql
+-- Milestone: M2
+-- Owner: M2-T01
+--
+-- Purpose / responsibilities:
+-- Define scoped tenant reads and lifecycle mutations.
+--
+-- Boundaries / invariants:
+-- No broad access from missing authorization context.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test ownership and isolation.
+--
+-- Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+-- Task prerequisites: M0-T04
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

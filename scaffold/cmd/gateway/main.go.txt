@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: cmd/gateway/main.go
+// Milestone: M0
+// Owner: M0-T01
+//
+// Purpose / responsibilities:
+// Provide minimal gateway process entry point and signal-driven exit.
+//
+// Boundaries / invariants:
+// Delegate dependency wiring to app; no domain logic or global mutable state.
+//
+// Dependency boundary:
+// Owning composition/lifecycle contracts; keep executable entry point thin.
+//
+// Verification expectations:
+// Run startup, bind collision, signal and exit-status smoke tests.
+//
+// Task requirement context: GW-M0-T01-R01, GW-M0-T01-R02, GW-M0-T01-R03
+// Task prerequisites: See task/architecture authority.
+// References: tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00220_routing_audit.sql
+-- Milestone: M2
+-- Owner: M2-T03
+--
+-- Purpose / responsibilities:
+-- Create immutable policy versions, publication and audit persistence.
+--
+-- Boundaries / invariants:
+-- No cross-tenant writes or mutable historical audit events.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test publish rollback, RLS and concurrency.
+--
+-- Task requirement context: GW-M2-T03-R01, GW-M2-T03-R02
+-- Task prerequisites: M2-T01, M2-T02
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

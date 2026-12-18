@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/app/inference.go
+// Milestone: M5
+// Owner: M5-T03
+//
+// Purpose / responsibilities:
+// Wire approved MVP inference modules and accounting adapters at composition root.
+//
+// Boundaries / invariants:
+// No duplicated retry policy or production activation before M8.
+//
+// Dependency boundary:
+// Composition root may wire feature packages and platform resources; feature packages must not depend on app.
+//
+// Verification expectations:
+// Test complete request path and disabled production dispatch.
+//
+// Task requirement context: GW-M5-T03-R01, GW-M5-T03-R02
+// Task prerequisites: M5-T02, M1-T03, M2-T03, M3-T02, M4-T02
+// References: tasks/M5-USAGE-BILLING/M5-T03-MVP-INTEGRATION/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

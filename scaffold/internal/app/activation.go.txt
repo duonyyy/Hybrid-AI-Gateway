@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/app/activation.go
+// Milestone: M8
+// Owner: M8-T02
+//
+// Purpose / responsibilities:
+// Enforce explicit production enablement based on approved evidence and configuration.
+//
+// Boundaries / invariants:
+// Never bypass auth, billing or operational gates.
+//
+// Dependency boundary:
+// Composition root may wire feature packages and platform resources; feature packages must not depend on app.
+//
+// Verification expectations:
+// Test missing gates, invalid config and disabled optional capabilities.
+//
+// Task requirement context: GW-M8-T02-R01, GW-M8-T02-R02
+// Task prerequisites: M8-T01
+// References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

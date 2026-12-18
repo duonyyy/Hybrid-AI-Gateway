@@ -1,0 +1,482 @@
+[
+  {
+    "planned_path": "cmd/migrate/main.go",
+    "specification_path": "scaffold/cmd/migrate/main.go.txt"
+  },
+  {
+    "planned_path": "cmd/healthcheck/main.go",
+    "specification_path": "scaffold/cmd/healthcheck/main.go.txt"
+  },
+  {
+    "planned_path": "cmd/gateway/main.go",
+    "specification_path": "scaffold/cmd/gateway/main.go.txt"
+  },
+  {
+    "planned_path": "cmd/worker/main.go",
+    "specification_path": "scaffold/cmd/worker/main.go.txt"
+  },
+  {
+    "planned_path": "tests/integration/dependencies_test.go",
+    "specification_path": "scaffold/tests/integration/dependencies_test.go.txt"
+  },
+  {
+    "planned_path": "tests/contract/gpu/balancer_test.go",
+    "specification_path": "scaffold/tests/contract/gpu/balancer_test.go.txt"
+  },
+  {
+    "planned_path": "tests/chaos/production/failover_test.go",
+    "specification_path": "scaffold/tests/chaos/production/failover_test.go.txt"
+  },
+  {
+    "planned_path": "tests/chaos/production/recovery_test.go",
+    "specification_path": "scaffold/tests/chaos/production/recovery_test.go.txt"
+  },
+  {
+    "planned_path": "tests/chaos/production/rollout_test.go",
+    "specification_path": "scaffold/tests/chaos/production/rollout_test.go.txt"
+  },
+  {
+    "planned_path": "tests/e2e/mvp/billing_test.go",
+    "specification_path": "scaffold/tests/e2e/mvp/billing_test.go.txt"
+  },
+  {
+    "planned_path": "tests/e2e/mvp/governance_test.go",
+    "specification_path": "scaffold/tests/e2e/mvp/governance_test.go.txt"
+  },
+  {
+    "planned_path": "tests/e2e/mvp/inference_test.go",
+    "specification_path": "scaffold/tests/e2e/mvp/inference_test.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/authorize.go",
+    "specification_path": "scaffold/internal/governance/authorize.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/publication_test.go",
+    "specification_path": "scaffold/internal/governance/publication_test.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/store.go",
+    "specification_path": "scaffold/internal/governance/store.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/publication.go",
+    "specification_path": "scaffold/internal/governance/publication.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/handler.go",
+    "specification_path": "scaffold/internal/governance/handler.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/policy.go",
+    "specification_path": "scaffold/internal/governance/policy.go.txt"
+  },
+  {
+    "planned_path": "internal/governance/policy_test.go",
+    "specification_path": "scaffold/internal/governance/policy_test.go.txt"
+  },
+  {
+    "planned_path": "internal/balancing/balancer.go",
+    "specification_path": "scaffold/internal/balancing/balancer.go.txt"
+  },
+  {
+    "planned_path": "internal/balancing/least_inflight.go",
+    "specification_path": "scaffold/internal/balancing/least_inflight.go.txt"
+  },
+  {
+    "planned_path": "internal/balancing/balancer_test.go",
+    "specification_path": "scaffold/internal/balancing/balancer_test.go.txt"
+  },
+  {
+    "planned_path": "internal/balancing/gpu_aware.go",
+    "specification_path": "scaffold/internal/balancing/gpu_aware.go.txt"
+  },
+  {
+    "planned_path": "internal/balancing/weighted.go",
+    "specification_path": "scaffold/internal/balancing/weighted.go.txt"
+  },
+  {
+    "planned_path": "internal/ratelimit/limiter_test.go",
+    "specification_path": "scaffold/internal/ratelimit/limiter_test.go.txt"
+  },
+  {
+    "planned_path": "internal/ratelimit/limiter.go",
+    "specification_path": "scaffold/internal/ratelimit/limiter.go.txt"
+  },
+  {
+    "planned_path": "internal/ratelimit/redis.go",
+    "specification_path": "scaffold/internal/ratelimit/redis.go.txt"
+  },
+  {
+    "planned_path": "internal/configuration/snapshot.go",
+    "specification_path": "scaffold/internal/configuration/snapshot.go.txt"
+  },
+  {
+    "planned_path": "internal/configuration/snapshot_test.go",
+    "specification_path": "scaffold/internal/configuration/snapshot_test.go.txt"
+  },
+  {
+    "planned_path": "internal/admission/controller.go",
+    "specification_path": "scaffold/internal/admission/controller.go.txt"
+  },
+  {
+    "planned_path": "internal/admission/queue.go",
+    "specification_path": "scaffold/internal/admission/queue.go.txt"
+  },
+  {
+    "planned_path": "internal/admission/lease_test.go",
+    "specification_path": "scaffold/internal/admission/lease_test.go.txt"
+  },
+  {
+    "planned_path": "internal/admission/controller_test.go",
+    "specification_path": "scaffold/internal/admission/controller_test.go.txt"
+  },
+  {
+    "planned_path": "internal/admission/lease.go",
+    "specification_path": "scaffold/internal/admission/lease.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/executor_test.go",
+    "specification_path": "scaffold/internal/execution/executor_test.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/timeout.go",
+    "specification_path": "scaffold/internal/execution/timeout.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/retry.go",
+    "specification_path": "scaffold/internal/execution/retry.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/retry_test.go",
+    "specification_path": "scaffold/internal/execution/retry_test.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/contracts.go",
+    "specification_path": "scaffold/internal/execution/contracts.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/executor.go",
+    "specification_path": "scaffold/internal/execution/executor.go.txt"
+  },
+  {
+    "planned_path": "internal/execution/attempt.go",
+    "specification_path": "scaffold/internal/execution/attempt.go.txt"
+  },
+  {
+    "planned_path": "internal/config/config.go",
+    "specification_path": "scaffold/internal/config/config.go.txt"
+  },
+  {
+    "planned_path": "internal/config/config_test.go",
+    "specification_path": "scaffold/internal/config/config_test.go.txt"
+  },
+  {
+    "planned_path": "internal/app/inference.go",
+    "specification_path": "scaffold/internal/app/inference.go.txt"
+  },
+  {
+    "planned_path": "internal/app/app.go",
+    "specification_path": "scaffold/internal/app/app.go.txt"
+  },
+  {
+    "planned_path": "internal/app/activation.go",
+    "specification_path": "scaffold/internal/app/activation.go.txt"
+  },
+  {
+    "planned_path": "internal/app/inference_test.go",
+    "specification_path": "scaffold/internal/app/inference_test.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/endpoint.go",
+    "specification_path": "scaffold/internal/catalog/endpoint.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/pricing.go",
+    "specification_path": "scaffold/internal/catalog/pricing.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/endpoint_security_test.go",
+    "specification_path": "scaffold/internal/catalog/endpoint_security_test.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/model.go",
+    "specification_path": "scaffold/internal/catalog/model.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/endpoint_security.go",
+    "specification_path": "scaffold/internal/catalog/endpoint_security.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/store.go",
+    "specification_path": "scaffold/internal/catalog/store.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/catalog_test.go",
+    "specification_path": "scaffold/internal/catalog/catalog_test.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/handler.go",
+    "specification_path": "scaffold/internal/catalog/handler.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/provider.go",
+    "specification_path": "scaffold/internal/catalog/provider.go.txt"
+  },
+  {
+    "planned_path": "internal/catalog/service.go",
+    "specification_path": "scaffold/internal/catalog/service.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/isolation_test.go",
+    "specification_path": "scaffold/internal/tenant/isolation_test.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/tenant.go",
+    "specification_path": "scaffold/internal/tenant/tenant.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/store.go",
+    "specification_path": "scaffold/internal/tenant/store.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/project.go",
+    "specification_path": "scaffold/internal/tenant/project.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/handler.go",
+    "specification_path": "scaffold/internal/tenant/handler.go.txt"
+  },
+  {
+    "planned_path": "internal/tenant/context.go",
+    "specification_path": "scaffold/internal/tenant/context.go.txt"
+  },
+  {
+    "planned_path": "internal/audit/audit_test.go",
+    "specification_path": "scaffold/internal/audit/audit_test.go.txt"
+  },
+  {
+    "planned_path": "internal/audit/event.go",
+    "specification_path": "scaffold/internal/audit/event.go.txt"
+  },
+  {
+    "planned_path": "internal/audit/store.go",
+    "specification_path": "scaffold/internal/audit/store.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/metrics_test.go",
+    "specification_path": "scaffold/internal/endpointhealth/metrics_test.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/metrics.go",
+    "specification_path": "scaffold/internal/endpointhealth/metrics.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/health_test.go",
+    "specification_path": "scaffold/internal/endpointhealth/health_test.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/gpu_test.go",
+    "specification_path": "scaffold/internal/endpointhealth/gpu_test.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/health.go",
+    "specification_path": "scaffold/internal/endpointhealth/health.go.txt"
+  },
+  {
+    "planned_path": "internal/endpointhealth/gpu.go",
+    "specification_path": "scaffold/internal/endpointhealth/gpu.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/scoring.go",
+    "specification_path": "scaffold/internal/routing/scoring.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/candidate.go",
+    "specification_path": "scaffold/internal/routing/candidate.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/decision_test.go",
+    "specification_path": "scaffold/internal/routing/decision_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/engine.go",
+    "specification_path": "scaffold/internal/routing/engine.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/decision.go",
+    "specification_path": "scaffold/internal/routing/decision.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/policy.go",
+    "specification_path": "scaffold/internal/routing/policy.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/semantic.go",
+    "specification_path": "scaffold/internal/routing/semantic.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/engine_test.go",
+    "specification_path": "scaffold/internal/routing/engine_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/policy_test.go",
+    "specification_path": "scaffold/internal/routing/policy_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/semantic_test.go",
+    "specification_path": "scaffold/internal/routing/semantic_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/candidate_test.go",
+    "specification_path": "scaffold/internal/routing/candidate_test.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reconciliation_test.go",
+    "specification_path": "scaffold/internal/billing/reconciliation_test.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reservation_test.go",
+    "specification_path": "scaffold/internal/billing/reservation_test.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/budget_test.go",
+    "specification_path": "scaffold/internal/billing/budget_test.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/budget.go",
+    "specification_path": "scaffold/internal/billing/budget.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/settlement.go",
+    "specification_path": "scaffold/internal/billing/settlement.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/settlement_test.go",
+    "specification_path": "scaffold/internal/billing/settlement_test.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reconciliation_store.go",
+    "specification_path": "scaffold/internal/billing/reconciliation_store.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/handler.go",
+    "specification_path": "scaffold/internal/billing/handler.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/settlement_store.go",
+    "specification_path": "scaffold/internal/billing/settlement_store.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reservation_store.go",
+    "specification_path": "scaffold/internal/billing/reservation_store.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reservation.go",
+    "specification_path": "scaffold/internal/billing/reservation.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/budget_store.go",
+    "specification_path": "scaffold/internal/billing/budget_store.go.txt"
+  },
+  {
+    "planned_path": "internal/billing/reconciliation.go",
+    "specification_path": "scaffold/internal/billing/reconciliation.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/auth_test.go",
+    "specification_path": "scaffold/internal/identity/auth_test.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/auth.go",
+    "specification_path": "scaffold/internal/identity/auth.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/keys.go",
+    "specification_path": "scaffold/internal/identity/keys.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/store.go",
+    "specification_path": "scaffold/internal/identity/store.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/handler.go",
+    "specification_path": "scaffold/internal/identity/handler.go.txt"
+  },
+  {
+    "planned_path": "internal/identity/keys_test.go",
+    "specification_path": "scaffold/internal/identity/keys_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/strategy/direct.go",
+    "specification_path": "scaffold/internal/routing/strategy/direct.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/strategy/local_first.go",
+    "specification_path": "scaffold/internal/routing/strategy/local_first.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/strategy/strategy_test.go",
+    "specification_path": "scaffold/internal/routing/strategy/strategy_test.go.txt"
+  },
+  {
+    "planned_path": "internal/routing/strategy/weighted.go",
+    "specification_path": "scaffold/internal/routing/strategy/weighted.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/observability/telemetry_test.go",
+    "specification_path": "scaffold/internal/platform/observability/telemetry_test.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/observability/telemetry.go",
+    "specification_path": "scaffold/internal/platform/observability/telemetry.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/persistence/postgres.go",
+    "specification_path": "scaffold/internal/platform/persistence/postgres.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/cache/redis.go",
+    "specification_path": "scaffold/internal/platform/cache/redis.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/httpserver/http.go",
+    "specification_path": "scaffold/internal/platform/httpserver/http.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/httpserver/upgrade_test.go",
+    "specification_path": "scaffold/internal/platform/httpserver/upgrade_test.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/httpserver/http_test.go",
+    "specification_path": "scaffold/internal/platform/httpserver/http_test.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/lifecycle/serve.go",
+    "specification_path": "scaffold/internal/platform/lifecycle/serve.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/lifecycle/serve_test.go",
+    "specification_path": "scaffold/internal/platform/lifecycle/serve_test.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/reliability/bulkhead.go",
+    "specification_path": "scaffold/internal/platform/reliability/bulkhead.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/reliability/breaker_test.go",
+    "specification_path": "scaffold/internal/platform/reliability/breaker_test.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/reliability/backoff.go",
+    "specification_path": "scaffold/internal/platform/reliability/backoff.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/reliability/breaker.go",
+    "specification_path": "scaffold/internal/platform/reliability/breaker.go.txt"
+  },
+  {
+    "planned_path": "internal/platform/reliability/bulkhead_test.go",
+    "specification_path": "scaffold/internal/platform/reliability/bulkhead_test.go.txt"
+  }
+]

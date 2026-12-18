@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/routing/policies.sql
+-- Milestone: M2
+-- Owner: M2-T03
+--
+-- Purpose / responsibilities:
+-- Define policy version, publication and snapshot read queries.
+--
+-- Boundaries / invariants:
+-- No in-place mutation of published versions.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test stale publish, concurrency and rollback.
+--
+-- Task requirement context: GW-M2-T03-R01, GW-M2-T03-R02
+-- Task prerequisites: M2-T01, M2-T02
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

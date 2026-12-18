@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/cache/redis.go
+// Milestone: M0
+// Owner: M0-T02
+//
+// Purpose / responsibilities:
+// Initialize bounded Valkey client, validate connectivity and close resources.
+//
+// Boundaries / invariants:
+// Ephemeral state only; strict dependency failure must not become success.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test real cache, timeout, startup outage and cleanup.
+//
+// Task requirement context: GW-M0-T02-R01, GW-M0-T02-R02, GW-M0-T02-R03
+// Task prerequisites: M0-T01
+// References: tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

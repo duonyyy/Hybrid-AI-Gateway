@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: tests/e2e/mvp/billing_test.go
+// Milestone: M5
+// Owner: M5-T03
+//
+// Purpose / responsibilities:
+// Verify entire MVP billing lifecycle with real DB/cache and mock upstream.
+//
+// Boundaries / invariants:
+// No mocked ledger as accounting proof.
+//
+// Dependency boundary:
+// Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.
+//
+// Verification expectations:
+// Test reserve/intent ordering, duplicate settlement and cancellation.
+//
+// Task requirement context: GW-M5-T03-R01, GW-M5-T03-R02
+// Task prerequisites: M5-T02, M1-T03, M2-T03, M3-T02, M4-T02
+// References: tasks/M5-USAGE-BILLING/M5-T03-MVP-INTEGRATION/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

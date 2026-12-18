@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/billing/reservation.go
+// Milestone: M5
+// Owner: M5-T01
+//
+// Purpose / responsibilities:
+// Define durable reservation and attempt intent lifecycle before dispatch.
+//
+// Boundaries / invariants:
+// Require applicable budget and immutable pricing; no provider network call.
+//
+// Dependency boundary:
+// PostgreSQL persistence, immutable pricing and attempt/usage contracts; no provider inference or execution implementation import cycle.
+//
+// Verification expectations:
+// Test invalid transitions, ambiguity and idempotency.
+//
+// Task requirement context: GW-M5-T01-R01, GW-M5-T01-R02
+// Task prerequisites: M4-T02
+// References: tasks/M5-USAGE-BILLING/M5-T01-DURABLE-RESERVATIONS/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

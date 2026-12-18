@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: tests/chaos/production/recovery_test.go
+// Milestone: M8
+// Owner: M8-T02
+//
+// Purpose / responsibilities:
+// Verify backup/restore and durable recovery under interruption.
+//
+// Boundaries / invariants:
+// No blind replay or release of uncertain reservations.
+//
+// Dependency boundary:
+// Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.
+//
+// Verification expectations:
+// Exercise restore and compare attempt/ledger state.
+//
+// Task requirement context: GW-M8-T02-R01, GW-M8-T02-R02
+// Task prerequisites: M8-T01
+// References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

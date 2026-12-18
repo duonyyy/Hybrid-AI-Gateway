@@ -1,0 +1,23 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: .gitattributes
+# Milestone: M0
+# Owner: M0-T04
+#
+# Purpose / responsibilities:
+# Define repository text and line-ending normalization.
+#
+# Boundaries / invariants:
+# Do not transform binary evidence.
+#
+# Dependency boundary:
+# Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+#
+# Verification expectations:
+# Check Git normalization on supported platforms.
+#
+# Task requirement context: GW-M0-T04-R01, GW-M0-T04-R02, GW-M0-T04-R03
+# Task prerequisites: M0-T03
+# References: tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+
+* text=auto eol=lf

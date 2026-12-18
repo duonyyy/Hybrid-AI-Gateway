@@ -1,0 +1,76 @@
+{
+  "platform": "linux/amd64",
+  "binary": "bin/gateway-linux-amd64",
+  "timestamp": "2026-12-03T11:42:47.607131+00:00",
+  "results": [
+    {
+      "mode": "fixture",
+      "case": "readyz",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "healthcheck_binary",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "nonstream_chat_unknown_usage",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "stream_completion",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "synthetic_embeddings",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "unsupported_field",
+      "http_status": 400,
+      "passed": true
+    },
+    {
+      "mode": "fixture",
+      "case": "graceful_sigterm",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "mode": "disabled",
+      "case": "readyz",
+      "http_status": 200,
+      "passed": true
+    },
+    {
+      "mode": "disabled",
+      "case": "healthcheck_binary",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "mode": "disabled",
+      "case": "billable_dispatch_disabled",
+      "http_status": 503,
+      "passed": true
+    },
+    {
+      "mode": "disabled",
+      "case": "graceful_sigterm",
+      "exit_code": 0,
+      "passed": true
+    }
+  ],
+  "windows_execution": "NOT_RUN",
+  "docker_execution": "NOT_RUN",
+  "real_cloud_calls": 0
+}

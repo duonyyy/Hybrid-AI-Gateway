@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: tests/e2e/mvp/governance_test.go
+// Milestone: M5
+// Owner: M5-T03
+//
+// Purpose / responsibilities:
+// Verify scoped tenant authorization, policy revalidation and audit across MVP.
+//
+// Boundaries / invariants:
+// No unauthorized fallback or cross-tenant access.
+//
+// Dependency boundary:
+// Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.
+//
+// Verification expectations:
+// Test revocation between plan and attempt and tenant views.
+//
+// Task requirement context: GW-M5-T03-R01, GW-M5-T03-R02
+// Task prerequisites: M5-T02, M1-T03, M2-T03, M3-T02, M4-T02
+// References: tasks/M5-USAGE-BILLING/M5-T03-MVP-INTEGRATION/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

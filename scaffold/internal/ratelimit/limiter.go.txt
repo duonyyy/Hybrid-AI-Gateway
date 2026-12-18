@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/ratelimit/limiter.go
+// Milestone: M4
+// Owner: M4-T01
+//
+// Purpose / responsibilities:
+// Define hierarchical RPM/TPM decisions and estimation adjustment semantics.
+//
+// Boundaries / invariants:
+// No durable monetary accounting; strict limits fail closed.
+//
+// Dependency boundary:
+// Approved Valkey atomic operations and scoped request/token inputs; no PostgreSQL accounting authority.
+//
+// Verification expectations:
+// Test concurrent limits, invalid weights and cancellation.
+//
+// Task requirement context: GW-M4-T01-R01, GW-M4-T01-R02
+// Task prerequisites: M2-T03
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T01-ADMISSION/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

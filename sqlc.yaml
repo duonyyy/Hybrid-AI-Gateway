@@ -1,0 +1,111 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: sqlc.yaml
+# Milestone: M2
+# Owner: M2-T01
+#
+# Purpose / responsibilities:
+# Configure generation from approved schemas and queries when required.
+#
+# Boundaries / invariants:
+# Do not generate from future empty migrations or hand-edit generated code.
+#
+# Dependency boundary:
+# Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+#
+# Verification expectations:
+# Run sqlc validation/generation against active schema.
+#
+# Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+# Task prerequisites: M0-T04
+# References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+
+
+version: "2"
+sql:
+  - engine: "postgresql"
+    schema: "migrations/00200_identity.sql"
+    queries: "queries/identity"
+    gen:
+      go:
+        package: "identitydb"
+        out: "queries/identity/db"
+        sql_package: "pgx/v5"
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "string"
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              type: "string"
+              pointer: true
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            nullable: true
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true
+
+  - engine: "postgresql"
+    schema: ["migrations/00200_identity.sql", "migrations/00210_catalog.sql"]
+    queries: ["queries/catalog/providers.sql", "queries/catalog/models.sql", "queries/catalog/endpoints.sql", "queries/catalog/pricing.sql"]
+    gen:
+      go:
+        package: "catalogdb"
+        out: "queries/catalog/db"
+        sql_package: "pgx/v5"
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "string"
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              type: "string"
+              pointer: true
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            nullable: true
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true
+
+  - engine: "postgresql"
+    schema: ["migrations/00200_identity.sql", "migrations/00210_catalog.sql", "migrations/00220_routing_audit.sql"]
+    queries: ["queries/routing/policies.sql", "queries/routing/audit.sql"]
+    gen:
+      go:
+        package: "routingdb"
+        out: "queries/routing/db"
+        sql_package: "pgx/v5"
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "string"
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              type: "string"
+              pointer: true
+          - db_type: "timestamptz"
+            go_type:
+              import: "time"
+              type: "Time"
+          - db_type: "timestamptz"
+            nullable: true
+            go_type:
+              import: "time"
+              type: "Time"
+              pointer: true

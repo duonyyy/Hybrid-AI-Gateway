@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/balancing/gpu_aware.go
+// Milestone: M6
+// Owner: M6-T02
+//
+// Purpose / responsibilities:
+// Rank eligible endpoints using normalized fresh GPU and inference metrics.
+//
+// Boundaries / invariants:
+// Metrics are not capacity leases; no unsafe cross-tenant affinity.
+//
+// Dependency boundary:
+// Read-only eligible candidates and endpoint/capacity snapshots; no provider or billing writes.
+//
+// Verification expectations:
+// Test stale/missing fallback, overload and least-connections comparison.
+//
+// Task requirement context: GW-M6-T02-R01
+// Task prerequisites: M6-T01
+// References: tasks/M6-GPU-AWARE-ROUTING/M6-T02-GPU-BALANCER/TASK.md, docs/ROUTING_DESIGN.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

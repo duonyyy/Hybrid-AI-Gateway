@@ -1,0 +1,18 @@
+name: hybrid-ai-gateway-local
+services:
+  gateway:
+    build:
+      context: .
+    environment:
+      GATEWAY_MODE: ${GATEWAY_MODE:-fixture}
+      GATEWAY_ADDR: 0.0.0.0:8080
+      GATEWAY_MANAGEMENT_ADDR: 0.0.0.0:8081
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+      - "127.0.0.1:${GATEWAY_MANAGEMENT_PORT:-8081}:8081"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 15s

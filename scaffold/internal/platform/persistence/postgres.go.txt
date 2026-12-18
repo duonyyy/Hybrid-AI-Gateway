@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/persistence/postgres.go
+// Milestone: M0
+// Owner: M0-T02
+//
+// Purpose / responsibilities:
+// Initialize bounded pgx pool and context-aware transaction helpers.
+//
+// Boundaries / invariants:
+// Separate app/migration roles; transaction-local tenant scope, no global tenant state.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test real DB rollback, pool reuse, startup failure and role restrictions.
+//
+// Task requirement context: GW-M0-T02-R01, GW-M0-T02-R02, GW-M0-T02-R03
+// Task prerequisites: M0-T01
+// References: tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

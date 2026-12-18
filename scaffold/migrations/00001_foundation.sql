@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00001_foundation.sql
+-- Milestone: M0
+-- Owner: M0-T02
+--
+-- Purpose / responsibilities:
+-- Create only the approved foundation schema and migration prerequisites.
+--
+-- Boundaries / invariants:
+-- No future business tables or runtime superuser grants.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test up/down/up and schema ownership.
+--
+-- Task requirement context: GW-M0-T02-R01, GW-M0-T02-R02, GW-M0-T02-R03
+-- Task prerequisites: M0-T01
+-- References: tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

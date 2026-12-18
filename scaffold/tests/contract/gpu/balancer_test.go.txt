@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: tests/contract/gpu/balancer_test.go
+// Milestone: M6
+// Owner: M6-T02
+//
+// Purpose / responsibilities:
+// Verify GPU metric and balancer integration contracts against controlled snapshots.
+//
+// Boundaries / invariants:
+// Metrics never authorize dispatch or replace capacity checks.
+//
+// Dependency boundary:
+// Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.
+//
+// Verification expectations:
+// Test stale signals, overload and least-connections baseline.
+//
+// Task requirement context: GW-M6-T02-R01
+// Task prerequisites: M6-T01
+// References: tasks/M6-GPU-AWARE-ROUTING/M6-T02-GPU-BALANCER/TASK.md, docs/ROUTING_DESIGN.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

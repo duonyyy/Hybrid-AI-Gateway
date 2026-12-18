@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/catalog/providers.sql
+-- Milestone: M2
+-- Owner: M2-T02
+--
+-- Purpose / responsibilities:
+-- Define provider metadata and credential-reference queries.
+--
+-- Boundaries / invariants:
+-- No plaintext secret values in query output.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test reference constraints and deactivation.
+--
+-- Task requirement context: GW-M2-T02-R01, GW-M2-T02-R02
+-- Task prerequisites: M1-T01, M2-T01
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

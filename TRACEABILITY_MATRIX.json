@@ -1,0 +1,1469 @@
+{
+  "schema_version": "1.0",
+  "status": "PROPOSED",
+  "tasks": [
+    {
+      "id": "M0-T01",
+      "milestone": "M0",
+      "name": "BOOTSTRAP",
+      "role": "Go Backend Engineer",
+      "dependencies": [],
+      "owned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP",
+      "planned_files": [
+        "cmd/gateway/main.go",
+        "internal/config/config.go",
+        "internal/config/config_test.go",
+        "internal/platform/httpserver/http.go",
+        "internal/platform/httpserver/http_test.go",
+        "internal/platform/httpserver/upgrade_test.go",
+        "internal/platform/lifecycle/serve.go",
+        "internal/platform/lifecycle/serve_test.go"
+      ]
+    },
+    {
+      "id": "M0-T02",
+      "milestone": "M0",
+      "name": "DEPENDENCIES",
+      "role": "Database and Accounting Engineer",
+      "dependencies": [
+        "M0-T01"
+      ],
+      "owned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES",
+      "planned_files": [
+        "cmd/migrate/main.go",
+        "internal/platform/cache/redis.go",
+        "internal/platform/persistence/postgres.go",
+        "migrations/00001_foundation.sql",
+        "migrations/00002_app_schema_usage.sql"
+      ]
+    },
+    {
+      "id": "M0-T03",
+      "milestone": "M0",
+      "name": "TELEMETRY-AND-WIRING",
+      "role": "Go Backend Engineer",
+      "dependencies": [
+        "M0-T01",
+        "M0-T02"
+      ],
+      "owned_paths": "internal/app/, internal/platform/observability/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M0-FOUNDATION/M0-T03-TELEMETRY-AND-WIRING",
+      "planned_files": [
+        "internal/app/app.go",
+        "internal/platform/observability/telemetry.go",
+        "internal/platform/observability/telemetry_test.go"
+      ]
+    },
+    {
+      "id": "M0-T04",
+      "milestone": "M0",
+      "name": "DEVEX-AND-CLOSURE",
+      "role": "DevOps and QA Engineer",
+      "dependencies": [
+        "M0-T03"
+      ],
+      "owned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE",
+      "planned_files": [
+        ".dockerignore",
+        ".editorconfig",
+        ".env.example",
+        ".gitattributes",
+        ".github/CODEOWNERS",
+        ".github/workflows/ci.yml",
+        ".gitignore",
+        "Dockerfile",
+        "Makefile",
+        "cmd/healthcheck/main.go",
+        "compose.yaml",
+        "configs/README.md",
+        "deploy/docker/init-roles.sh",
+        "deploy/docker/smoke.sh",
+        "go.mod",
+        "go.sum",
+        "tests/README.md",
+        "tests/integration/dependencies_test.go"
+      ]
+    },
+    {
+      "id": "M1-T01",
+      "milestone": "M1",
+      "name": "CANONICAL-CONTRACTS",
+      "role": "Principal Software Architect",
+      "dependencies": [
+        "M0-T04"
+      ],
+      "owned_paths": "internal/inference/contracts.go, internal/inference/validation.go, api/openapi/inference.yaml",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "packet": "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS",
+      "planned_files": [
+        "api/openapi/inference.yaml",
+        "internal/inference/contracts.go",
+        "internal/inference/contracts_test.go",
+        "internal/inference/validation.go",
+        "internal/inference/validation_test.go"
+      ],
+      "local_code_checks": "PASSED",
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/VERIFICATION.json"
+    },
+    {
+      "id": "M1-T02",
+      "milestone": "M1",
+      "name": "PROVIDER-ADAPTERS",
+      "role": "AI Infrastructure Engineer",
+      "dependencies": [
+        "M1-T01"
+      ],
+      "owned_paths": "internal/provider/",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "packet": "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS",
+      "planned_files": [
+        "internal/provider/anthropic/adapter.go",
+        "internal/provider/anthropic/adapter_test.go",
+        "internal/provider/capabilities.go",
+        "internal/provider/compatible/adapter.go",
+        "internal/provider/compatible/adapter_test.go",
+        "internal/provider/errors.go",
+        "internal/provider/gemini/adapter.go",
+        "internal/provider/gemini/adapter_test.go",
+        "internal/provider/openai/adapter.go",
+        "internal/provider/openai/adapter_test.go",
+        "internal/provider/provider.go",
+        "internal/provider/registry.go",
+        "internal/provider/usage.go"
+      ],
+      "local_code_checks": "PASSED",
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/VERIFICATION.json"
+    },
+    {
+      "id": "M1-T03",
+      "milestone": "M1",
+      "name": "STREAMING-AND-API",
+      "role": "Go Backend Engineer",
+      "dependencies": [
+        "M1-T01",
+        "M1-T02"
+      ],
+      "owned_paths": "internal/inference/handler.go, internal/inference/service.go, internal/streaming/, tests/contract/inference/",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "packet": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API",
+      "planned_files": [
+        "internal/inference/handler.go",
+        "internal/inference/handler_test.go",
+        "internal/inference/service.go",
+        "internal/inference/service_test.go",
+        "internal/streaming/commit.go",
+        "internal/streaming/commit_test.go",
+        "internal/streaming/event.go",
+        "internal/streaming/sse.go",
+        "internal/streaming/sse_test.go",
+        "tests/contract/inference/api_test.go",
+        "tests/contract/inference/streaming_test.go",
+        "tests/contract/inference/testdata/README.md"
+      ],
+      "local_code_checks": "PASSED",
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/VERIFICATION.json"
+    },
+    {
+      "id": "M2-T01",
+      "milestone": "M2",
+      "name": "TENANT-IDENTITY",
+      "role": "Backend Security Engineer",
+      "dependencies": [
+        "M0-T04"
+      ],
+      "owned_paths": "internal/identity/, internal/tenant/, migrations/00200-00209*, queries/identity/",
+      "status": "BLOCKED",
+      "packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY",
+      "planned_files": [
+        "internal/identity/auth.go",
+        "internal/identity/auth_test.go",
+        "internal/identity/handler.go",
+        "internal/identity/keys.go",
+        "internal/identity/keys_test.go",
+        "internal/identity/store.go",
+        "internal/tenant/context.go",
+        "internal/tenant/handler.go",
+        "internal/tenant/isolation_test.go",
+        "internal/tenant/project.go",
+        "internal/tenant/store.go",
+        "internal/tenant/tenant.go",
+        "migrations/00200_identity.sql",
+        "queries/identity/api_keys.sql",
+        "queries/identity/projects.sql",
+        "queries/identity/tenants.sql",
+        "sqlc.yaml"
+      ],
+      "source_status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED",
+      "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/VERIFICATION.json",
+      "integration_approval": "Explicit user approval to supplement PostgreSQL foundations and shared integration",
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+    },
+    {
+      "id": "M2-T02",
+      "milestone": "M2",
+      "name": "MODEL-CATALOG",
+      "role": "Go Backend Engineer",
+      "dependencies": [
+        "M1-T01",
+        "M2-T01"
+      ],
+      "owned_paths": "internal/catalog/, migrations/00210-00219*, queries/catalog/",
+      "status": "BLOCKED",
+      "packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG",
+      "planned_files": [
+        "internal/catalog/catalog_test.go",
+        "internal/catalog/endpoint.go",
+        "internal/catalog/endpoint_security.go",
+        "internal/catalog/endpoint_security_test.go",
+        "internal/catalog/handler.go",
+        "internal/catalog/model.go",
+        "internal/catalog/pricing.go",
+        "internal/catalog/provider.go",
+        "internal/catalog/service.go",
+        "internal/catalog/store.go",
+        "migrations/00210_catalog.sql",
+        "queries/catalog/endpoints.sql",
+        "queries/catalog/models.sql",
+        "queries/catalog/pricing.sql",
+        "queries/catalog/providers.sql"
+      ],
+      "source_status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED",
+      "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/VERIFICATION.json",
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+    },
+    {
+      "id": "M2-T03",
+      "milestone": "M2",
+      "name": "POLICY-PUBLICATION",
+      "role": "Backend Security Engineer",
+      "dependencies": [
+        "M2-T01",
+        "M2-T02"
+      ],
+      "owned_paths": "internal/governance/, internal/configuration/, internal/audit/, migrations/00220-00229*, queries/routing/",
+      "status": "BLOCKED",
+      "packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION",
+      "planned_files": [
+        "internal/audit/audit_test.go",
+        "internal/audit/event.go",
+        "internal/audit/store.go",
+        "internal/configuration/snapshot.go",
+        "internal/configuration/snapshot_test.go",
+        "internal/governance/authorize.go",
+        "internal/governance/handler.go",
+        "internal/governance/policy.go",
+        "internal/governance/policy_test.go",
+        "internal/governance/publication.go",
+        "internal/governance/publication_test.go",
+        "internal/governance/store.go",
+        "migrations/00220_routing_audit.sql",
+        "queries/routing/audit.sql",
+        "queries/routing/policies.sql"
+      ],
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "automated_checks": "PASSED",
+      "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/VERIFICATION.json",
+      "integration_approval": "User explicitly approved minimal integration; prerequisites retain their existing statuses.",
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+    },
+    {
+      "id": "M3-T01",
+      "milestone": "M3",
+      "name": "ELIGIBILITY",
+      "role": "Go Backend Engineer",
+      "dependencies": [
+        "M2-T03",
+        "M1-T01"
+      ],
+      "owned_paths": "internal/routing/candidate.go, internal/routing/policy.go",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M3-HYBRID-ROUTING/M3-T01-ELIGIBILITY",
+      "planned_files": [
+        "internal/routing/candidate.go",
+        "internal/routing/candidate_test.go",
+        "internal/routing/policy.go",
+        "internal/routing/policy_test.go"
+      ]
+    },
+    {
+      "id": "M3-T02",
+      "milestone": "M3",
+      "name": "ROUTING-PLAN",
+      "role": "AI Infrastructure Engineer",
+      "dependencies": [
+        "M3-T01",
+        "M1-T03"
+      ],
+      "owned_paths": "internal/routing/engine.go, internal/routing/decision.go, internal/routing/strategy/, internal/balancing/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M3-HYBRID-ROUTING/M3-T02-ROUTING-PLAN",
+      "planned_files": [
+        "internal/balancing/balancer.go",
+        "internal/balancing/balancer_test.go",
+        "internal/balancing/least_inflight.go",
+        "internal/balancing/weighted.go",
+        "internal/routing/decision.go",
+        "internal/routing/decision_test.go",
+        "internal/routing/engine.go",
+        "internal/routing/engine_test.go",
+        "internal/routing/strategy/direct.go",
+        "internal/routing/strategy/local_first.go",
+        "internal/routing/strategy/strategy_test.go",
+        "internal/routing/strategy/weighted.go"
+      ]
+    },
+    {
+      "id": "M4-T01",
+      "milestone": "M4",
+      "name": "ADMISSION",
+      "role": "Distributed Systems Engineer",
+      "dependencies": [
+        "M2-T03"
+      ],
+      "owned_paths": "internal/admission/, internal/ratelimit/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M4-RELIABILITY-ADMISSION/M4-T01-ADMISSION",
+      "planned_files": [
+        "internal/admission/controller.go",
+        "internal/admission/controller_test.go",
+        "internal/admission/lease.go",
+        "internal/admission/lease_test.go",
+        "internal/admission/queue.go",
+        "internal/ratelimit/limiter.go",
+        "internal/ratelimit/limiter_test.go",
+        "internal/ratelimit/redis.go"
+      ]
+    },
+    {
+      "id": "M4-T02",
+      "milestone": "M4",
+      "name": "EXECUTION-OWNER",
+      "role": "Distributed Systems Engineer",
+      "dependencies": [
+        "M3-T02",
+        "M4-T01"
+      ],
+      "owned_paths": "internal/execution/, internal/endpointhealth/, internal/platform/reliability/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER",
+      "planned_files": [
+        "internal/endpointhealth/health.go",
+        "internal/endpointhealth/health_test.go",
+        "internal/execution/attempt.go",
+        "internal/execution/contracts.go",
+        "internal/execution/executor.go",
+        "internal/execution/executor_test.go",
+        "internal/execution/retry.go",
+        "internal/execution/retry_test.go",
+        "internal/execution/timeout.go",
+        "internal/platform/reliability/backoff.go",
+        "internal/platform/reliability/breaker.go",
+        "internal/platform/reliability/breaker_test.go",
+        "internal/platform/reliability/bulkhead.go",
+        "internal/platform/reliability/bulkhead_test.go"
+      ]
+    },
+    {
+      "id": "M5-T01",
+      "milestone": "M5",
+      "name": "DURABLE-RESERVATIONS",
+      "role": "Database and Accounting Engineer",
+      "dependencies": [
+        "M4-T02"
+      ],
+      "owned_paths": "internal/billing/reservation*, internal/billing/budget*, migrations/00500-00509*, queries/billing/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M5-USAGE-BILLING/M5-T01-DURABLE-RESERVATIONS",
+      "planned_files": [
+        "internal/billing/budget.go",
+        "internal/billing/budget_store.go",
+        "internal/billing/budget_test.go",
+        "internal/billing/reservation.go",
+        "internal/billing/reservation_store.go",
+        "internal/billing/reservation_test.go",
+        "migrations/00500_execution_billing.sql",
+        "queries/billing/attempts.sql",
+        "queries/billing/budgets.sql",
+        "queries/billing/reservations.sql"
+      ]
+    },
+    {
+      "id": "M5-T02",
+      "milestone": "M5",
+      "name": "SETTLEMENT-AND-RECOVERY",
+      "role": "Database and Accounting Engineer",
+      "dependencies": [
+        "M5-T01"
+      ],
+      "owned_paths": "internal/billing/settlement*, internal/billing/reconciliation*, migrations/00510-00519*, cmd/worker/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M5-USAGE-BILLING/M5-T02-SETTLEMENT-AND-RECOVERY",
+      "planned_files": [
+        "cmd/worker/main.go",
+        "internal/billing/reconciliation.go",
+        "internal/billing/reconciliation_store.go",
+        "internal/billing/reconciliation_test.go",
+        "internal/billing/settlement.go",
+        "internal/billing/settlement_store.go",
+        "internal/billing/settlement_test.go",
+        "migrations/00510_settlement_recovery.sql"
+      ]
+    },
+    {
+      "id": "M5-T03",
+      "milestone": "M5",
+      "name": "MVP-INTEGRATION",
+      "role": "Principal Software Architect",
+      "dependencies": [
+        "M5-T02",
+        "M1-T03",
+        "M2-T03",
+        "M3-T02",
+        "M4-T02"
+      ],
+      "owned_paths": "internal/app/, api/openapi/admin.yaml, tests/e2e/mvp/, internal/billing/handler.go",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M5-USAGE-BILLING/M5-T03-MVP-INTEGRATION",
+      "planned_files": [
+        "api/openapi/admin.yaml",
+        "internal/app/inference.go",
+        "internal/app/inference_test.go",
+        "internal/billing/handler.go",
+        "tests/e2e/mvp/billing_test.go",
+        "tests/e2e/mvp/governance_test.go",
+        "tests/e2e/mvp/inference_test.go"
+      ]
+    },
+    {
+      "id": "M6-T01",
+      "milestone": "M6",
+      "name": "METRICS-COLLECTOR",
+      "role": "AI Infrastructure Engineer",
+      "dependencies": [
+        "M5-T03"
+      ],
+      "owned_paths": "internal/endpointhealth/gpu*, internal/endpointhealth/metrics*",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M6-GPU-AWARE-ROUTING/M6-T01-METRICS-COLLECTOR",
+      "planned_files": [
+        "internal/endpointhealth/gpu.go",
+        "internal/endpointhealth/gpu_test.go",
+        "internal/endpointhealth/metrics.go",
+        "internal/endpointhealth/metrics_test.go"
+      ]
+    },
+    {
+      "id": "M6-T02",
+      "milestone": "M6",
+      "name": "GPU-BALANCER",
+      "role": "AI Infrastructure Engineer",
+      "dependencies": [
+        "M6-T01"
+      ],
+      "owned_paths": "internal/balancing/gpu_aware.go, tests/contract/gpu/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M6-GPU-AWARE-ROUTING/M6-T02-GPU-BALANCER",
+      "planned_files": [
+        "internal/balancing/gpu_aware.go",
+        "tests/contract/gpu/balancer_test.go"
+      ]
+    },
+    {
+      "id": "M7-T01",
+      "milestone": "M7",
+      "name": "SEMANTIC-FEATURES",
+      "role": "ML and Evaluation Engineer",
+      "dependencies": [
+        "M5-T03"
+      ],
+      "owned_paths": "services/semantic-router/, api/proto/semantic.proto",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M7-SEMANTIC-ROUTING/M7-T01-SEMANTIC-FEATURES",
+      "planned_files": [
+        "api/proto/semantic.proto",
+        "services/semantic-router/Dockerfile",
+        "services/semantic-router/artifacts/README.md",
+        "services/semantic-router/pyproject.toml",
+        "services/semantic-router/src/semantic_router/__init__.py",
+        "services/semantic-router/src/semantic_router/classifier.py",
+        "services/semantic-router/src/semantic_router/config.py",
+        "services/semantic-router/src/semantic_router/features.py",
+        "services/semantic-router/src/semantic_router/quality.py",
+        "services/semantic-router/src/semantic_router/server.py",
+        "services/semantic-router/tests/test_features.py",
+        "services/semantic-router/tests/test_server.py"
+      ]
+    },
+    {
+      "id": "M7-T02",
+      "milestone": "M7",
+      "name": "ADAPTIVE-ROUTING",
+      "role": "AI Infrastructure Engineer",
+      "dependencies": [
+        "M7-T01"
+      ],
+      "owned_paths": "internal/routing/semantic*, internal/routing/scoring.go",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M7-SEMANTIC-ROUTING/M7-T02-ADAPTIVE-ROUTING",
+      "planned_files": [
+        "internal/routing/scoring.go",
+        "internal/routing/semantic.go",
+        "internal/routing/semantic_test.go"
+      ]
+    },
+    {
+      "id": "M8-T01",
+      "milestone": "M8",
+      "name": "DEPLOYMENT",
+      "role": "DevOps and QA Engineer",
+      "dependencies": [
+        "M5-T03"
+      ],
+      "owned_paths": "deploy/helm/, .github/workflows/release.yml",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T01-DEPLOYMENT",
+      "planned_files": [
+        ".github/workflows/release.yml",
+        "deploy/helm/gateway/Chart.yaml",
+        "deploy/helm/gateway/templates/_helpers.tpl",
+        "deploy/helm/gateway/templates/configmap.yaml",
+        "deploy/helm/gateway/templates/deployment.yaml",
+        "deploy/helm/gateway/templates/hpa.yaml",
+        "deploy/helm/gateway/templates/ingress.yaml",
+        "deploy/helm/gateway/templates/management-service.yaml",
+        "deploy/helm/gateway/templates/migration-job.yaml",
+        "deploy/helm/gateway/templates/networkpolicy.yaml",
+        "deploy/helm/gateway/templates/pdb.yaml",
+        "deploy/helm/gateway/templates/service.yaml",
+        "deploy/helm/gateway/templates/serviceaccount.yaml",
+        "deploy/helm/gateway/templates/worker-deployment.yaml",
+        "deploy/helm/gateway/values.yaml"
+      ]
+    },
+    {
+      "id": "M8-T02",
+      "milestone": "M8",
+      "name": "OPERATIONAL-GATES",
+      "role": "DevOps and QA Engineer",
+      "dependencies": [
+        "M8-T01"
+      ],
+      "owned_paths": "tests/chaos/production/, deploy/runbooks/, internal/app/activation.go",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES",
+      "planned_files": [
+        "deploy/runbooks/backup-restore.md",
+        "deploy/runbooks/failover.md",
+        "deploy/runbooks/production-activation.md",
+        "deploy/runbooks/rollout-drain.md",
+        "deploy/runbooks/secret-rotation.md",
+        "internal/app/activation.go",
+        "tests/chaos/production/failover_test.go",
+        "tests/chaos/production/recovery_test.go",
+        "tests/chaos/production/rollout_test.go"
+      ]
+    },
+    {
+      "id": "M9-T01",
+      "milestone": "M9",
+      "name": "SYSTEM-BENCHMARK",
+      "role": "DevOps and QA Engineer",
+      "dependencies": [
+        "M8-T02"
+      ],
+      "owned_paths": "benchmarks/k6/, benchmarks/workloads/, benchmarks/reports/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T01-SYSTEM-BENCHMARK",
+      "planned_files": [
+        "benchmarks/k6/mixed.js",
+        "benchmarks/k6/nonstream.js",
+        "benchmarks/k6/stream.js",
+        "benchmarks/reports/README.md",
+        "benchmarks/workloads/README.md",
+        "benchmarks/workloads/manifest.yaml"
+      ]
+    },
+    {
+      "id": "M9-T02",
+      "milestone": "M9",
+      "name": "ROUTING-EVALUATION",
+      "role": "ML and Evaluation Engineer",
+      "dependencies": [
+        "M6-T02",
+        "M7-T02",
+        "M8-T02"
+      ],
+      "owned_paths": "evaluation/",
+      "status": "NOT_STARTED",
+      "packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T02-ROUTING-EVALUATION",
+      "planned_files": [
+        "evaluation/README.md",
+        "evaluation/datasets/README.md",
+        "evaluation/datasets/manifest.yaml",
+        "evaluation/experiments/baselines.py",
+        "evaluation/experiments/manifest.yaml",
+        "evaluation/experiments/metrics.py",
+        "evaluation/experiments/run.py",
+        "evaluation/pyproject.toml",
+        "evaluation/reports/README.md",
+        "evaluation/tests/test_metrics.py"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "GW-M0-T01-R01",
+      "milestone": "M0",
+      "task": "M0-T01",
+      "requirement": "Typed env configuration with bounded values and inference disabled",
+      "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
+      "implementation_locations": [],
+      "acceptance": "Invalid/missing config rejected; defaults valid; cannot activate inference",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T01-R02",
+      "milestone": "M0",
+      "task": "M0-T01",
+      "requirement": "Isolated public/management listeners; request ID, recovery, limits, timeouts, safe logging",
+      "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
+      "implementation_locations": [],
+      "acceptance": "HTTP contract: oversize, panic, spoofed ID, chunked limits, status and public isolation",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T01-R03",
+      "milestone": "M0",
+      "task": "M0-T01",
+      "requirement": "Context-aware bounded shutdown; readiness drain; deterministic cleanup",
+      "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
+      "implementation_locations": [],
+      "acceptance": "Bind collision, in-flight drain, signal, timeout, no leak; real process smoke",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T02-R01",
+      "milestone": "M0",
+      "task": "M0-T02",
+      "requirement": "pgx pool, startup ping, bounded pool, context-aware transaction and tenant-local state",
+      "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
+      "implementation_locations": [],
+      "acceptance": "Real PostgreSQL ping, transaction rollback, pool reuse tenant isolation, startup failure",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T02-R02",
+      "milestone": "M0",
+      "task": "M0-T02",
+      "requirement": "Goose migration up/down; app and migration role separation; no business tables",
+      "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
+      "implementation_locations": [],
+      "acceptance": "Real PostgreSQL migrate up/down/up, role denies schema writes/bypass, app connects",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T02-R03",
+      "milestone": "M0",
+      "task": "M0-T02",
+      "requirement": "Valkey client bounded timeout, validation and cleanup; required dependency fails closed",
+      "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
+      "implementation_locations": [],
+      "acceptance": "Real cache roundtrip, unavailable startup, timeout, outage and close",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T03-R01",
+      "milestone": "M0",
+      "task": "M0-T03",
+      "requirement": "Composition root connects dependency checks, liveness, readiness and private metrics",
+      "planned_paths": "internal/app/, internal/platform/observability/",
+      "implementation_locations": [],
+      "acceptance": "Run actual gateway, probe healthy/outage/recovery/drain; no public metrics/inference",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T03-R02",
+      "milestone": "M0",
+      "task": "M0-T03",
+      "requirement": "slog correlation, OpenTelemetry spans, bounded Prometheus metrics; no sensitive payload",
+      "planned_paths": "internal/app/, internal/platform/observability/",
+      "implementation_locations": [],
+      "acceptance": "Inspect captured logs/traces/metrics, bounded label set and redaction; exporter optional with verified wiring",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T04-R01",
+      "milestone": "M0",
+      "task": "M0-T04",
+      "requirement": "Supported pinned dependencies, lockfile, license/advisory review; repeatable Docker/Compose",
+      "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
+      "implementation_locations": [],
+      "acceptance": "Resolve modules; go mod verify; image pull/build; actual compose startup and role checks",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T04-R02",
+      "milestone": "M0",
+      "task": "M0-T04",
+      "requirement": "Working make targets and pinned least-privilege CI; unit/race/vet/integration/security",
+      "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
+      "implementation_locations": [],
+      "acceptance": "Execute make check, validate CI and no bypass; attach exit codes and logs",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M0-T04-R03",
+      "milestone": "M0",
+      "task": "M0-T04",
+      "requirement": "Authoritative docs, requirement traceability, dependency graph, ownership and independent M0 closure",
+      "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
+      "implementation_locations": [],
+      "acceptance": "Audit all IDs and runtime wiring; resolve proposed ADRs; no unverified status promoted",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M1-T01-R01",
+      "milestone": "M1",
+      "task": "M1-T01",
+      "requirement": "Freeze canonical request/response/errors/usage and capability model; reject unsupported fields",
+      "planned_paths": "internal/inference/contracts.go, internal/inference/validation.go, api/openapi/inference.yaml",
+      "implementation_locations": [
+        "internal/inference/contracts.go",
+        "internal/inference/validation.go",
+        "api/openapi/inference.yaml"
+      ],
+      "acceptance": "Contract fixtures invalid schema, unsupported feature, max tokens/context, unknown vs zero usage",
+      "tests": [
+        "internal/inference/contracts_test.go",
+        "internal/inference/validation_test.go",
+        "tests/contract/inference/openapi_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M1-T01-R02",
+      "milestone": "M1",
+      "task": "M1-T01",
+      "requirement": "Freeze stream event and response commit boundary",
+      "planned_paths": "internal/inference/contracts.go, internal/inference/validation.go, api/openapi/inference.yaml",
+      "implementation_locations": [
+        "internal/inference/contracts.go",
+        "internal/inference/validation.go",
+        "api/openapi/inference.yaml"
+      ],
+      "acceptance": "Contract fixture proves header/flush commits; terminal event and usage independent",
+      "tests": [
+        "internal/inference/contracts_test.go",
+        "internal/inference/validation_test.go",
+        "tests/contract/inference/openapi_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M1-T02-R01",
+      "milestone": "M1",
+      "task": "M1-T02",
+      "requirement": "Implement thin OpenAI-compatible local/cloud adapter and provider-specific OpenAI, Anthropic, Gemini translation; separate embedding interface when supported",
+      "planned_paths": "internal/provider/",
+      "implementation_locations": [
+        "internal/provider/usage.go",
+        "internal/provider/registry.go",
+        "internal/provider/errors.go",
+        "internal/provider/provider.go",
+        "internal/provider/capabilities.go",
+        "internal/provider/contracttest/fixtures.go",
+        "internal/provider/openai/adapter.go",
+        "internal/provider/anthropic/adapter.go",
+        "internal/provider/compatible/adapter.go",
+        "internal/provider/gemini/adapter.go"
+      ],
+      "acceptance": "Real HTTP contract fixture per provider: tool/multimodal capability, errors, finish, usage and unsupported fields",
+      "tests": [
+        "internal/provider/registry_test.go",
+        "internal/provider/openai/adapter_test.go",
+        "internal/provider/anthropic/adapter_test.go",
+        "internal/provider/compatible/adapter_test.go",
+        "internal/provider/gemini/adapter_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M1-T02-R02",
+      "milestone": "M1",
+      "task": "M1-T02",
+      "requirement": "One external attempt only; disable SDK retries/redirects as required; normalized dispatch certainty",
+      "planned_paths": "internal/provider/",
+      "implementation_locations": [
+        "internal/provider/usage.go",
+        "internal/provider/registry.go",
+        "internal/provider/errors.go",
+        "internal/provider/provider.go",
+        "internal/provider/capabilities.go",
+        "internal/provider/contracttest/fixtures.go",
+        "internal/provider/openai/adapter.go",
+        "internal/provider/anthropic/adapter.go",
+        "internal/provider/compatible/adapter.go",
+        "internal/provider/gemini/adapter.go"
+      ],
+      "acceptance": "Count upstream calls on timeout/429/5xx; cancel upstream; no hidden fallback; ambiguity preserved",
+      "tests": [
+        "internal/provider/registry_test.go",
+        "internal/provider/openai/adapter_test.go",
+        "internal/provider/anthropic/adapter_test.go",
+        "internal/provider/compatible/adapter_test.go",
+        "internal/provider/gemini/adapter_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M1-T03-R01",
+      "milestone": "M1",
+      "task": "M1-T03",
+      "requirement": "Implement chat API and SSE normalization using controlled isolated development fixtures; embeddings when supported",
+      "planned_paths": "internal/inference/handler.go, internal/inference/service.go, internal/streaming/, tests/contract/inference/",
+      "implementation_locations": [
+        "internal/inference/handler.go",
+        "internal/inference/service.go",
+        "internal/streaming/event.go",
+        "internal/streaming/sse.go",
+        "internal/streaming/commit.go"
+      ],
+      "acceptance": "SSE fragmented UTF-8, tools, finish, usage, slow consumer, disconnect, bounded buffering",
+      "tests": [
+        "internal/inference/handler_test.go",
+        "internal/inference/service_test.go",
+        "internal/streaming/sse_test.go",
+        "internal/streaming/commit_test.go",
+        "tests/contract/inference/openapi_test.go",
+        "tests/contract/inference/streaming_test.go",
+        "tests/contract/inference/api_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M1-T03-R02",
+      "milestone": "M1",
+      "task": "M1-T03",
+      "requirement": "Commit tracking, normalized errors, cancel context; production routes remain off",
+      "planned_paths": "internal/inference/handler.go, internal/inference/service.go, internal/streaming/, tests/contract/inference/",
+      "implementation_locations": [
+        "internal/inference/handler.go",
+        "internal/inference/service.go",
+        "internal/streaming/event.go",
+        "internal/streaming/sse.go",
+        "internal/streaming/commit.go"
+      ],
+      "acceptance": "Precommit error, postcommit terminal failure, no fake success, no public billable dispatch",
+      "tests": [
+        "internal/inference/handler_test.go",
+        "internal/inference/service_test.go",
+        "internal/streaming/sse_test.go",
+        "internal/streaming/commit_test.go",
+        "tests/contract/inference/openapi_test.go",
+        "tests/contract/inference/streaming_test.go",
+        "tests/contract/inference/api_test.go"
+      ],
+      "evidence": [
+        "evidence/m1/commands.json",
+        "evidence/m1/unit.log",
+        "evidence/m1/race.log",
+        "evidence/m1/smoke.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "local_code_checks": "PASSED"
+    },
+    {
+      "id": "GW-M2-T01-R01",
+      "milestone": "M2",
+      "task": "M2-T01",
+      "requirement": "Tenant/project/key ownership, high entropy key issuance, hash/HMAC, scoped auth, rotation/revocation",
+      "planned_paths": "internal/identity/, internal/tenant/, migrations/00200-00209*, queries/identity/",
+      "implementation_locations": [
+        "internal/identity/keys.go",
+        "internal/identity/auth.go",
+        "internal/identity/store.go",
+        "internal/identity/handler.go",
+        "internal/tenant/context.go",
+        "internal/tenant/tenant.go",
+        "internal/tenant/project.go",
+        "internal/app/identity.go",
+        "internal/app/app.go",
+        "cmd/identity-bootstrap/main.go",
+        "queries/identity/"
+      ],
+      "acceptance": "Real DB cross-tenant denial, key rotation/revocation, RLS missing context, constant-time verifier review",
+      "tests": [
+        "internal/identity/keys_test.go",
+        "internal/tenant/context_test.go",
+        "internal/identity/postgres_test.go",
+        "internal/identity/commit_ack_test.go",
+        "internal/identity/runtime_test.go"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/unit.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/release-smoke.json"
+      ],
+      "status": "BLOCKED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M2-T01-R02",
+      "milestone": "M2",
+      "task": "M2-T01",
+      "requirement": "Admin authorization and audit integration; tenant-safe FKs and role permissions",
+      "planned_paths": "internal/identity/, internal/tenant/, migrations/00200-00209*, queries/identity/",
+      "implementation_locations": [
+        "internal/tenant/store.go",
+        "internal/tenant/handler.go",
+        "internal/platform/persistence/postgres.go",
+        "migrations/00200_identity.sql",
+        "cmd/migrate/main.go",
+        "sqlc.yaml",
+        "queries/identity/db/"
+      ],
+      "acceptance": "Admin scope tests, RLS on each tenant table, app role cannot bypass or own",
+      "tests": [
+        "TestPostgresIdentity/rls_missing_invalid_context_and_composite_fk",
+        "TestPostgresIdentity/role_restrictions",
+        "TestPostgresIdentity/concurrent_transactions_and_pool_context",
+        "TestPostgresIdentity/scopes_project_boundary_and_cross_tenant",
+        "TestPostgresIdentity/audit_failure_rolls_back",
+        "TestIdentityMigrationDownAndUp",
+        "TestGatewayIdentityRuntime"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/release-smoke.json",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/evidence/govulncheck.log"
+      ],
+      "status": "BLOCKED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M2-T02-R01",
+      "milestone": "M2",
+      "task": "M2-T02",
+      "requirement": "Provider/model/version/pricing/endpoint capability catalog with secret references and historical resolution",
+      "planned_paths": "internal/catalog/, migrations/00210-00219*, queries/catalog/",
+      "implementation_locations": [
+        "internal/catalog/provider.go",
+        "internal/catalog/model.go",
+        "internal/catalog/endpoint.go",
+        "internal/catalog/pricing.go",
+        "internal/catalog/store.go",
+        "internal/catalog/store_queries.go",
+        "internal/catalog/handler.go",
+        "migrations/00210_catalog.sql",
+        "queries/catalog/"
+      ],
+      "acceptance": "Migration constraints, authorized models only, immutable history after deactivate",
+      "tests": [
+        "TestPostgresCatalog/registration_visibility_exact_money_and_history",
+        "TestPostgresCatalog/provider_kinds_and_capability_validation",
+        "TestPostgresCatalog/tenant_and_project_authorization",
+        "TestPostgresCatalog/postgres_constraints_immutability_and_rls",
+        "TestPostgresCatalog/concurrent_registry_updates_and_audit_rollback",
+        "TestCatalogGatewayRuntime"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/unit.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/race.log"
+      ],
+      "status": "BLOCKED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M2-T02-R02",
+      "milestone": "M2",
+      "task": "M2-T02",
+      "requirement": "SSRF controls for registered endpoints including DNS/IP validation, redirects, TLS identity and egress",
+      "planned_paths": "internal/catalog/, migrations/00210-00219*, queries/catalog/",
+      "implementation_locations": [
+        "internal/catalog/endpoint_security.go",
+        "internal/catalog/config.go",
+        "internal/catalog/service.go",
+        "internal/provider/provider.go",
+        "internal/app/identity.go",
+        "internal/app/app.go"
+      ],
+      "acceptance": "Rebinding/redirect/private address tests; explicit approved private endpoints allowed; secrets never exposed",
+      "tests": [
+        "TestEndpointURLAndAddressValidation",
+        "TestExplicitPrivateApprovalsAndEgress",
+        "TestActualM1TransportTLSRebindingAndNoReuse",
+        "TestActualTransportRedirectAndTLSFailures",
+        "TestProxyEnvironmentCannotBypassPinnedTransport",
+        "TestM1RequiresPolicyOutsideIsolatedLoopbackFixture",
+        "TestCredentialAndInternalMetadataRedaction",
+        "TestCatalogFactoryActualTransport"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/unit.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/evidence/race.log"
+      ],
+      "status": "BLOCKED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M2-T03-R01",
+      "milestone": "M2",
+      "task": "M2-T03",
+      "requirement": "Immutable versioned policy, atomic publication, aliases, scoped admin mutation and audit",
+      "planned_paths": "internal/governance/, internal/configuration/, internal/audit/, migrations/00220-00229*, queries/routing/",
+      "implementation_locations": [
+        "internal/governance/policy.go",
+        "internal/governance/store.go",
+        "internal/governance/publication.go",
+        "internal/governance/handler.go",
+        "internal/audit/",
+        "migrations/00220_routing_audit.sql",
+        "queries/routing/",
+        "internal/app/identity.go",
+        "internal/catalog/store.go",
+        "internal/tenant/store.go"
+      ],
+      "acceptance": "Concurrent publish, stale version, cross-tenant access, authorized model list, audit rollback",
+      "tests": [
+        "TestInvalidPolicies",
+        "TestPublicationAndRevocation",
+        "TestConcurrentPublicationAndAuditRollback",
+        "TestTenantProjectAndDatabaseGuards",
+        "TestPersistentAuditFailureRollsBackPolicyAndCatalog",
+        "TestPolicyLostCommitAcknowledgement/confirmed",
+        "TestPolicyLostCommitAcknowledgement/unknown",
+        "TestCatalogGatewayRuntime",
+        "TestIdentityMigrationDownAndUp",
+        "TestCorrelationAndInputRejection"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/unit-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/vet.log"
+      ],
+      "status": "BLOCKED",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M2-T03-R02",
+      "milestone": "M2",
+      "task": "M2-T03",
+      "requirement": "Snapshot consistency and revocation revalidation interface; fail closed on stale/unknown",
+      "planned_paths": "internal/governance/, internal/configuration/, internal/audit/, migrations/00220-00229*, queries/routing/",
+      "implementation_locations": [
+        "internal/configuration/snapshot.go",
+        "internal/governance/authorize.go",
+        "internal/catalog/store_queries.go",
+        "internal/tenant/store.go"
+      ],
+      "acceptance": "Policy revoked between plan and dispatch denies; local-only constraints cannot be bypassed",
+      "tests": [
+        "TestSnapshotImmutabilityAndRedaction",
+        "TestAtomicReplacementAndBoundedCache",
+        "TestConsistentSnapshotsDuringPublication",
+        "TestRevocationOrderingAtAuthorizationDecision",
+        "TestFreshnessPrincipalAndFailures",
+        "TestPrivacyFallbackAndSpendingContracts",
+        "TestPublicationAndRevocation",
+        "TestTenantProjectAndDatabaseGuards"
+      ],
+      "evidence": [
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/postgres-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/unit-race.log",
+        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/vet.log"
+      ],
+      "status": "BLOCKED",
+      "implementation_status": "IMPLEMENTED_UNVERIFIED",
+      "local_verification": "PASSED",
+      "subsequent_review": {
+        "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+        "local_result": "PASSED_WITH_FIXES",
+        "formal_status": "BLOCKED"
+      }
+    },
+    {
+      "id": "GW-M3-T01-R01",
+      "milestone": "M3",
+      "task": "M3-T01",
+      "requirement": "Hard filtering for privacy, tenant, region, capability, context, credential and budget feasibility",
+      "planned_paths": "internal/routing/candidate.go, internal/routing/policy.go",
+      "implementation_locations": [],
+      "acceptance": "Table tests each constraint plus combinations; local-only never cloud; no candidates explicit error",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M3-T02-R01",
+      "milestone": "M3",
+      "task": "M3-T02",
+      "requirement": "Direct, weighted random, least connections and local-first model/endpoint selection with deterministic test controls",
+      "planned_paths": "internal/routing/engine.go, internal/routing/decision.go, internal/routing/strategy/, internal/balancing/",
+      "implementation_locations": [],
+      "acceptance": "Seeded distribution, ties, capacity unavailable, route reason codes and snapshot version",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M3-T02-R02",
+      "milestone": "M3",
+      "task": "M3-T02",
+      "requirement": "Ordered permitted fallback plan not authorization; integration does not dispatch",
+      "planned_paths": "internal/routing/engine.go, internal/routing/decision.go, internal/routing/strategy/, internal/balancing/",
+      "implementation_locations": [],
+      "acceptance": "Policy change invalidates candidate at attempt boundary, no model substitution after commit; plan-only contract",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M4-T01-R01",
+      "milestone": "M4",
+      "task": "M4-T01",
+      "requirement": "RPM/TPM hierarchical distributed token limits, bounded local/distributed concurrency, bounded queue and fairness",
+      "planned_paths": "internal/admission/, internal/ratelimit/",
+      "implementation_locations": [],
+      "acceptance": "Real Valkey concurrent limit, expiry, cancellation, overload and failover strict fail-closed behavior",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M4-T01-R02",
+      "milestone": "M4",
+      "task": "M4-T01",
+      "requirement": "Capacity lease lifecycle and release on every path; lease expiry does not prove upstream ended",
+      "planned_paths": "internal/admission/, internal/ratelimit/",
+      "implementation_locations": [],
+      "acceptance": "Concurrent acquire/release, duplicate release, stale owner/fence and cancellation",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M4-T02-R01",
+      "milestone": "M4",
+      "task": "M4-T02",
+      "requirement": "Single execution owner: revalidate policy, admission, accounting precondition port, deadline, max attempts, jitter and retry budget",
+      "planned_paths": "internal/execution/, internal/endpointhealth/, internal/platform/reliability/",
+      "implementation_locations": [],
+      "acceptance": "Mock-only execution tests count attempts, local-only denial, no retry after commit; fail closed without accounting port",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M4-T02-R02",
+      "milestone": "M4",
+      "task": "M4-T02",
+      "requirement": "Circuit breaker scoped by failure domain, cancellation, bulkhead, timeout/TTFT/idle and unknown outcomes",
+      "planned_paths": "internal/execution/, internal/endpointhealth/, internal/platform/reliability/",
+      "implementation_locations": [],
+      "acceptance": "429/5xx/ambiguous timeout classification, retry storm, half-open limits, slow client and no leak",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T01-R01",
+      "milestone": "M5",
+      "task": "M5-T01",
+      "requirement": "Durable attempt identity and atomic hierarchical reservations, stable locks, pricing snapshot and intent before dispatch",
+      "planned_paths": "internal/billing/reservation*, internal/billing/budget*, migrations/00500-00509*, queries/billing/",
+      "implementation_locations": [],
+      "acceptance": "Real DB concurrent reservations no overspend; invalid amount/overflow, missing price, tenant isolation",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T01-R02",
+      "milestone": "M5",
+      "task": "M5-T01",
+      "requirement": "Idempotent operation readback resolves lost commit ACK; strict fail closed if unknown",
+      "planned_paths": "internal/billing/reservation*, internal/billing/budget*, migrations/00500-00509*, queries/billing/",
+      "implementation_locations": [],
+      "acceptance": "Inject commit loss, verify readback matching fields and no duplicate reservation; no dispatch on ambiguity",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T02-R01",
+      "milestone": "M5",
+      "task": "M5-T02",
+      "requirement": "Idempotent ledger settlement, adjustment, known/unknown usage, release only proven safe and overage accounting",
+      "planned_paths": "internal/billing/settlement*, internal/billing/reconciliation*, migrations/00510-00519*, cmd/worker/",
+      "implementation_locations": [],
+      "acceptance": "Concurrent duplicate settlement, actual cost exceeds reserve, absent usage not zero, immutable ledger",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T02-R02",
+      "milestone": "M5",
+      "task": "M5-T02",
+      "requirement": "Bounded fenced reconciliation and recovery independent of client; no blind replay or TTL release",
+      "planned_paths": "internal/billing/settlement*, internal/billing/reconciliation*, migrations/00510-00519*, cmd/worker/",
+      "implementation_locations": [],
+      "acceptance": "Kill/restart before/after dispatch, lost ACK, cancelled client, stale claim, no provider evidence retains hold",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T03-R01",
+      "milestone": "M5",
+      "task": "M5-T03",
+      "requirement": "Wire authenticating, policy, routing, admission, durable accounting and single provider attempt; admin usage/budget/request views",
+      "planned_paths": "internal/app/, api/openapi/admin.yaml, tests/e2e/mvp/, internal/billing/handler.go",
+      "implementation_locations": [],
+      "acceptance": "Real DB/cache + mock upstream end-to-end, cancellation, attempt accounting, unauthorized fallback blocked; tenant views isolated",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M5-T03-R02",
+      "milestone": "M5",
+      "task": "M5-T03",
+      "requirement": "Full MVP independent audit with production still disabled pending M8",
+      "planned_paths": "internal/app/, api/openapi/admin.yaml, tests/e2e/mvp/, internal/billing/handler.go",
+      "implementation_locations": [],
+      "acceptance": "All M0–M5 gates, no bypass, no mock quality claims; verify dependency/contract matrix",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M6-T01-R01",
+      "milestone": "M6",
+      "task": "M6-T01",
+      "requirement": "Collect GPU/KV/queue/TTFT/TPOT/error signals asynchronously with timestamp TTL, bounded load and SSRF protection",
+      "planned_paths": "internal/endpointhealth/gpu*, internal/endpointhealth/metrics*",
+      "implementation_locations": [],
+      "acceptance": "Stale/missing/scrape failure cases, no synchronous per-request fetch, no cross-tenant payload",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M6-T02-R01",
+      "milestone": "M6",
+      "task": "M6-T02",
+      "requirement": "Normalized GPU score, optional prefix affinity only if safe, capacity gates and fallback policy",
+      "planned_paths": "internal/balancing/gpu_aware.go, tests/contract/gpu/",
+      "implementation_locations": [],
+      "acceptance": "Stale signal fallback, herd effect and overload test, compare least-connections baseline; no capacity from metrics alone",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M7-T01-R01",
+      "milestone": "M7",
+      "task": "M7-T01",
+      "requirement": "Versioned intent/complexity/quality feature service with rule/embedding/classifier baseline; bounded concurrency/deadline",
+      "planned_paths": "services/semantic-router/, api/proto/semantic.proto",
+      "implementation_locations": [],
+      "acceptance": "Artifact reproducibility, held-out accuracy and quality, timeout/error contract; no data sent without policy",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M7-T01-R02",
+      "milestone": "M7",
+      "task": "M7-T01",
+      "requirement": "gRPC feature contract and deterministic fallback; sensitivity only advisory",
+      "planned_paths": "services/semantic-router/, api/proto/semantic.proto",
+      "implementation_locations": [],
+      "acceptance": "Unsupported version, missing confidence, no hard privacy bypass",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M7-T02-R01",
+      "milestone": "M7",
+      "task": "M7-T02",
+      "requirement": "Versioned normalized multi-objective utility and feature integration; quality score calibrated not invented",
+      "planned_paths": "internal/routing/semantic*, internal/routing/scoring.go",
+      "implementation_locations": [],
+      "acceptance": "Same workload static/local-first/cost vs adaptive, missing metrics, strict constraints, router overhead and privacy",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M8-T01-R01",
+      "milestone": "M8",
+      "task": "M8-T01",
+      "requirement": "Helm/Kubernetes non-root, private management, probes, TLS/network policy, secrets and bounded rollout/drain, PDB/HPA",
+      "planned_paths": "deploy/helm/, .github/workflows/release.yml",
+      "implementation_locations": [],
+      "acceptance": "Actual cluster rolling update, stream drain/scale-down, private endpoint denial; image and secret rotation verification",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M8-T02-R01",
+      "milestone": "M8",
+      "task": "M8-T02",
+      "requirement": "Verify HA PostgreSQL/Valkey failover, backup/restore, durable recovery, alerting and secret rotation",
+      "planned_paths": "tests/chaos/production/, deploy/runbooks/, internal/app/activation.go",
+      "implementation_locations": [],
+      "acceptance": "Actual failure injection and restore evidence; no single point claim without scoped tests",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M8-T02-R02",
+      "milestone": "M8",
+      "task": "M8-T02",
+      "requirement": "Explicit production activation gate and disabled unverified optional capabilities",
+      "planned_paths": "tests/chaos/production/, deploy/runbooks/, internal/app/activation.go",
+      "implementation_locations": [],
+      "acceptance": "Attempt enable before gates denied, verified policy/config accepted only after independent review; M6/M7 gates if enabled",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M9-T01-R01",
+      "milestone": "M9",
+      "task": "M9-T01",
+      "requirement": "Execute B01–B12 with reproducible workload and raw measurements, separate and combined streams/RPS",
+      "planned_paths": "benchmarks/k6/, benchmarks/workloads/, benchmarks/reports/",
+      "implementation_locations": [],
+      "acceptance": "Report RPS, p50/p99 overhead, errors/rejects, leaks, scaling and failure results against proposed targets; no unsupported claims",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M9-T02-R01",
+      "milestone": "M9",
+      "task": "M9-T02",
+      "requirement": "Evaluate E01–E09 applicable strategies using identical held-out tasks and pinned model/pricing",
+      "planned_paths": "evaluation/",
+      "implementation_locations": [],
+      "acceptance": "Quality, cost, TTFT, completion latency, policy violations, uncertainty; mock not quality; E09 only if cache implemented",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "GW-M9-T02-R02",
+      "milestone": "M9",
+      "task": "M9-T02",
+      "requirement": "Compare cost at matched quality and quality at matched cost; publish reproducible raw results",
+      "planned_paths": "evaluation/",
+      "implementation_locations": [],
+      "acceptance": "Independent reproduction; disclose missing backends, negative results and limitations",
+      "tests": [],
+      "evidence": [],
+      "status": "NOT_STARTED"
+    }
+  ],
+  "artifact_type": "IMPLEMENTED_M1_M2_T01_M2_T02_WITH_PRESERVED_FUTURE_SPECIFICATIONS"
+}

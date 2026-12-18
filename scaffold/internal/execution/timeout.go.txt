@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/execution/timeout.go
+// Milestone: M4
+// Owner: M4-T02
+//
+// Purpose / responsibilities:
+// Derive connect, first-token, idle and total deadline policies.
+//
+// Boundaries / invariants:
+// Never reset total deadline or leave unbounded background work.
+//
+// Dependency boundary:
+// Consumer-owned routing, provider, admission, revalidation and accounting ports; billing implementations wired by app.
+//
+// Verification expectations:
+// Test timeout precedence and cancellation.
+//
+// Task requirement context: GW-M4-T02-R01, GW-M4-T02-R02
+// Task prerequisites: M3-T02, M4-T01
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

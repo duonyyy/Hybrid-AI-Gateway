@@ -1,0 +1,13 @@
+# Local configuration and build output
+.env
+.env.*
+!.env.example
+/bin/
+*.exe
+*.test
+*.out
+*.log
+
+# Excluded local documentation and task tracking
+/docs/
+/tasks/

@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/catalog/pricing.sql
+-- Milestone: M2
+-- Owner: M2-T02
+--
+-- Purpose / responsibilities:
+-- Define immutable pricing snapshot reads and publication queries.
+--
+-- Boundaries / invariants:
+-- No overwrite of prices used by existing attempts.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test historical lookup and currency/unit constraints.
+--
+-- Task requirement context: GW-M2-T02-R01, GW-M2-T02-R02
+-- Task prerequisites: M1-T01, M2-T01
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

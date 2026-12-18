@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/endpointhealth/health_test.go
+// Milestone: M4
+// Owner: M4-T02
+//
+// Purpose / responsibilities:
+// Verify health.go: maintain active/passive endpoint health by appropriate failure domain.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Client cancellation is not automatically upstream failure. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Registered catalog destinations, bounded telemetry and approved HTTP clients; no synchronous routing-path scrape.
+//
+// Verification expectations:
+// Test health transitions, isolation and stale observations.
+//
+// Task requirement context: GW-M4-T02-R01, GW-M4-T02-R02
+// Task prerequisites: M3-T02, M4-T01
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

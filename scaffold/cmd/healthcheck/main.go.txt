@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: cmd/healthcheck/main.go
+// Milestone: M0
+// Owner: M0-T04
+//
+// Purpose / responsibilities:
+// Probe the configured management health/readiness endpoint for container checks.
+//
+// Boundaries / invariants:
+// Bound request duration; never log credentials or activate inference.
+//
+// Dependency boundary:
+// Owning composition/lifecycle contracts; keep executable entry point thin.
+//
+// Verification expectations:
+// Test healthy, unavailable and timed-out probes.
+//
+// Task requirement context: GW-M0-T04-R01, GW-M0-T04-R02, GW-M0-T04-R03
+// Task prerequisites: M0-T03
+// References: tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

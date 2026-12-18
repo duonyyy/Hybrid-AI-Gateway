@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/execution/retry.go
+// Milestone: M4
+// Owner: M4-T02
+//
+// Purpose / responsibilities:
+// Decide bounded retry/fallback eligibility and backoff using certainty and deadline.
+//
+// Boundaries / invariants:
+// Do not execute provider calls or retry ambiguous outcomes without approved safety.
+//
+// Dependency boundary:
+// Consumer-owned routing, provider, admission, revalidation and accounting ports; billing implementations wired by app.
+//
+// Verification expectations:
+// Test 429, 5xx, retry-after, budget and committed response.
+//
+// Task requirement context: GW-M4-T02-R01, GW-M4-T02-R02
+// Task prerequisites: M3-T02, M4-T01
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

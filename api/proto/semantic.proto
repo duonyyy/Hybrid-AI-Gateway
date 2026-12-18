@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: api/proto/semantic.proto
+// Milestone: M7
+// Owner: M7-T01
+//
+// Purpose / responsibilities:
+// Define versioned gRPC advisory feature request and response types.
+//
+// Boundaries / invariants:
+// No authorization decision or unapproved prompt transmission.
+//
+// Dependency boundary:
+// Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+//
+// Verification expectations:
+// Check schema compatibility, unsupported versions and missing confidence.
+//
+// Task requirement context: GW-M7-T01-R01, GW-M7-T01-R02
+// Task prerequisites: M5-T03
+// References: tasks/M7-SEMANTIC-ROUTING/M7-T01-SEMANTIC-FEATURES/TASK.md, docs/ROUTING_DESIGN.md, docs/SECURITY_MODEL.md, docs/EVALUATION_PROTOCOL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

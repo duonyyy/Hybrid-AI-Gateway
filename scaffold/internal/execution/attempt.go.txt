@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/execution/attempt.go
+// Milestone: M4
+// Owner: M4-T02
+//
+// Purpose / responsibilities:
+// Represent attempt identity, ordinal, selected target, deadline and normalized outcome.
+//
+// Boundaries / invariants:
+// Do not claim exactly-once external inference or infer no dispatch from timeout.
+//
+// Dependency boundary:
+// Consumer-owned routing, provider, admission, revalidation and accounting ports; billing implementations wired by app.
+//
+// Verification expectations:
+// Test identity and lifecycle transitions.
+//
+// Task requirement context: GW-M4-T02-R01, GW-M4-T02-R02
+// Task prerequisites: M3-T02, M4-T01
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T02-EXECUTION-OWNER/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

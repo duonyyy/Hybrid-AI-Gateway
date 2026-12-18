@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: deploy/helm/gateway/templates/pdb.yaml
+# Milestone: M8
+# Owner: M8-T01
+#
+# Purpose / responsibilities:
+# Set disruption tolerance consistent with replica availability.
+#
+# Boundaries / invariants:
+# Do not claim HA from a PDB alone.
+#
+# Dependency boundary:
+# Approved toolchain, runtime configuration and deployment/CI contracts; no bypass of activation or security gates.
+#
+# Verification expectations:
+# Test voluntary disruption under realistic replica counts.
+#
+# Task requirement context: GW-M8-T01-R01
+# Task prerequisites: M5-T03
+# References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T01-DEPLOYMENT/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

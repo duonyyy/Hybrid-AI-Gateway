@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/admission/lease_test.go
+// Milestone: M4
+// Owner: M4-T01
+//
+// Purpose / responsibilities:
+// Verify lease.go: manage capacity lease identity, owner/fence and idempotent release.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Expiry is not proof upstream stopped; no financial reservation. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Rate-limit and capacity contracts; platform cache for distributed operations; no provider or billing implementation.
+//
+// Verification expectations:
+// Test stale owner, duplicate release and concurrent acquire/release.
+//
+// Task requirement context: GW-M4-T01-R01, GW-M4-T01-R02
+// Task prerequisites: M2-T03
+// References: tasks/M4-RELIABILITY-ADMISSION/M4-T01-ADMISSION/TASK.md, docs/FAILURE_MODEL.md, docs/DATA_CONTRACTS.md, docs/ROUTING_DESIGN.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

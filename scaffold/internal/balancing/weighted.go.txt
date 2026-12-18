@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/balancing/weighted.go
+// Milestone: M3
+// Owner: M3-T02
+//
+// Purpose / responsibilities:
+// Perform weighted endpoint selection with injectable test randomness.
+//
+// Boundaries / invariants:
+// Reject invalid weights and ineligible endpoints.
+//
+// Dependency boundary:
+// Read-only eligible candidates and endpoint/capacity snapshots; no provider or billing writes.
+//
+// Verification expectations:
+// Test seeded distribution and zero/invalid weights.
+//
+// Task requirement context: GW-M3-T02-R01, GW-M3-T02-R02
+// Task prerequisites: M3-T01, M1-T03
+// References: tasks/M3-HYBRID-ROUTING/M3-T02-ROUTING-PLAN/TASK.md, docs/ROUTING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

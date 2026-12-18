@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00200_identity.sql
+-- Milestone: M2
+-- Owner: M2-T01
+--
+-- Purpose / responsibilities:
+-- Create tenant, project and key schema with tenant-safe references and RLS.
+--
+-- Boundaries / invariants:
+-- No plaintext keys or app role ownership.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test missing context, cross-tenant references and role restrictions.
+--
+-- Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+-- Task prerequisites: M0-T04
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

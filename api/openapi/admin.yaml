@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: api/openapi/admin.yaml
+# Milestone: M5
+# Owner: M5-T03
+#
+# Purpose / responsibilities:
+# Specify scoped management endpoints and administrative response/error schemas.
+#
+# Boundaries / invariants:
+# Do not expose secrets or unrestricted tenant access; preserve earlier identity/catalog contracts.
+#
+# Dependency boundary:
+# Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+#
+# Verification expectations:
+# Validate OpenAPI and compare authenticated contract fixtures.
+#
+# Task requirement context: GW-M5-T03-R01, GW-M5-T03-R02
+# Task prerequisites: M5-T02, M1-T03, M2-T03, M3-T02, M4-T02
+# References: tasks/M5-USAGE-BILLING/M5-T03-MVP-INTEGRATION/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

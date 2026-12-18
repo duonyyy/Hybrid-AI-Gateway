@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/tenant/handler.go
+// Milestone: M2
+// Owner: M2-T01
+//
+// Purpose / responsibilities:
+// Expose scoped tenant and project administrative operations.
+//
+// Boundaries / invariants:
+// Do not bypass admin authorization or leak unrelated tenants.
+//
+// Dependency boundary:
+// Scoped identity contracts and PostgreSQL persistence; no global tenant state.
+//
+// Verification expectations:
+// Test create/list scope, invalid input and denial.
+//
+// Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+// Task prerequisites: M0-T04
+// References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

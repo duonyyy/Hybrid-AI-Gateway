@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/routing/policy_test.go
+// Milestone: M3
+// Owner: M3-T01
+//
+// Purpose / responsibilities:
+// Verify policy.go: apply routing hard constraints to authorized request and snapshot inputs.
+//
+// Boundaries / invariants:
+// Preserve the production contract: No independent policy publication or optimization bypass. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Read-only catalog/governance snapshots, eligible candidates, balancing contracts and approved advisory features; no provider or billing persistence.
+//
+// Verification expectations:
+// Test local-only, region, capability and stale policy rejection.
+//
+// Task requirement context: GW-M3-T01-R01
+// Task prerequisites: M2-T03, M1-T01
+// References: tasks/M3-HYBRID-ROUTING/M3-T01-ELIGIBILITY/TASK.md, docs/ROUTING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

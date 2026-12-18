@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00210_catalog.sql
+-- Milestone: M2
+-- Owner: M2-T02
+--
+-- Purpose / responsibilities:
+-- Create provider, model, version, endpoint and pricing catalog schema.
+--
+-- Boundaries / invariants:
+-- Preserve historical identities and secret references; no inline secrets.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test constraints, version history and deactivation.
+--
+-- Task requirement context: GW-M2-T02-R01, GW-M2-T02-R02
+-- Task prerequisites: M1-T01, M2-T01
+-- References: tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

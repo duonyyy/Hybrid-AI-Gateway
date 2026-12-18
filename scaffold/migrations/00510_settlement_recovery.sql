@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00510_settlement_recovery.sql
+-- Milestone: M5
+-- Owner: M5-T02
+--
+-- Purpose / responsibilities:
+-- Create ledger settlement and fenced reconciliation storage.
+--
+-- Boundaries / invariants:
+-- Append-only ledger; no duplicate initial settlement or TTL release.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test concurrent settlement, stale claims and restart recovery.
+--
+-- Task requirement context: GW-M5-T02-R01, GW-M5-T02-R02
+-- Task prerequisites: M5-T01
+-- References: tasks/M5-USAGE-BILLING/M5-T02-SETTLEMENT-AND-RECOVERY/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

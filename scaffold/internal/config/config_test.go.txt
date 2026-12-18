@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/config/config_test.go
+// Milestone: M0
+// Owner: M0-T01
+//
+// Purpose / responsibilities:
+// Verify config.go: load typed environment configuration with bounded values and validation.
+//
+// Boundaries / invariants:
+// Preserve the production contract: Do not initialize network clients or permit M0 inference activation. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Standard library and approved configuration parsing; no runtime clients.
+//
+// Verification expectations:
+// Test invalid, missing, conflicting and secure defaults.
+//
+// Task requirement context: GW-M0-T01-R01, GW-M0-T01-R02, GW-M0-T01-R03
+// Task prerequisites: See task/architecture authority.
+// References: tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

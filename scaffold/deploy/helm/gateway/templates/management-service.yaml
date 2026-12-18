@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: deploy/helm/gateway/templates/management-service.yaml
+# Milestone: M8
+# Owner: M8-T01
+#
+# Purpose / responsibilities:
+# Expose private management endpoints to approved internal consumers.
+#
+# Boundaries / invariants:
+# No external load balancer or public ingress for health/metrics.
+#
+# Dependency boundary:
+# Approved toolchain, runtime configuration and deployment/CI contracts; no bypass of activation or security gates.
+#
+# Verification expectations:
+# Verify private service reachability and public denial.
+#
+# Task requirement context: GW-M8-T01-R01
+# Task prerequisites: M5-T03
+# References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T01-DEPLOYMENT/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

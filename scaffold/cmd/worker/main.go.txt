@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: cmd/worker/main.go
+// Milestone: M5
+// Owner: M5-T02
+//
+// Purpose / responsibilities:
+// Start and stop the bounded reconciliation worker process.
+//
+// Boundaries / invariants:
+// No direct inference replay; use billing recovery ownership and independent context.
+//
+// Dependency boundary:
+// Owning composition/lifecycle contracts; keep executable entry point thin.
+//
+// Verification expectations:
+// Test graceful shutdown and restart recovery.
+//
+// Task requirement context: GW-M5-T02-R01, GW-M5-T02-R02
+// Task prerequisites: M5-T01
+// References: tasks/M5-USAGE-BILLING/M5-T02-SETTLEMENT-AND-RECOVERY/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

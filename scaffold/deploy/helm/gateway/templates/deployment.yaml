@@ -1,0 +1,22 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: deploy/helm/gateway/templates/deployment.yaml
+# Milestone: M8
+# Owner: M8-T01
+#
+# Purpose / responsibilities:
+# Define gateway pods, probes, resource bounds and draining configuration.
+#
+# Boundaries / invariants:
+# Non-root, private management and bounded termination.
+#
+# Dependency boundary:
+# Approved toolchain, runtime configuration and deployment/CI contracts; no bypass of activation or security gates.
+#
+# Verification expectations:
+# Test rollout, scale-down and readiness in a real cluster.
+#
+# Task requirement context: GW-M8-T01-R01
+# Task prerequisites: M5-T03
+# References: tasks/M8-PRODUCTION-DEPLOYMENT/M8-T01-DEPLOYMENT/TASK.md, docs/DEPLOYMENT.md, docs/SECURITY_MODEL.md, docs/FAILURE_MODEL.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

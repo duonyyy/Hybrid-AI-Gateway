@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/catalog/service.go
+// Milestone: M2
+// Owner: M2-T02
+//
+// Purpose / responsibilities:
+// Coordinate authorized catalog operations and registered target resolution.
+//
+// Boundaries / invariants:
+// Do not execute inference or own policy publication.
+//
+// Dependency boundary:
+// Scoped identity, persistence and normalized capabilities; no routing execution.
+//
+// Verification expectations:
+// Test capability resolution, version history and endpoint validation.
+//
+// Task requirement context: GW-M2-T02-R01, GW-M2-T02-R02
+// Task prerequisites: M1-T01, M2-T01
+// References: tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

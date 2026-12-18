@@ -1,0 +1,30 @@
+# FILE SPECIFICATION — L2 STANDARD
+# Path: .editorconfig
+# Milestone: M0
+# Owner: M0-T04
+#
+# Purpose / responsibilities:
+# Declare consistent editor formatting across source and configuration files.
+#
+# Boundaries / invariants:
+# Do not replace gofmt or language-specific formatters.
+#
+# Dependency boundary:
+# Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
+#
+# Verification expectations:
+# Validate patterns and newline conventions.
+#
+# Task requirement context: GW-M0-T04-R01, GW-M0-T04-R02, GW-M0-T04-R03
+# Task prerequisites: M0-T03
+# References: tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+# Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+
+root = true
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+[*.go]
+indent_style = tab

@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+scaffold
+docs
+tasks
+tests
+benchmarks
+evaluation
+services
+deploy
+evidence
+bin
+*.zip
+*.log

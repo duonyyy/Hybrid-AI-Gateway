@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/tenant/isolation_test.go
+// Milestone: M2
+// Owner: M2-T01
+//
+// Purpose / responsibilities:
+// Verify tenant/project isolation through real database policies and authorization.
+//
+// Boundaries / invariants:
+// No RLS bypass or missing-context default tenant.
+//
+// Dependency boundary:
+// Scoped identity contracts and PostgreSQL persistence; no global tenant state.
+//
+// Verification expectations:
+// Test cross-tenant FK, unset tenant and pool reuse.
+//
+// Task requirement context: GW-M2-T01-R01, GW-M2-T01-R02
+// Task prerequisites: M0-T04
+// References: tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md, docs/DOMAIN_MODEL.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

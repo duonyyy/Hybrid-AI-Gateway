@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: queries/billing/budgets.sql
+-- Milestone: M5
+-- Owner: M5-T01
+--
+-- Purpose / responsibilities:
+-- Define atomic budget reads and conditional reservation/balance updates.
+--
+-- Boundaries / invariants:
+-- No floating-point money or partial hierarchical commits.
+--
+-- Dependency boundary:
+-- Owning schema migration, scoped transaction and sqlc contract; no unapproved cross-domain SQL.
+--
+-- Verification expectations:
+-- Test real DB overspend races and lock ordering.
+--
+-- Task requirement context: GW-M5-T01-R01, GW-M5-T01-R02
+-- Task prerequisites: M4-T02
+-- References: tasks/M5-USAGE-BILLING/M5-T01-DURABLE-RESERVATIONS/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

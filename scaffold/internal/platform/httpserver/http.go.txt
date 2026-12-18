@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/httpserver/http.go
+// Milestone: M0
+// Owner: M0-T01
+//
+// Purpose / responsibilities:
+// Provide isolated HTTP listeners and middleware for IDs, recovery, limits, logging and timeouts.
+//
+// Boundaries / invariants:
+// Preserve SSE commitment; no public management routes or raw payload logging.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test chunked oversize, spoofed ID, panic and postcommit failure.
+//
+// Task requirement context: GW-M0-T01-R01, GW-M0-T01-R02, GW-M0-T01-R03
+// Task prerequisites: See task/architecture authority.
+// References: tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/app/app.go
+// Milestone: M0
+// Owner: M0-T03
+//
+// Purpose / responsibilities:
+// Compose M0 configuration, listeners, infrastructure and telemetry dependencies.
+//
+// Boundaries / invariants:
+// No future inference implementation; clean up partially initialized resources.
+//
+// Dependency boundary:
+// Composition root may wire feature packages and platform resources; feature packages must not depend on app.
+//
+// Verification expectations:
+// Test startup, readiness, outage, recovery and shutdown.
+//
+// Task requirement context: GW-M0-T03-R01, GW-M0-T03-R02
+// Task prerequisites: M0-T01, M0-T02
+// References: tasks/M0-FOUNDATION/M0-T03-TELEMETRY-AND-WIRING/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

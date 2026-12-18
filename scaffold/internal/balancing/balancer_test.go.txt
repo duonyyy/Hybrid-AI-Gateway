@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/balancing/balancer_test.go
+// Milestone: M3
+// Owner: M3-T02
+//
+// Purpose / responsibilities:
+// Verify balancer.go: select an eligible endpoint for the selected logical model using approved strategy inputs.
+//
+// Boundaries / invariants:
+// Preserve the production contract: No provider call, capacity reservation or bypass of hard filters. Fixtures must not be reported as runtime evidence.
+//
+// Dependency boundary:
+// Read-only eligible candidates and endpoint/capacity snapshots; no provider or billing writes.
+//
+// Verification expectations:
+// Test empty candidates, capacity unavailable and ties.
+//
+// Task requirement context: GW-M3-T02-R01, GW-M3-T02-R02
+// Task prerequisites: M3-T01, M1-T03
+// References: tasks/M3-HYBRID-ROUTING/M3-T02-ROUTING-PLAN/TASK.md, docs/ROUTING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

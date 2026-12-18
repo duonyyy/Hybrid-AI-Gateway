@@ -1,0 +1,25 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/billing/reconciliation_store.go
+// Milestone: M5
+// Owner: M5-T02
+//
+// Purpose / responsibilities:
+// Claim and persist reconciliation progress with lease/fence and durable operation identity.
+//
+// Boundaries / invariants:
+// Reject stale claims; never unlock funds solely on expiry.
+//
+// Dependency boundary:
+// PostgreSQL persistence, immutable pricing and attempt/usage contracts; no provider inference or execution implementation import cycle.
+//
+// Contract:
+// Claim identity, lease/fence and evidence -> guarded durable progress; stale claims rejected.
+//
+// Verification expectations:
+// Test concurrent claims, stale fences and lost ACK readback.
+//
+// Task requirement context: GW-M5-T02-R01, GW-M5-T02-R02
+// Task prerequisites: M5-T01
+// References: tasks/M5-USAGE-BILLING/M5-T02-SETTLEMENT-AND-RECOVERY/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: tests/integration/dependencies_test.go
+// Milestone: M0
+// Owner: M0-T04
+//
+// Purpose / responsibilities:
+// Verify actual PostgreSQL/Valkey roles, migrations, pool reuse and dependency readiness.
+//
+// Boundaries / invariants:
+// Do not replace infrastructure with mocks or silently skip missing prerequisites.
+//
+// Dependency boundary:
+// Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.
+//
+// Verification expectations:
+// Run real dependency startup, outage, recovery and cleanup.
+//
+// Task requirement context: GW-M0-T04-R01, GW-M0-T04-R02, GW-M0-T04-R03
+// Task prerequisites: M0-T03
+// References: tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

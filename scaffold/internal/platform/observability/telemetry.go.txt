@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/observability/telemetry.go
+// Milestone: M0
+// Owner: M0-T03
+//
+// Purpose / responsibilities:
+// Initialize slog, OpenTelemetry and bounded Prometheus instruments.
+//
+// Boundaries / invariants:
+// No secrets/raw prompts or unbounded metric labels; optional exporter failure explicit.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test captured logs, traces, metrics and cleanup.
+//
+// Task requirement context: GW-M0-T03-R01, GW-M0-T03-R02
+// Task prerequisites: M0-T01, M0-T02
+// References: tasks/M0-FOUNDATION/M0-T03-TELEMETRY-AND-WIRING/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

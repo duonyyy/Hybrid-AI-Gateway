@@ -1,0 +1,25 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/endpointhealth/metrics.go
+// Milestone: M6
+// Owner: M6-T01
+//
+// Purpose / responsibilities:
+// Publish timestamped endpoint metric snapshots with explicit missing/stale indicators.
+//
+// Boundaries / invariants:
+// No synchronous scrape in routing hot path; no capacity claims from metrics.
+//
+// Dependency boundary:
+// Registered catalog destinations, bounded telemetry and approved HTTP clients; no synchronous routing-path scrape.
+//
+// Contract:
+// Timestamped approved observations -> immutable freshness-aware snapshot.
+//
+// Verification expectations:
+// Test TTL, concurrent snapshots and failed refresh.
+//
+// Task requirement context: GW-M6-T01-R01
+// Task prerequisites: M5-T03
+// References: tasks/M6-GPU-AWARE-ROUTING/M6-T01-METRICS-COLLECTOR/TASK.md, docs/ROUTING_DESIGN.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

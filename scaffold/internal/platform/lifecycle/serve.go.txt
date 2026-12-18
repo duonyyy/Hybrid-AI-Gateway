@@ -1,0 +1,22 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/platform/lifecycle/serve.go
+// Milestone: M0
+// Owner: M0-T01
+//
+// Purpose / responsibilities:
+// Coordinate listeners, readiness drain, signal handling and bounded graceful shutdown.
+//
+// Boundaries / invariants:
+// No resource leaks or indefinite waits; close partially initialized resources.
+//
+// Dependency boundary:
+// Standard library and approved infrastructure libraries only; no feature-layer dependencies.
+//
+// Verification expectations:
+// Test bind collision, in-flight drain and forced cancellation.
+//
+// Task requirement context: GW-M0-T01-R01, GW-M0-T01-R02, GW-M0-T01-R03
+// Task prerequisites: See task/architecture authority.
+// References: tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP/TASK.md, docs/ARCHITECTURE.md, docs/CODING_STANDARDS.md, docs/SECURITY_MODEL.md, docs/DEPLOYMENT.md, docs/OBSERVABILITY.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

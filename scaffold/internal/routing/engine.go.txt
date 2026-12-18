@@ -1,0 +1,25 @@
+// FILE SPECIFICATION — L2 STANDARD
+// Path: internal/routing/engine.go
+// Milestone: M3
+// Owner: M3-T02
+//
+// Purpose / responsibilities:
+// Construct ordered policy-compliant routing plan from eligible model and endpoint candidates.
+//
+// Boundaries / invariants:
+// No external inference, retry execution, budget reservation or direct database access.
+//
+// Dependency boundary:
+// Read-only catalog/governance snapshots, eligible candidates, balancing contracts and approved advisory features; no provider or billing persistence.
+//
+// Contract:
+// Authorized request + immutable policy + eligible candidate/metric snapshots -> ordered plan or normalized rejection; no dispatch permission.
+//
+// Verification expectations:
+// Test direct/local-first/weighted/least-inflight, no candidate, ties and fallback revalidation contract.
+//
+// Task requirement context: GW-M3-T02-R01, GW-M3-T02-R02
+// Task prerequisites: M3-T01, M1-T03
+// References: tasks/M3-HYBRID-ROUTING/M3-T02-ROUTING-PLAN/TASK.md, docs/ROUTING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/SECURITY_MODEL.md
+// Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

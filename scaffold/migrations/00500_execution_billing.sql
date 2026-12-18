@@ -1,0 +1,22 @@
+-- FILE SPECIFICATION — L2 STANDARD
+-- Path: migrations/00500_execution_billing.sql
+-- Milestone: M5
+-- Owner: M5-T01
+--
+-- Purpose / responsibilities:
+-- Create durable execution attempts, hierarchical budgets and reservations.
+--
+-- Boundaries / invariants:
+-- Use checked monetary units, unique operation identity and tenant-safe references.
+--
+-- Dependency boundary:
+-- Approved schema sequence, Goose and role grants; do not require future milestones to migrate active schema.
+--
+-- Verification expectations:
+-- Test concurrent reserve, invalid amounts and lost ACK.
+--
+-- Task requirement context: GW-M5-T01-R01, GW-M5-T01-R02
+-- Task prerequisites: M4-T02
+-- References: tasks/M5-USAGE-BILLING/M5-T01-DURABLE-RESERVATIONS/TASK.md, docs/BILLING_DESIGN.md, docs/DATA_CONTRACTS.md, docs/FAILURE_MODEL.md
+-- Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
+

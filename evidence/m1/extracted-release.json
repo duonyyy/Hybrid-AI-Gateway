@@ -1,0 +1,10 @@
+{
+  "archive": "hybrid-ai-gateway-M1-local-release.zip",
+  "platform": "linux/amd64",
+  "binary_checksums": "PASSED",
+  "start_script": "start.sh",
+  "readiness": "PASSED",
+  "chat": "PASSED",
+  "sigterm_exit_code": 0,
+  "cloud_calls": 0
+}
