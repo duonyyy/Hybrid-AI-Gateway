@@ -2,6 +2,8 @@
 
 **Hybrid AI Gateway** là hệ thống điều phối AI inference độc lập, hiệu năng cao được viết bằng **Go**, giúp kết nối và quản lý thống nhất giữa các **GPU server nội bộ (local)** và các **cloud AI provider**. Gateway cung cấp một điểm truy cập API thống nhất (tương thích chuẩn OpenAI) cho các nền tảng AI Agent, Advanced RAG, VLM và các ứng dụng doanh nghiệp mà không phụ thuộc vào mã nguồn của từng ứng dụng.
 
+![Hybrid AI Gateway Overview](assets/overview.jpg)
+
 > [!IMPORTANT]
 > **Trạng thái hiện tại:** Mã nguồn hiện bao gồm nền tảng **M0**, các fixture inference/provider **M1** và phân hệ quản trị **M2** (Identity, Model Catalog, Policy Publication & Audit). **Public production inference hiện vẫn đang tắt.** Các cổng nghiệm thu chính thức, đóng băng tiên quyết và rà soát độc lập của M2 vẫn đang mở.
 
