@@ -23,20 +23,7 @@ Khi vận hành nhiều mô hình AI trong môi trường thực tế, các đ�
 
 Hệ thống được thiết kế theo hướng **Modular Monolith** (tách rõ ranh giới **Control Plane** và **Data Plane** ngay từ cấu trúc gói Go) và sẵn sàng mở rộng thành kiến trúc phân tán:
 
-```mermaid
-flowchart LR
-    Client["AI Agents / RAG / Apps"] --> Public["Public HTTP / Inference API"]
-    Public --> Auth["Identity & Governance (RLS / Scopes)"]
-    Auth --> Plan["Routing & Policy Snapshot"]
-    Plan --> Exec["Execution & Admission (M3–M5)"]
-    Exec --> Adapter["Provider Adapter"]
-    Adapter --> Local["Local Engines (vLLM / SGLang / Ollama)"]
-    Adapter --> Cloud["Cloud Providers (OpenAI / Anthropic / Gemini)"]
-
-    Admin["Private Control Plane"] --> Catalog["Catalog & Policy Publication"]
-    Catalog --> PG[("PostgreSQL 16+")]
-    Auth --> PG
-```
+![Hybrid AI Gateway System Architecture](assets/architecture.webp)
 
 ### Thành phần & công nghệ chính
 
