@@ -104,7 +104,19 @@ func pageID(after string) (string, error) {
 	}
 	return after, nil
 }
-func marshalCaps(c inference.Capabilities) []byte { raw, _ := json.Marshal(c); return raw }
+
+// The persisted M2 schema predates the canonical API spelling. Keep writes in
+// that storage format so correcting M1 JSON names does not invalidate DB checks.
+func marshalCaps(c inference.Capabilities) []byte {
+	raw, _ := json.Marshal(map[string]any{
+		"chat": c.Chat, "embeddings": c.Embeddings, "streaming": c.Streaming,
+		"images": c.Images, "audio": c.Audio, "tools": c.Tools,
+		"structured__output": c.StructuredOutput, "sampling": c.Sampling, "stop": c.Stop,
+		"embedding__dimensions": c.EmbeddingDimensions,
+		"context__tokens":       c.ContextTokens, "max__output__tokens": c.MaxOutputTokens,
+	})
+	return raw
+}
 func parseCaps(raw []byte) inference.Capabilities {
 	var c inference.Capabilities
 	_ = json.Unmarshal(raw, &c)

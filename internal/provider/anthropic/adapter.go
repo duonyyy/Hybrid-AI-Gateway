@@ -190,6 +190,10 @@ func (e *events) Decode(_ string, b []byte) ([]inference.StreamEvent, bool, erro
 	if json.Unmarshal(b, &w) != nil {
 		return nil, false, provider.Unsupported()
 	}
+	if w.Type != "ping" && w.Type != "message_start" && !e.started ||
+		e.finished && w.Type != "ping" && w.Type != "message_stop" {
+		return nil, false, provider.Unsupported()
+	}
 	out := []inference.StreamEvent{}
 	switch w.Type {
 	case "ping", "content_block_stop":

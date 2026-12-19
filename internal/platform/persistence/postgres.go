@@ -80,8 +80,9 @@ func ValidateAppRole(ctx context.Context, pool *pgxpool.Pool) error {
  AND NOT pg_has_role(current_user,'hgw_identity_lookup','MEMBER')
  AND NOT pg_has_role(current_user,'hgw_identity_bootstrap','MEMBER')
  AND NOT has_schema_privilege(current_user,'identity','CREATE')
- AND NOT EXISTS(SELECT FROM pg_roles WHERE rolname IN ('hgw_catalog_owner','hgw_governance_owner') AND pg_has_role(current_user,oid,'MEMBER'))
- AND NOT EXISTS(SELECT FROM pg_namespace WHERE nspname IN ('catalog','routing','audit') AND has_schema_privilege(current_user,oid,'CREATE'))
+ AND NOT EXISTS(SELECT FROM pg_roles WHERE rolname IN ('hgw_meta_owner','hgw_catalog_owner','hgw_governance_owner') AND pg_has_role(current_user,oid,'MEMBER'))
+ AND NOT EXISTS(SELECT FROM pg_namespace WHERE nspname IN ('gateway_meta','catalog','routing','audit') AND has_schema_privilege(current_user,oid,'CREATE'))
+ AND (NOT EXISTS(SELECT FROM pg_namespace WHERE nspname='gateway_meta') OR has_schema_privilege(current_user,'gateway_meta','USAGE'))
  AND NOT EXISTS(SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
   WHERE n.nspname IN ('identity','catalog','routing','audit') AND c.relkind='r' AND
   (pg_has_role(current_user,c.relowner,'MEMBER') OR NOT c.relrowsecurity OR NOT c.relforcerowsecurity))`).Scan(&safe)

@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Check formatting
+        run: |
+          unformatted="$(gofmt -l cmd internal tests migrations)"
+          if [ -n "$unformatted" ]; then
+            echo "Unformatted files:" >&2
+            echo "$unformatted" >&2
+            exit 1
+          fi
+      - name: Verify modules
+        run: go mod verify
+      - name: Vet all packages
+        run: go vet -tags=integration ./...
+      - name: Build binaries
+        run: go build -buildvcs=false ./...
+      - name: Run unit and contract tests with race detector
+        run: go test -race -count=1 ./...
+
+  integration:
+    runs-on: ubuntu-24.04
+    needs: verify
+    services:
+      postgres:
+        image: postgres:16-bookworm
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_postgres_password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+      valkey:
+        image: valkey/valkey:8.1-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="valkey-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Run real PostgreSQL and Valkey integration tests
+        env:
+          M2_TEST_ADMIN_DSN: postgres://postgres:ci_postgres_password@127.0.0.1:5432/postgres?sslmode=disable
+          M0_TEST_VALKEY_URL: redis://127.0.0.1:6379/0
+        run: go test -tags=integration -race -count=1 ./...
+
+  docker:
+    runs-on: ubuntu-24.04
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and smoke test Docker Compose fixture
+        run: bash deploy/docker/smoke.sh

@@ -22,7 +22,11 @@
 
 package inference
 
-import "testing"
+import (
+	"encoding/json"
+	"strings"
+	"testing"
+)
 
 func TestCommitment(t *testing.T) {
 	for _, c := range []ResponseCommitment{{HeadersWritten: true}, {BodyWritten: true}, {Flushed: true}} {
@@ -41,5 +45,28 @@ func TestCommitment(t *testing.T) {
 	e := StreamEvent{Kind: TerminalSuccess}
 	if e.Usage != nil {
 		t.Fatal("terminal implies usage")
+	}
+}
+
+func TestStoredCapabilityCompatibility(t *testing.T) {
+	legacy := `{"chat":true,"embedding__dimensions":true,"structured__output":true,"context__tokens":8192,"max__output__tokens":1024}`
+	var caps Capabilities
+	if err := json.Unmarshal([]byte(legacy), &caps); err != nil {
+		t.Fatal(err)
+	}
+	if !caps.Chat || !caps.EmbeddingDimensions || !caps.StructuredOutput || caps.ContextTokens != 8192 || caps.MaxOutputTokens != 1024 {
+		t.Fatalf("stored capabilities lost: %+v", caps)
+	}
+	data, err := json.Marshal(caps)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), "__") {
+		t.Fatalf("legacy names written: %s", data)
+	}
+	for _, raw := range []string{`{"context__tokens":8192,"context_tokens":1}`, `{"unknown":true}`, `null`} {
+		if json.Unmarshal([]byte(raw), &caps) == nil {
+			t.Fatalf("invalid capabilities accepted: %s", raw)
+		}
 	}
 }

@@ -1,4 +1,4 @@
-.PHONY: run build test format up down logs
+.PHONY: run build test check format up down logs compose-smoke
 run:
 	GATEWAY_MODE=fixture go run -buildvcs=false ./cmd/gateway
 build:
@@ -8,7 +8,12 @@ build:
 	go build -buildvcs=false -o bin/migrate ./cmd/migrate
 	go build -buildvcs=false -o bin/identity-bootstrap ./cmd/identity-bootstrap
 test:
-	go test ./...
+	go test -race -count=1 ./...
+check:
+	go mod verify
+	go vet -tags=integration ./...
+	go build -buildvcs=false ./...
+	go test -race -count=1 ./...
 format:
 	gofmt -w cmd internal tests
 up:
@@ -17,6 +22,8 @@ down:
 	docker compose down
 logs:
 	docker compose logs -f gateway
+compose-smoke:
+	bash deploy/docker/smoke.sh
 
 .PHONY: sqlc identity-integration migrate-up migrate-down
 sqlc:

@@ -394,8 +394,17 @@ type boundedBody struct {
 }
 
 func (b *boundedBody) Read(data []byte) (int, error) {
+	if len(data) == 0 {
+		return 0, nil
+	}
 	if b.remaining <= 0 {
-		return 0, errors.New("upstream response budget exceeded")
+		// Probe one byte to distinguish a body exactly at the limit from overflow.
+		var probe [1]byte
+		count, err := b.ReadCloser.Read(probe[:])
+		if count > 0 {
+			return 0, errors.New("upstream response budget exceeded")
+		}
+		return 0, err
 	}
 	if int64(len(data)) > b.remaining {
 		data = data[:b.remaining]

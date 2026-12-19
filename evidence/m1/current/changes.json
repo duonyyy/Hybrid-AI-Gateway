@@ -1,0 +1,66 @@
+{
+  "scope": "M1-T01, M1-T02, M1-T03; repair only blocking M0 defects and preserve M2 capability storage",
+  "source_modified": [
+    "internal/platform/httpserver/http.go",
+    "internal/platform/httpserver/upgrade_test.go",
+    "internal/platform/observability/telemetry_test.go",
+    "internal/inference/contracts.go",
+    "internal/inference/contracts_test.go",
+    "internal/inference/handler.go",
+    "internal/inference/handler_test.go",
+    "internal/provider/provider.go",
+    "internal/provider/anthropic/adapter.go",
+    "internal/provider/anthropic/adapter_test.go",
+    "internal/catalog/store.go",
+    "tests/contract/inference/api_test.go",
+    "tests/contract/inference/openapi_test.go"
+  ],
+  "source_added": [
+    "internal/app/app_test.go",
+    "internal/catalog/capability_storage_test.go",
+    "internal/provider/bounds_test.go",
+    "internal/provider/rich_contract_test.go"
+  ],
+  "source_deleted": [],
+  "preserved_preexisting_changes": [
+    "Makefile",
+    "go.mod",
+    "go.sum",
+    "internal/app/app.go",
+    "internal/config/config.go",
+    "internal/platform/persistence/postgres.go",
+    ".github/workflows/ci.yml",
+    "deploy/",
+    "internal/config/config_test.go",
+    "internal/platform/cache/",
+    "internal/platform/lifecycle/",
+    "internal/platform/observability/telemetry.go",
+    "internal/platform/httpserver/http_test.go",
+    "migrations/00001_foundation.sql",
+    "migrations/00002_app_schema_usage.sql",
+    "tests/integration/dependencies_test.go"
+  ],
+  "artifacts_modified": [
+    "M1_REPORT.md",
+    "HANDOFF.md",
+    "TRACEABILITY_MATRIX.json",
+    "tasks/M1-PROVIDER-INFERENCE/README.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/REPORT.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/VERIFICATION.json",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/HANDOFF.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/ACCEPTANCE.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/REPORT.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/VERIFICATION.json",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/HANDOFF.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/ACCEPTANCE.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/REPORT.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/VERIFICATION.json",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/HANDOFF.md",
+    "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/ACCEPTANCE.md"
+  ],
+  "artifacts_added": [
+    "tasks/M1-PROVIDER-INFERENCE/REPORT.md",
+    "tasks/M1-PROVIDER-INFERENCE/HANDOFF.md",
+    "evidence/m1/current/"
+  ]
+}

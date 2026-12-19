@@ -36,6 +36,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"hybrid-ai-gateway/internal/platform/httpserver"
 	"hybrid-ai-gateway/internal/streaming"
 )
 
@@ -245,12 +246,15 @@ func (h *Handler) ServeHTTP(response http.ResponseWriter, request *http.Request)
 		http.NotFound(writer, request)
 		return
 	}
-	idBytes := make([]byte, 16)
-	if _, err := rand.Read(idBytes); err != nil {
-		h.writeError(writer, "", apiFailure("internal_error", 500))
-		return
+	id := httpserver.RequestIDFromContext(request.Context())
+	if id == "" {
+		idBytes := make([]byte, 16)
+		if _, err := rand.Read(idBytes); err != nil {
+			h.writeError(writer, "", apiFailure("internal_error", 500))
+			return
+		}
+		id = "chatcmpl-" + hex.EncodeToString(idBytes)
 	}
-	id := "chatcmpl-" + hex.EncodeToString(idBytes)
 	writer.Header().Set("X-Request-ID", id)
 	if !h.service.enabled() {
 		h.writeError(writer, id, apiFailure("inference_disabled", 503))

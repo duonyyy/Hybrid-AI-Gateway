@@ -1,14 +1,9 @@
-# M1 handoff
+# M1 — Handoff hiện tại
 
-Read README.md to run the included Windows or Linux binary. The default start
-scripts use explicit synthetic fixture mode. Native mode without an environment
-setting is disabled. Docker Compose is an alternative source-build path.
+Implementation: IMPLEMENTED_UNVERIFIED. Closure: BLOCKED.
 
-M1 code has passed the checks recorded in M1_REPORT.md and evidence/m1/. OpenAPI is
-aligned with the transport; SDK dependencies are pinned. The selected official
-OpenAI SDK provides generic HTTP/SSE for the provider codecs. See the implementation
-decision document for the evaluated native-provider SDK alternatives.
+Code và scoped tests đã hoàn tất. Xem [M1_REPORT.md](M1_REPORT.md) và evidence/m1/current/commands.json để xem sửa đổi, source/test mapping, raw evidence và các gate chưa qua.
 
-Windows execution, Docker execution, real cloud calls, independent review and full
-prerequisite/production gates remain outside this local verification. Source and
-binary checksums are included. Stop here at M1.
+Binary Windows hiện tại: bin/gateway-windows-amd64.exe, start.cmd chọn fixture mode khi chưa đặt GATEWAY_MODE. Fixture dùng dữ liệu synthetic và upstream loopback; không có public production dispatch.
+
+Cần hoàn tất race (GCC/CGO), PostgreSQL/Valkey integration, prerequisite M0 và review độc lập trước khi đóng milestone.

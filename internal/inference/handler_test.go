@@ -25,6 +25,8 @@ package inference_test
 import (
 	"context"
 	"errors"
+	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -140,5 +142,60 @@ func TestIdleTimeoutCancelsUpstream(t *testing.T) {
 	result := requestHandler(t, backend, `{"model":"fixture","messages":[{"role":"user","content":"x"}],"stream":true}`, options)
 	if !cancelled || strings.Contains(result.Body.String(), "[DONE]") {
 		t.Fatal("idle cancellation failed")
+	}
+}
+
+func TestSlowSocketConsumerStopsProducer(t *testing.T) {
+	stopped := make(chan error, 1)
+	backend := &fixtureBackend{stream: func(ctx context.Context, emit func(inference.StreamEvent) error) error {
+		event := inference.StreamEvent{Kind: inference.ContentDelta, Content: &inference.Content{Type: "text", Text: strings.Repeat("x", 64<<10)}}
+		for {
+			if err := emit(event); err != nil {
+				stopped <- err
+				return err
+			}
+		}
+	}}
+	options := inference.DefaultHTTPOptions()
+	options.WriteTimeout = 100 * time.Millisecond
+	options.RequestTimeout = 2 * time.Second
+	handler, err := inference.NewHandler(fixtureService(t, backend), options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	server := httptest.NewServer(handler)
+	defer server.Close()
+	address, err := net.ResolveTCPAddr("tcp", server.Listener.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	conn, err := net.DialTCP("tcp", nil, address)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	if err := conn.SetReadBuffer(1024); err != nil {
+		t.Fatal(err)
+	}
+	if err := conn.SetWriteDeadline(time.Now().Add(time.Second)); err != nil {
+		t.Fatal(err)
+	}
+	body := `{"model":"fixture","messages":[{"role":"user","content":"x"}],"stream":true}`
+	request := httptest.NewRequest(http.MethodPost, server.URL+"/v1/chat/completions", strings.NewReader(body))
+	request.Header.Set("Content-Type", "application/json")
+	if err := request.Write(conn); err != nil {
+		t.Fatal(err)
+	}
+	// Never read the socket: synchronous writes must stop the producer on deadline.
+	select {
+	case err := <-stopped:
+		if err == nil || errors.Is(err, io.EOF) {
+			t.Fatalf("slow consumer falsely succeeded: %v", err)
+		}
+	case <-time.After(4 * time.Second):
+		t.Fatal("slow consumer left producer running")
+	}
+	if backend.calls.Load() != 1 {
+		t.Fatal("slow consumer triggered replay")
 	}
 }

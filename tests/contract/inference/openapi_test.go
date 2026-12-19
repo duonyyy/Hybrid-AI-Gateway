@@ -9,8 +9,32 @@ import (
 	"path/filepath"
 	"testing"
 
+	"hybrid-ai-gateway/internal/inference"
+
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
+
+func TestCanonicalSchemaAgreement(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		value any
+	}{
+		{"Capabilities", inference.Capabilities{Chat: true}},
+		{"Target", inference.Target{Identity: inference.Identity{ProviderID: "p", ModelID: "m", Version: "v", EndpointID: "e"}}},
+		{"ResponseCommitment", inference.ResponseCommitment{HeadersWritten: true}},
+		{"Cancellation", inference.Cancellation{Requested: true, Dispatch: inference.PossiblySent}},
+		{"StreamEvent", inference.StreamEvent{Kind: inference.TerminalSuccess}},
+		{"StreamEvent", inference.StreamEvent{Kind: inference.Finish, FinishReason: inference.FinishStop}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			data, err := json.Marshal(tc.value)
+			if err != nil {
+				t.Fatal(err)
+			}
+			validateWire(t, tc.name, data)
+		})
+	}
+}
 
 func validateWire(t *testing.T, name string, data []byte) {
 	t.Helper()

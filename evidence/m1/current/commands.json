@@ -1,0 +1,235 @@
+{
+  "generated_at": "2026-12-19T06:43:29.497Z",
+  "scope": "M1-PROVIDER-INFERENCE",
+  "status": "IMPLEMENTED_UNVERIFIED",
+  "closure_status": "BLOCKED",
+  "environment": {
+    "os": "windows/amd64",
+    "go": "go1.26.11"
+  },
+  "commands": [
+    {
+      "name": "format",
+      "command": [
+        "gofmt",
+        "-l",
+        "cmd",
+        "internal",
+        "tests",
+        "migrations"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/format.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "modules",
+      "command": [
+        "go",
+        "mod",
+        "verify"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/modules.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "build",
+      "command": [
+        "go",
+        "build",
+        "-buildvcs=false",
+        "./..."
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/build.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "-tags=integration",
+        "./..."
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/final-vet.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "acceptance",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=120s",
+        "./internal/catalog",
+        "./internal/inference",
+        "./internal/provider/...",
+        "./internal/streaming",
+        "./internal/app",
+        "./tests/contract/inference"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/acceptance.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "native_build",
+      "command": [
+        "go",
+        "build",
+        "-buildvcs=false",
+        "-o",
+        "bin/gateway-windows-amd64.exe",
+        "./cmd/gateway"
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/native-build.log",
+      "result": "PASSED"
+    },
+    {
+      "name": "race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "./internal/inference",
+        "./internal/provider/...",
+        "./internal/streaming",
+        "./tests/contract/inference",
+        "./internal/app"
+      ],
+      "exit_code": 2,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/race.log",
+      "result": "BLOCKED"
+    },
+    {
+      "name": "dependencies",
+      "command": [
+        "go",
+        "test",
+        "-tags=integration",
+        "-count=1",
+        "-timeout=45s",
+        "./tests/integration"
+      ],
+      "exit_code": 1,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/dependencies.log",
+      "result": "BLOCKED"
+    },
+    {
+      "name": "docker",
+      "command": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 1,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/docker-version.log",
+      "result": "BLOCKED"
+    },
+    {
+      "name": "full_unit",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=60s",
+        "./..."
+      ],
+      "exit_code": 0,
+      "environment": {
+        "os": "windows/amd64",
+        "go": "go1.26.11",
+        "CGO_ENABLED": "0"
+      },
+      "log": "evidence/m1/current/completion-unit.log",
+      "result": "PASSED"
+    }
+  ],
+  "blockers": [
+    "Race detector: CGO_ENABLED=0; enabling CGO also failed because gcc is absent.",
+    "M0 PostgreSQL/Valkey integration: required isolated DSNs are unset and Docker daemon is unavailable, including after starting installed Docker Desktop.",
+    "Full M0 prerequisite acceptance, independent review and contract freeze sign-off remain open."
+  ],
+  "notes": [
+    "Provider tests use real loopback HTTP with synthetic upstreams; no paid cloud calls.",
+    "Runtime tests call app.Run with both real loopback listeners in fixture and disabled modes and cancel the app context to verify shutdown.",
+    "Native Windows executable built; standalone process launch is not claimed.",
+    "Earlier interrupted runs and the import-configuration failure during a source edit are retained; acceptance.log is the successful final scoped run.",
+    "docker-info exited zero despite reporting an unavailable daemon; docker-version exit 1 is authoritative for availability.",
+    "No production activation, dependency changes, schema migrations, commits or pushes were performed in this M1 work."
+  ],
+  "source_sha256": {
+    "internal/platform/httpserver/http.go": "b1f34e62bac9f43d23df83775b446a4cc8d3caf8e1867883f6b776280fcb253c",
+    "internal/platform/httpserver/upgrade_test.go": "ae852923489e205830457ea4b6462e23253ba65647c0da35b55259a8048e0919",
+    "internal/platform/observability/telemetry_test.go": "7832866675a9084ab8c9afb9a78e923e37b1bcb955cf15e6d318d5ee9c06da4c",
+    "internal/inference/contracts.go": "4b4c17d734d2866663e3546d8ef93a49c49f940c87e74680bd65cee0d32b5cf8",
+    "internal/inference/contracts_test.go": "75e2014d5e1a3342f4bd081c7c6f85943b6adba7a2eb05e59a43fdb251f75419",
+    "internal/inference/handler.go": "f9f43c5495ddc291d5c3a3a9ede44decb65c1d8ae3dd77c25276ef1742182134",
+    "internal/inference/handler_test.go": "8a03aeb2d40d4a6f97c4e521e1ddbbb4e9d345c433f374ecd342e40db8ca9889",
+    "internal/provider/provider.go": "c54815854135c7173872ef3b538118ab1223557a91b6e60da51518a529d74bda",
+    "internal/provider/anthropic/adapter.go": "897eb29915a8269a972c4e236809bfec88d513c2282f8ead818411fa245eae7d",
+    "internal/provider/anthropic/adapter_test.go": "8432f26c586d2a7a686c46f70ea6341d70502d91b28c51e46928ce8a8bdb4a60",
+    "internal/catalog/store.go": "d0d2bff28f5ea858d2177cd93b40c1c5109684e3e0eb085b2e72047839b7301b",
+    "tests/contract/inference/api_test.go": "6e8e33ac5b8892981bf0a6914695c8e12087834173b6555dcf016cc8af5fddd8",
+    "tests/contract/inference/openapi_test.go": "d4224e3927307aad27b4cae7e09b748c633fc9575a18ae22d8ec3ef03277a433",
+    "internal/app/app_test.go": "c56c7634ce4e09f08e62c104a6e9329fb7f649ec3fe26faba74cd8c58fcaca7c",
+    "internal/catalog/capability_storage_test.go": "d2f8b1da9ae13b690a41fcfc71885dd26dd8b9c347b84746219345004cca19cf",
+    "internal/provider/bounds_test.go": "34ba62e6aca73f28b144ee7630fd07ce1f9c0995047381323706735241a98260",
+    "internal/provider/rich_contract_test.go": "aa486eae84c63ab46feaf06ffbc2409c65da95b58b53e3c8b6a5fa73eb8e0a77"
+  },
+  "native_binary": {
+    "path": "bin/gateway-windows-amd64.exe",
+    "bytes": 55006208,
+    "sha256": "890e7fe78d755475ab08091a96a83b6040a8882caff4f5ddcea0b0aefab6aa09",
+    "verification": "BUILT_NOT_LAUNCHED"
+  }
+}

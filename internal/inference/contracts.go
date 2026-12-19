@@ -23,7 +23,9 @@
 package inference
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 	"time"
 )
 
@@ -120,7 +122,7 @@ type ChatResponse struct {
 	UpstreamID string   `json:"upstream_id,omitempty"`
 }
 type Capabilities struct {
-	EmbeddingDimensions bool `json:"embedding__dimensions"`
+	EmbeddingDimensions bool `json:"embedding_dimensions"`
 
 	Chat bool `json:"chat"`
 
@@ -134,28 +136,68 @@ type Capabilities struct {
 
 	Tools bool `json:"tools"`
 
-	StructuredOutput bool `json:"structured__output"`
+	StructuredOutput bool `json:"structured_output"`
 
 	Sampling bool `json:"sampling"`
 
 	Stop bool `json:"stop"`
 
-	ContextTokens int64 `json:"context__tokens"`
+	ContextTokens int64 `json:"context_tokens"`
 
-	MaxOutputTokens int64 `json:"max__output__tokens"`
+	MaxOutputTokens int64 `json:"max_output_tokens"`
 }
+
+// UnmarshalJSON reads capability documents stored by the earlier M2 implementation.
+// New writes use the canonical OpenAPI names. Conflicting spellings fail closed.
+func (c *Capabilities) UnmarshalJSON(data []byte) error {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if fields == nil {
+		return fmt.Errorf("invalid capabilities")
+	}
+	for legacy, canonical := range map[string]string{
+		"embedding__dimensions": "embedding_dimensions",
+		"structured__output":    "structured_output",
+		"context__tokens":       "context_tokens",
+		"max__output__tokens":   "max_output_tokens",
+	} {
+		if value, exists := fields[legacy]; exists {
+			if _, conflict := fields[canonical]; conflict {
+				return fmt.Errorf("conflicting capability names")
+			}
+			fields[canonical] = value
+			delete(fields, legacy)
+		}
+	}
+	normalized, err := json.Marshal(fields)
+	if err != nil {
+		return err
+	}
+	type plain Capabilities
+	var decoded plain
+	decoder := json.NewDecoder(bytes.NewReader(normalized))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&decoded); err != nil {
+		return err
+	}
+	*c = Capabilities(decoded)
+	return nil
+}
+
 type Target struct {
 	Identity Identity `json:"identity"`
 
-	ModelCapabilities Capabilities `json:"model__capabilities"`
+	ModelCapabilities Capabilities `json:"model_capabilities"`
 
-	EndpointCapabilities Capabilities `json:"endpoint__capabilities"`
+	EndpointCapabilities Capabilities `json:"endpoint_capabilities"`
 
-	CredentialRef string `json:"credential__ref"`
+	CredentialRef string `json:"credential_ref"`
 
 	Region string `json:"region"`
 
-	CapacityDomain string `json:"capacity__domain"`
+	CapacityDomain string `json:"capacity_domain"`
 }
 type EmbeddingRequest struct {
 	Model      string   `json:"model"`
@@ -211,13 +253,13 @@ const (
 type StreamEvent struct {
 	Kind EventKind `json:"kind"`
 
-	ChoiceIndex int `json:"choice__index"`
+	ChoiceIndex int `json:"choice_index"`
 
 	Content *Content `json:"content,omitempty"`
 
 	Tool *ToolCallDelta `json:"tool,omitempty"`
 
-	FinishReason FinishReason `json:"finish__reason,omitempty"`
+	FinishReason FinishReason `json:"finish_reason,omitempty"`
 
 	Usage *Usage `json:"usage,omitempty"`
 
@@ -226,9 +268,9 @@ type StreamEvent struct {
 
 // Commitment records actual downstream operations, including headers and explicit flushes.
 type ResponseCommitment struct {
-	HeadersWritten bool `json:"headers__written"`
+	HeadersWritten bool `json:"headers_written"`
 
-	BodyWritten bool `json:"body__written"`
+	BodyWritten bool `json:"body_written"`
 
 	Flushed bool `json:"flushed"`
 }
@@ -238,7 +280,7 @@ func (c ResponseCommitment) Committed() bool { return c.HeadersWritten || c.Body
 type Cancellation struct {
 	Requested bool `json:"requested"`
 
-	UpstreamStopped bool `json:"upstream__stopped"`
+	UpstreamStopped bool `json:"upstream_stopped"`
 
 	Dispatch DispatchCertainty `json:"dispatch"`
 }

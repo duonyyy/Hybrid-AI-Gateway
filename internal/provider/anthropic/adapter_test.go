@@ -63,3 +63,22 @@ func TestTranslationAndUsage(t *testing.T) {
 		t.Fatal("unrecognized finish silently accepted")
 	}
 }
+
+func TestStreamRejectsInvalidOrdering(t *testing.T) {
+	start := `{"type":"message_start","message":{"id":"m","role":"assistant"}}`
+	finish := `{"type":"message_delta","delta":{"stop_reason":"end_turn"}}`
+	text := `{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"unexpected"}}`
+	for _, sequence := range [][]string{{text}, {finish}, {start, finish, text}, {start, finish, finish}} {
+		decoder := (Codec{}).Events()
+		rejected := false
+		for _, frame := range sequence {
+			if _, _, err := decoder.Decode("", []byte(frame)); err != nil {
+				rejected = true
+				break
+			}
+		}
+		if !rejected {
+			t.Fatalf("accepted invalid event order: %v", sequence)
+		}
+	}
+}

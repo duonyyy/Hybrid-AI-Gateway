@@ -110,7 +110,9 @@
         "internal/inference/validation_test.go"
       ],
       "local_code_checks": "PASSED",
-      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/VERIFICATION.json"
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/VERIFICATION.json",
+      "closure_status": "BLOCKED",
+      "current_evidence": "evidence/m1/current/commands.json"
     },
     {
       "id": "M1-T02",
@@ -139,7 +141,9 @@
         "internal/provider/usage.go"
       ],
       "local_code_checks": "PASSED",
-      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/VERIFICATION.json"
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/VERIFICATION.json",
+      "closure_status": "BLOCKED",
+      "current_evidence": "evidence/m1/current/commands.json"
     },
     {
       "id": "M1-T03",
@@ -168,7 +172,9 @@
         "tests/contract/inference/testdata/README.md"
       ],
       "local_code_checks": "PASSED",
-      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/VERIFICATION.json"
+      "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/VERIFICATION.json",
+      "closure_status": "BLOCKED",
+      "current_evidence": "evidence/m1/current/commands.json"
     },
     {
       "id": "M2-T01",
@@ -767,16 +773,17 @@
       "tests": [
         "internal/inference/contracts_test.go",
         "internal/inference/validation_test.go",
-        "tests/contract/inference/openapi_test.go"
+        "tests/contract/inference/openapi_test.go",
+        "internal/streaming/commit_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M1-T01-R02",
@@ -793,16 +800,17 @@
       "tests": [
         "internal/inference/contracts_test.go",
         "internal/inference/validation_test.go",
-        "tests/contract/inference/openapi_test.go"
+        "tests/contract/inference/openapi_test.go",
+        "internal/streaming/commit_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M1-T02-R01",
@@ -828,16 +836,18 @@
         "internal/provider/openai/adapter_test.go",
         "internal/provider/anthropic/adapter_test.go",
         "internal/provider/compatible/adapter_test.go",
-        "internal/provider/gemini/adapter_test.go"
+        "internal/provider/gemini/adapter_test.go",
+        "internal/provider/bounds_test.go",
+        "internal/provider/rich_contract_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M1-T02-R02",
@@ -863,16 +873,18 @@
         "internal/provider/openai/adapter_test.go",
         "internal/provider/anthropic/adapter_test.go",
         "internal/provider/compatible/adapter_test.go",
-        "internal/provider/gemini/adapter_test.go"
+        "internal/provider/gemini/adapter_test.go",
+        "internal/provider/bounds_test.go",
+        "internal/provider/rich_contract_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M1-T03-R01",
@@ -895,16 +907,17 @@
         "internal/streaming/commit_test.go",
         "tests/contract/inference/openapi_test.go",
         "tests/contract/inference/streaming_test.go",
-        "tests/contract/inference/api_test.go"
+        "tests/contract/inference/api_test.go",
+        "internal/app/app_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M1-T03-R02",
@@ -927,16 +940,17 @@
         "internal/streaming/commit_test.go",
         "tests/contract/inference/openapi_test.go",
         "tests/contract/inference/streaming_test.go",
-        "tests/contract/inference/api_test.go"
+        "tests/contract/inference/api_test.go",
+        "internal/app/app_test.go"
       ],
       "evidence": [
-        "evidence/m1/commands.json",
-        "evidence/m1/unit.log",
-        "evidence/m1/race.log",
-        "evidence/m1/smoke.json"
+        "evidence/m1/current/commands.json",
+        "evidence/m1/current/acceptance.log",
+        "evidence/m1/current/completion-unit.log"
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "closure_status": "BLOCKED"
     },
     {
       "id": "GW-M2-T01-R01",

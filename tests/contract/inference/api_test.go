@@ -23,7 +23,10 @@
 package inference_test
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -33,9 +36,55 @@ import (
 	"time"
 
 	"hybrid-ai-gateway/internal/inference"
+	"hybrid-ai-gateway/internal/platform/httpserver"
+	"hybrid-ai-gateway/internal/platform/observability"
 	"hybrid-ai-gateway/internal/provider"
 	"hybrid-ai-gateway/internal/provider/openai"
 )
+
+type correlationWriter struct{ *httptest.ResponseRecorder }
+
+func (*correlationWriter) SetReadDeadline(time.Time) error  { return nil }
+func (*correlationWriter) SetWriteDeadline(time.Time) error { return nil }
+
+func TestRequestIDCorrelatesResponseAndAccessLog(t *testing.T) {
+	for _, streaming := range []bool{false, true} {
+		t.Run(fmt.Sprint(streaming), func(t *testing.T) {
+			var logs bytes.Buffer
+			tel, err := observability.New(observability.Options{LogOutput: &logs})
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer tel.Shutdown(context.Background())
+			fixture := newIntegration(t, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(429) })
+			var contextID string
+			handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				contextID = httpserver.RequestIDFromContext(r.Context())
+				fixture.handler.ServeHTTP(w, r)
+			})
+			request := httptest.NewRequest(http.MethodPost, "/v1/chat/completions", strings.NewReader(fmt.Sprintf(`{"model":"fixture","messages":[{"role":"user","content":"fixture"}],"stream":%t}`, streaming)))
+			request.Header.Set("Content-Type", "application/json")
+			request.Header.Set("X-Request-ID", "spoofed")
+			response := httptest.NewRecorder()
+			tel.Middleware(httpserver.Middleware(handler, 1<<20)).ServeHTTP(&correlationWriter{response}, request)
+			var payload struct {
+				RequestID string `json:"request_id"`
+			}
+			if err := json.NewDecoder(response.Body).Decode(&payload); err != nil {
+				t.Fatal(err)
+			}
+			var access struct {
+				RequestID string `json:"request_id"`
+			}
+			if err := json.Unmarshal(bytes.TrimSpace(logs.Bytes()), &access); err != nil {
+				t.Fatal(err)
+			}
+			if response.Code != 429 || contextID == "" || contextID == "spoofed" || response.Header().Get("X-Request-ID") != contextID || payload.RequestID != contextID || access.RequestID != contextID {
+				t.Fatalf("correlation lost: context=%q header=%q body=%q log=%q", contextID, response.Header().Get("X-Request-ID"), payload.RequestID, access.RequestID)
+			}
+		})
+	}
+}
 
 type isolatedBackend struct{ *provider.Client }
 
