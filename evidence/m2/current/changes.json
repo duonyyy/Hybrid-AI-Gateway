@@ -1,0 +1,41 @@
+{
+  "modified": [
+    "internal/governance/store.go",
+    "internal/audit/event.go",
+    "internal/identity/runtime_test.go",
+    "internal/catalog/runtime_test.go"
+  ],
+  "added": [
+    "internal/governance/version_compatibility_test.go",
+    "internal/audit/correlation_test.go",
+    "tests/integration/run-m2-postgres.ps1"
+  ],
+  "deleted": [],
+  "scope": "M2-REGISTRY-GOVERNANCE; no M3 or production inference activation",
+  "prior_findings": [
+    "Policy version digest no longer matched historical JSON after M1 canonical field repair.",
+    "Audit correlation replaced trusted middleware request identity.",
+    "Windows runtime tests built a gateway filename without .exe and could not launch it."
+  ],
+  "reference_docs_missing": [
+    "docs/FILE_SPECIFICATION_STANDARD.md",
+    "docs/PARALLEL_EXECUTION_PLAN.md"
+  ],
+  "artifacts": [
+    "M2_REPORT.md",
+    "TRACEABILITY_MATRIX.json",
+    "tasks/M2-REGISTRY-GOVERNANCE/README.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/REPORT.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/VERIFICATION.json",
+    "tasks/M2-REGISTRY-GOVERNANCE/HANDOFF.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/REPORT.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/VERIFICATION.json",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/HANDOFF.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/REPORT.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/VERIFICATION.json",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/HANDOFF.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/REPORT.md",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/VERIFICATION.json",
+    "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/HANDOFF.md"
+  ]
+}

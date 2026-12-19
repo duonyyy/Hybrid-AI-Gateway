@@ -1,0 +1,364 @@
+{
+  "scope": "M2-REGISTRY-GOVERNANCE",
+  "status": "BLOCKED",
+  "implementation": "IMPLEMENTED",
+  "generated_at": "2026-12-19T07:12:47.641Z",
+  "environment": {
+    "os": "windows/amd64",
+    "go": "go1.26.11",
+    "postgres": "postgres (PostgreSQL) 18.6",
+    "race": false
+  },
+  "executions": [
+    {
+      "name": "regressions_before",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestHistoricalPolicyVersion|TestAuditPreservesServerRequestID",
+        "./internal/governance",
+        "./internal/audit"
+      ],
+      "exit_code": 1,
+      "result": "EXPECTED_FAILURE",
+      "log": "evidence/m2/current/regressions-before.log",
+      "expected_exit_code": 1
+    },
+    {
+      "name": "unit",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=90s",
+        "./..."
+      ],
+      "exit_code": 0,
+      "result": "PASSED",
+      "log": "evidence/m2/current/unit.log"
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "-tags=integration",
+        "./..."
+      ],
+      "exit_code": 0,
+      "result": "PASSED",
+      "log": "evidence/m2/current/vet.log"
+    },
+    {
+      "name": "format",
+      "command": [
+        "gofmt",
+        "-l",
+        "cmd",
+        "internal",
+        "tests",
+        "migrations"
+      ],
+      "exit_code": 0,
+      "result": "PASSED",
+      "log": "evidence/m2/current/format.log"
+    },
+    {
+      "name": "race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-run",
+        "^$",
+        "./internal/governance"
+      ],
+      "exit_code": 2,
+      "result": "BLOCKED",
+      "log": "evidence/m2/current/race.log"
+    },
+    {
+      "name": "postgres_integration",
+      "command": [
+        "pwsh",
+        "-File",
+        "tests/integration/run-m2-postgres.ps1"
+      ],
+      "underlying_command": [
+        "go",
+        "test",
+        "-tags=integration",
+        "-p=1",
+        "-count=1",
+        "-timeout=5m",
+        "-v",
+        "./internal/identity",
+        "./internal/tenant",
+        "./internal/catalog",
+        "./internal/governance",
+        "./internal/configuration",
+        "./internal/audit"
+      ],
+      "exit_code": 0,
+      "result": "PASSED",
+      "log": "evidence/m2/current/postgres.log",
+      "environment": {
+        "race": false,
+        "command": [
+          "go",
+          "test",
+          "-tags=integration",
+          "-p=1",
+          "-count=1",
+          "-timeout=5m",
+          "-v",
+          "./internal/identity",
+          "./internal/tenant",
+          "./internal/catalog",
+          "./internal/governance",
+          "./internal/configuration",
+          "./internal/audit"
+        ],
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-74b9ccb0bcd741ffa99fbeb7878dd074",
+        "isolation": "new cluster; loopback; trust authentication only for this disposable cluster",
+        "exit_code": 0,
+        "postgres_version": "postgres (PostgreSQL) 18.6"
+      },
+      "cleanup": "server stopped; runner exit 0"
+    }
+  ],
+  "source_sha256": {
+    "internal/governance/store.go": "38b636f3c6a4d54739a0b8819345ca4734cd0f7ece60d885ddfc8bad83caafbb",
+    "internal/audit/event.go": "8c1c101aacd2720345b89fb77c9d2b931a2c74b953e7806f2f40d9cc84acfc63",
+    "internal/governance/version_compatibility_test.go": "83df42bd5bee67b8f7e1ba19681747250c616b82896e3056f3f87fc5f953f819",
+    "internal/audit/correlation_test.go": "f4f6af14c45fdddcae489c6afc4cf2761d0a97ec4246e6d3b982a938c2142a37",
+    "tests/integration/run-m2-postgres.ps1": "b6f71b2c9aefaae62e1bbb26fd3fc278f653fc2f5183b8812769719729b63a86",
+    "internal/identity/runtime_test.go": "15a507de4698853b80be3105751b49ce302d30e11d786bd6244171251f46b802",
+    "internal/catalog/runtime_test.go": "64833638360019e79a67e900463c02e10ec68b1037fbeecc9d4968287b4a1f38"
+  },
+  "blockers": [
+    "Race detector unavailable with CGO_ENABLED=0; no passing race claim.",
+    "Formal M0/M1 prerequisite closure, independent review and contract sign-off remain open."
+  ],
+  "boundaries": [
+    "Current database verification is PostgreSQL 18.6 native Windows; earlier Linux/PostgreSQL 16 evidence is historical.",
+    "No Docker, production egress/firewall or paid cloud inference verification in this run.",
+    "SQL/migrations and dependencies were unchanged; sqlc generation and vulnerability scan were not repeated.",
+    "Initial Windows integration exposed missing executable suffix; failure retained in postgres-before-portability-fix.log. A fresh isolated cluster and the full M2 suite passed after correction.",
+    "Runner package timeout increased from 180s to 5m after observing a 141s native build; request deadlines and test assertions unchanged.",
+    "Verification completed before publication on codex/m2-registry-governance. Raw *.log evidence and docs/tasks remain local under the existing .gitignore rules."
+  ],
+  "requirements": [
+    {
+      "id": "GW-M2-T01-R01",
+      "task": "M2-T01",
+      "implementation_locations": [
+        "internal/identity/keys.go",
+        "internal/identity/auth.go",
+        "internal/identity/store.go",
+        "internal/identity/handler.go",
+        "internal/tenant/context.go",
+        "internal/tenant/tenant.go",
+        "internal/tenant/project.go",
+        "internal/app/identity.go",
+        "internal/app/app.go",
+        "cmd/identity-bootstrap/main.go",
+        "queries/identity/"
+      ],
+      "tests": [
+        "internal/identity/keys_test.go",
+        "internal/tenant/context_test.go",
+        "internal/identity/postgres_test.go",
+        "internal/identity/commit_ack_test.go",
+        "internal/identity/runtime_test.go"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    },
+    {
+      "id": "GW-M2-T01-R02",
+      "task": "M2-T01",
+      "implementation_locations": [
+        "internal/tenant/store.go",
+        "internal/tenant/handler.go",
+        "internal/platform/persistence/postgres.go",
+        "migrations/00200_identity.sql",
+        "cmd/migrate/main.go",
+        "sqlc.yaml",
+        "queries/identity/db/"
+      ],
+      "tests": [
+        "TestPostgresIdentity/rls_missing_invalid_context_and_composite_fk",
+        "TestPostgresIdentity/role_restrictions",
+        "TestPostgresIdentity/concurrent_transactions_and_pool_context",
+        "TestPostgresIdentity/scopes_project_boundary_and_cross_tenant",
+        "TestPostgresIdentity/audit_failure_rolls_back",
+        "TestIdentityMigrationDownAndUp",
+        "TestGatewayIdentityRuntime"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    },
+    {
+      "id": "GW-M2-T02-R01",
+      "task": "M2-T02",
+      "implementation_locations": [
+        "internal/catalog/provider.go",
+        "internal/catalog/model.go",
+        "internal/catalog/endpoint.go",
+        "internal/catalog/pricing.go",
+        "internal/catalog/store.go",
+        "internal/catalog/store_queries.go",
+        "internal/catalog/handler.go",
+        "migrations/00210_catalog.sql",
+        "queries/catalog/"
+      ],
+      "tests": [
+        "TestPostgresCatalog/registration_visibility_exact_money_and_history",
+        "TestPostgresCatalog/provider_kinds_and_capability_validation",
+        "TestPostgresCatalog/tenant_and_project_authorization",
+        "TestPostgresCatalog/postgres_constraints_immutability_and_rls",
+        "TestPostgresCatalog/concurrent_registry_updates_and_audit_rollback",
+        "TestCatalogGatewayRuntime"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    },
+    {
+      "id": "GW-M2-T02-R02",
+      "task": "M2-T02",
+      "implementation_locations": [
+        "internal/catalog/endpoint_security.go",
+        "internal/catalog/config.go",
+        "internal/catalog/service.go",
+        "internal/provider/provider.go",
+        "internal/app/identity.go",
+        "internal/app/app.go"
+      ],
+      "tests": [
+        "TestEndpointURLAndAddressValidation",
+        "TestExplicitPrivateApprovalsAndEgress",
+        "TestActualM1TransportTLSRebindingAndNoReuse",
+        "TestActualTransportRedirectAndTLSFailures",
+        "TestProxyEnvironmentCannotBypassPinnedTransport",
+        "TestM1RequiresPolicyOutsideIsolatedLoopbackFixture",
+        "TestCredentialAndInternalMetadataRedaction",
+        "TestCatalogFactoryActualTransport"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    },
+    {
+      "id": "GW-M2-T03-R01",
+      "task": "M2-T03",
+      "implementation_locations": [
+        "internal/governance/policy.go",
+        "internal/governance/store.go",
+        "internal/governance/publication.go",
+        "internal/governance/handler.go",
+        "internal/audit/",
+        "migrations/00220_routing_audit.sql",
+        "queries/routing/",
+        "internal/app/identity.go",
+        "internal/catalog/store.go",
+        "internal/tenant/store.go"
+      ],
+      "tests": [
+        "TestInvalidPolicies",
+        "TestPublicationAndRevocation",
+        "TestConcurrentPublicationAndAuditRollback",
+        "TestTenantProjectAndDatabaseGuards",
+        "TestPersistentAuditFailureRollsBackPolicyAndCatalog",
+        "TestPolicyLostCommitAcknowledgement/confirmed",
+        "TestPolicyLostCommitAcknowledgement/unknown",
+        "TestCatalogGatewayRuntime",
+        "TestIdentityMigrationDownAndUp",
+        "TestCorrelationAndInputRejection",
+        "TestHistoricalPolicyVersion",
+        "TestAuditPreservesServerRequestID"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    },
+    {
+      "id": "GW-M2-T03-R02",
+      "task": "M2-T03",
+      "implementation_locations": [
+        "internal/configuration/snapshot.go",
+        "internal/governance/authorize.go",
+        "internal/catalog/store_queries.go",
+        "internal/tenant/store.go"
+      ],
+      "tests": [
+        "TestSnapshotImmutabilityAndRedaction",
+        "TestAtomicReplacementAndBoundedCache",
+        "TestConsistentSnapshotsDuringPublication",
+        "TestRevocationOrderingAtAuthorizationDecision",
+        "TestFreshnessPrincipalAndFailures",
+        "TestPrivacyFallbackAndSpendingContracts",
+        "TestPublicationAndRevocation",
+        "TestTenantProjectAndDatabaseGuards",
+        "TestHistoricalPolicyVersion",
+        "TestAuditPreservesServerRequestID"
+      ],
+      "evidence": [
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log",
+        "evidence/m2/current/commands.json"
+      ],
+      "local_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "acceptance_complete": false
+    }
+  ]
+}

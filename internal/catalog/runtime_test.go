@@ -24,7 +24,7 @@ func TestCatalogGatewayRuntime(t *testing.T) {
 		goBin = "go"
 	}
 	work := t.TempDir()
-	binary := work + "/gateway"
+	binary := work + "/gateway.exe"
 	build := exec.Command(goBin, "build", "-buildvcs=false", "-o", binary, "./cmd/gateway")
 	build.Dir = "../.."
 	if out, err := build.CombinedOutput(); err != nil {

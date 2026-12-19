@@ -23,6 +23,7 @@
 package audit
 
 import (
+	"hybrid-ai-gateway/internal/platform/httpserver"
 	"hybrid-ai-gateway/internal/tenant"
 	"net/http"
 )
@@ -30,10 +31,14 @@ import (
 // Correlate assigns an untrusted-header-independent UUID for every request.
 func Correlate(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		id, err := tenant.NewID()
-		if err != nil {
-			tenant.WriteError(w, tenant.ErrUnavailable)
-			return
+		id := httpserver.RequestIDFromContext(r.Context())
+		if !tenant.ValidID(id) {
+			var err error
+			id, err = tenant.NewID()
+			if err != nil {
+				tenant.WriteError(w, tenant.ErrUnavailable)
+				return
+			}
 		}
 		w.Header().Set("X-Request-ID", id)
 		next.ServeHTTP(w, r.WithContext(tenant.WithCorrelationID(r.Context(), id)))

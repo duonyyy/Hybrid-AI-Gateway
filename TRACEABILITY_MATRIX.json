@@ -210,7 +210,8 @@
       "local_code_checks": "PASSED",
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/VERIFICATION.json",
       "integration_approval": "Explicit user approval to supplement PostgreSQL foundations and shared integration",
-      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+      "current_evidence": "evidence/m2/current/commands.json"
     },
     {
       "id": "M2-T02",
@@ -244,7 +245,8 @@
       "source_status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/VERIFICATION.json",
-      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+      "current_evidence": "evidence/m2/current/commands.json"
     },
     {
       "id": "M2-T03",
@@ -279,7 +281,9 @@
       "automated_checks": "PASSED",
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/VERIFICATION.json",
       "integration_approval": "User explicitly approved minimal integration; prerequisites retain their existing statuses.",
-      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json"
+      "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
+      "current_evidence": "evidence/m2/current/commands.json",
+      "local_code_checks": "PASSED"
     },
     {
       "id": "M3-T01",
@@ -991,7 +995,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M2-T01-R02",
@@ -1029,7 +1043,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M2-T02-R01",
@@ -1068,7 +1092,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M2-T02-R02",
@@ -1106,7 +1140,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M2-T03-R01",
@@ -1137,7 +1181,9 @@
         "TestPolicyLostCommitAcknowledgement/unknown",
         "TestCatalogGatewayRuntime",
         "TestIdentityMigrationDownAndUp",
-        "TestCorrelationAndInputRejection"
+        "TestCorrelationAndInputRejection",
+        "TestHistoricalPolicyVersion",
+        "TestAuditPreservesServerRequestID"
       ],
       "evidence": [
         "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/evidence/postgres-race.log",
@@ -1151,7 +1197,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M2-T03-R02",
@@ -1188,7 +1244,17 @@
         "evidence": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
-      }
+      },
+      "current_evidence": [
+        "evidence/m2/current/commands.json",
+        "evidence/m2/current/unit.log",
+        "evidence/m2/current/postgres.log"
+      ],
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ]
     },
     {
       "id": "GW-M3-T01-R01",

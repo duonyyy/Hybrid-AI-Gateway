@@ -23,6 +23,7 @@
 package governance
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
@@ -103,7 +104,33 @@ func versionRow(r db.RoutingPolicyVersion) (Version, error) {
 	raw, _ := json.Marshal(spec)
 	sum := sha256.Sum256(raw)
 	if !slices.Equal(sum[:], r.Digest) {
-		return Version{}, tenant.ErrInvalid
+		// jsonb does not preserve key order. Reconstruct the historical typed
+		// serialization only for records actually stored with legacy capabilities.
+		// Retain the exact digest check; never rewrite immutable policy history.
+		var stored struct {
+			Capabilities map[string]json.RawMessage `json:"required_capabilities"`
+		}
+		if json.Unmarshal(r.Spec, &stored) != nil {
+			return Version{}, tenant.ErrInvalid
+		}
+		for _, names := range [][2]string{
+			{"embedding_dimensions", "embedding__dimensions"},
+			{"structured_output", "structured__output"},
+			{"context_tokens", "context__tokens"},
+			{"max_output_tokens", "max__output__tokens"},
+		} {
+			if _, exists := stored.Capabilities[names[1]]; !exists {
+				return Version{}, tenant.ErrInvalid
+			}
+			if _, exists := stored.Capabilities[names[0]]; exists {
+				return Version{}, tenant.ErrInvalid
+			}
+			raw = bytes.ReplaceAll(raw, []byte(`"`+names[0]+`":`), []byte(`"`+names[1]+`":`))
+		}
+		sum = sha256.Sum256(raw)
+		if !slices.Equal(sum[:], r.Digest) {
+			return Version{}, tenant.ErrInvalid
+		}
 	}
 	return Version{ID: r.ID, PolicyID: r.PolicyID, Ordinal: r.Ordinal, Spec: spec, CreatedAt: r.CreatedAt.UTC()}, nil
 }

@@ -1,0 +1,22 @@
+{
+  "race": false,
+  "command": [
+    "go",
+    "test",
+    "-tags=integration",
+    "-p=1",
+    "-count=1",
+    "-timeout=5m",
+    "-v",
+    "./internal/identity",
+    "./internal/tenant",
+    "./internal/catalog",
+    "./internal/governance",
+    "./internal/configuration",
+    "./internal/audit"
+  ],
+  "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-74b9ccb0bcd741ffa99fbeb7878dd074",
+  "isolation": "new cluster; loopback; trust authentication only for this disposable cluster",
+  "exit_code": 0,
+  "postgres_version": "postgres (PostgreSQL) 18.6"
+}
