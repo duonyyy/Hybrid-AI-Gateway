@@ -25,11 +25,13 @@ logs:
 compose-smoke:
 	bash deploy/docker/smoke.sh
 
-.PHONY: sqlc identity-integration migrate-up migrate-down
+.PHONY: sqlc identity-integration postgres-integration migrate-up migrate-down
 sqlc:
 	go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.30.0 generate
 identity-integration:
-	internal/identity/testdata/run-postgres.sh -v -race
+	bash tests/integration/run-postgres.sh --package identity --package tenant -- -race
+postgres-integration:
+	bash tests/integration/run-postgres.sh -- -race
 migrate-up:
 	go run -buildvcs=false ./cmd/migrate up
 migrate-down:

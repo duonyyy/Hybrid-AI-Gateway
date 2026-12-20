@@ -1,0 +1,73 @@
+{
+  "scope": "Consolidate Markdown documentation and correct fixture quickstart",
+  "markdown_before": 25,
+  "markdown_after": 16,
+  "root_markdown_after": 6,
+  "moved": {
+    "M1_REPORT.md": "evidence/m1/REPORT.md",
+    "M2_REPORT.md": "evidence/m2/REPORT.md"
+  },
+  "deleted": [
+    "HANDOFF.md",
+    "configs/README.md",
+    "tests/contract/inference/testdata/README.md",
+    "benchmarks/reports/README.md",
+    "benchmarks/workloads/README.md",
+    "evaluation/README.md",
+    "evaluation/datasets/README.md",
+    "evaluation/reports/README.md",
+    "services/semantic-router/artifacts/README.md"
+  ],
+  "modified": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "COMPLETION_POLICY.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "README.md",
+    "tests/README.md",
+    "evidence/README.md",
+    "scaffold/README.md",
+    "evidence/m1/REPORT.md",
+    "evidence/m2/REPORT.md",
+    "FILE_MANIFEST.json",
+    "TRACEABILITY_MATRIX.json",
+    "PROJECT_TREE.txt",
+    "SHA256SUMS"
+  ],
+  "checks": {
+    "local_markdown_links": {
+      "count": 17,
+      "broken": []
+    },
+    "metadata_json": "PASSED",
+    "requirement_status_changes": false,
+    "fixture_runtime": {
+      "result": "PASSED",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=90s",
+        "-run",
+        "TestRuntimeFixtureAndDisabled",
+        "-v",
+        "./internal/app"
+      ],
+      "log": "evidence/local/docs-cleanup/fixture-runtime.log",
+      "exit_code": 0
+    }
+  },
+  "boundaries": [
+    "Historical execution records under evidence/m1/current and evidence/m2/current were preserved.",
+    "Application Go/SQL source and dependencies were unchanged.",
+    "Only documentation locations were updated in requirement traceability; statuses and acceptance gates were preserved."
+  ],
+  "removed_empty_directories": [
+    "configs",
+    "tests/contract/inference/testdata",
+    "benchmarks/reports",
+    "evaluation/reports",
+    "services/semantic-router/artifacts"
+  ]
+}

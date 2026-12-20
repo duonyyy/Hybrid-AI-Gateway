@@ -1,0 +1,44 @@
+{
+  "scope": "Final documentation follow-up",
+  "markdown_files_after": 11,
+  "removed_runbook_placeholders": [
+    "scaffold/deploy/runbooks/backup-restore.md",
+    "scaffold/deploy/runbooks/failover.md",
+    "scaffold/deploy/runbooks/production-activation.md",
+    "scaffold/deploy/runbooks/rollout-drain.md",
+    "scaffold/deploy/runbooks/secret-rotation.md"
+  ],
+  "consolidated_specification": "scaffold/README.md",
+  "modified": [
+    ".env.example",
+    "README.md",
+    "evidence/m1/REPORT.md",
+    "evidence/m2/REPORT.md",
+    "scaffold/README.md",
+    "FILE_MANIFEST.json",
+    "PROJECT_TREE.txt",
+    "SHA256SUMS"
+  ],
+  "checks": {
+    "local_links": 19,
+    "broken_links": 0,
+    "policy_example_json": "VALID_JSON_REQUIRES_REAL_TENANT_UUID",
+    "manifest_json": "PASSED",
+    "source_checked": [
+      "internal/config/config.go",
+      "internal/catalog/config.go",
+      "internal/catalog/endpoint_security.go",
+      "internal/app/identity.go",
+      "internal/app/app.go",
+      "deploy/docker/init-roles.sh",
+      "migrations/00200_identity.sql",
+      "compose.yaml"
+    ],
+    "fresh_m2_setup_walkthrough": "NOT_RUN_DOCUMENTATION_ONLY"
+  },
+  "boundaries": [
+    "No application source, migrations, dependencies or acceptance statuses changed.",
+    "Production inference remains disabled.",
+    "Historical command results were not changed."
+  ]
+}

@@ -1,4 +1,4 @@
-M2-T02 source-only file inventory
+Maintained file inventory; planned paths are not implementation evidence.
 .dockerignore
 .editorconfig
 .env.example
@@ -11,10 +11,8 @@ COMPLETION_POLICY.md
 CONTRIBUTING.md
 Dockerfile
 FILE_MANIFEST.json
-FOUNDATION_REPORT.md
-HANDOFF.md
-LOCAL_SETUP_REPORT.md
-M1_REPORT.md
+evidence/README.md
+evidence/m1/REPORT.md
 Makefile
 PROJECT_TREE.txt
 README.md
@@ -22,22 +20,19 @@ SECURITY.md
 SHA256SUMS
 THIRD_PARTY_NOTICES.txt
 TRACEABILITY_MATRIX.json
-VERIFICATION.json
 api/openapi/admin.yaml
 api/openapi/inference.yaml
 api/proto/semantic.proto
 benchmarks/k6/mixed.js
 benchmarks/k6/nonstream.js
 benchmarks/k6/stream.js
-benchmarks/reports/README.md
-benchmarks/workloads/README.md
+scaffold/README.md
 benchmarks/workloads/manifest.yaml
 cmd/gateway/main.go
 cmd/healthcheck/main.go
 cmd/identity-bootstrap/main.go
 cmd/migrate/main.go
 compose.yaml
-configs/README.md
 docs/ACCEPTANCE_CRITERIA.md
 docs/API_CONTRACTS.md
 docs/ARCHITECTURE.md
@@ -71,17 +66,13 @@ docs/adr/ADR-007.md
 docs/adr/ADR-008.md
 docs/adr/ADR-009.md
 docs/adr/ADR-010.md
-evaluation/README.md
-evaluation/datasets/README.md
 evaluation/datasets/manifest.yaml
 evaluation/experiments/baselines.py
 evaluation/experiments/manifest.yaml
 evaluation/experiments/metrics.py
 evaluation/experiments/run.py
 evaluation/pyproject.toml
-evaluation/reports/README.md
 evaluation/tests/test_metrics.py
-evidence/README.md
 evidence/m1/build.log
 evidence/m1/commands.json
 evidence/m1/extracted-release.json
@@ -115,7 +106,6 @@ internal/catalog/runtime_test.go
 internal/catalog/service.go
 internal/catalog/store.go
 internal/catalog/store_queries.go
-internal/catalog/testdata/run-postgres.sh
 internal/config/config.go
 internal/identity/auth.go
 internal/identity/commit_ack_test.go
@@ -125,7 +115,6 @@ internal/identity/keys_test.go
 internal/identity/postgres_test.go
 internal/identity/runtime_test.go
 internal/identity/store.go
-internal/identity/testdata/run-postgres.sh
 internal/identity/testdata/smoke_release.py
 internal/inference/contracts.go
 internal/inference/contracts_test.go
@@ -187,7 +176,6 @@ queries/identity/tenants.sql
 scaffold/.github/workflows/ci.yml
 scaffold/.github/workflows/release.yml
 scaffold/INDEX.json
-scaffold/README.md
 scaffold/cmd/gateway/main.go.txt
 scaffold/cmd/healthcheck/main.go.txt
 scaffold/cmd/migrate/main.go.txt
@@ -208,11 +196,6 @@ scaffold/deploy/helm/gateway/templates/service.yaml
 scaffold/deploy/helm/gateway/templates/serviceaccount.yaml
 scaffold/deploy/helm/gateway/templates/worker-deployment.yaml
 scaffold/deploy/helm/gateway/values.yaml
-scaffold/deploy/runbooks/backup-restore.md
-scaffold/deploy/runbooks/failover.md
-scaffold/deploy/runbooks/production-activation.md
-scaffold/deploy/runbooks/rollout-drain.md
-scaffold/deploy/runbooks/secret-rotation.md
 scaffold/internal/admission/controller.go.txt
 scaffold/internal/admission/controller_test.go.txt
 scaffold/internal/admission/lease.go.txt
@@ -350,7 +333,6 @@ scaffold/tests/e2e/mvp/governance_test.go.txt
 scaffold/tests/e2e/mvp/inference_test.go.txt
 scaffold/tests/integration/dependencies_test.go.txt
 services/semantic-router/Dockerfile
-services/semantic-router/artifacts/README.md
 services/semantic-router/pyproject.toml
 services/semantic-router/src/semantic_router/__init__.py
 services/semantic-router/src/semantic_router/classifier.py
@@ -535,4 +517,6 @@ tests/README.md
 tests/contract/inference/api_test.go
 tests/contract/inference/openapi_test.go
 tests/contract/inference/streaming_test.go
-tests/contract/inference/testdata/README.md
+tests/integration/run-postgres.sh
+tests/integration/run-m2-postgres.ps1
+evidence/m2/REPORT.md

@@ -430,63 +430,15 @@
       "m2_t01_integration_approval": "Explicit user approval on 2026-12-03; see ADR-009 and task verification"
     },
     {
-      "path": "FOUNDATION_REPORT.md",
-      "planned_owner": null,
-      "status": "NOT_STARTED",
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "CROSS_MILESTONE",
-      "ownership_basis": "ARCHITECT_INTEGRATION_STEWARDSHIP_PROPOSED",
-      "purpose": "Record foundation scaffold work and outstanding implementation blockers.",
-      "boundaries": "Do not reuse earlier M0 V2 runtime evidence as current evidence.",
-      "dependency_boundary": "Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.",
-      "verification_expectations": "Review actual work, status and limitations.",
-      "task_requirement_context": [],
-      "task_prerequisites": [],
-      "references": [
-        "docs/ARCHITECTURE.md",
-        "docs/IMPLEMENTATION_PLAN.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "originally_empty": false,
-      "empty": false
-    },
-    {
-      "path": "HANDOFF.md",
-      "planned_owner": null,
-      "status": "NOT_STARTED",
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "CROSS_MILESTONE",
-      "ownership_basis": "ARCHITECT_INTEGRATION_STEWARDSHIP_PROPOSED",
-      "purpose": "Communicate the next executable foundation task and unresolved decisions.",
-      "boundaries": "No implied approval or completion without evidence.",
-      "dependency_boundary": "Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.",
-      "verification_expectations": "Compare next task and prerequisites against matrix.",
-      "task_requirement_context": [],
-      "task_prerequisites": [],
-      "references": [
-        "docs/ARCHITECTURE.md",
-        "docs/IMPLEMENTATION_PLAN.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "originally_empty": false,
-      "empty": false
-    },
-    {
-      "path": "LOCAL_SETUP_REPORT.md",
+      "path": "evidence/m1/REPORT.md",
       "planned_owner": "M2-T01",
       "status": "IMPLEMENTED_UNVERIFIED",
       "ownership": "M2-T01 task or explicit user-approved shared integration",
       "level": "L2_STANDARD",
       "milestone": "M2",
       "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
+      "purpose": "Record scoped M1 implementation, commands, verification boundaries and remaining handoff work.",
+      "boundaries": "Preserve historical outcomes; distinguish later verification and formal acceptance.",
       "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
       "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
       "task_requirement_context": [
@@ -497,40 +449,10 @@
         "M0-T04"
       ],
       "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "M1_REPORT.md",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
+        "README.md",
+        "COMPLETION_POLICY.md",
+        "evidence/README.md",
+        "evidence/m1/current/commands.json"
       ],
       "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
       "implementation_status_source": "TRACEABILITY_MATRIX.json",
@@ -738,30 +660,6 @@
       "m2_t01_integration_approval": "Explicit user approval on 2026-12-03; see ADR-009 and task verification"
     },
     {
-      "path": "VERIFICATION.json",
-      "planned_owner": null,
-      "status": "NOT_STARTED",
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "CROSS_MILESTONE",
-      "ownership_basis": "ARCHITECT_INTEGRATION_STEWARDSHIP_PROPOSED",
-      "purpose": "Record repository-level verification executions and current readiness.",
-      "boundaries": "Keep runtime tests NOT_RUN until executed; no fake pass.",
-      "dependency_boundary": "Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.",
-      "verification_expectations": "Validate JSON and compare evidence with actual executions.",
-      "task_requirement_context": [],
-      "task_prerequisites": [],
-      "references": [
-        "docs/ARCHITECTURE.md",
-        "docs/IMPLEMENTATION_PLAN.md"
-      ],
-      "specification_location": "FILE_MANIFEST.json",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "originally_empty": false,
-      "empty": false
-    },
-    {
       "path": "api/openapi/admin.yaml",
       "planned_owner": "M5-T03",
       "status": "NOT_STARTED",
@@ -944,64 +842,6 @@
       "scaffold_only": true,
       "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T01-SYSTEM-BENCHMARK/TASK.md",
       "originally_empty": true
-    },
-    {
-      "path": "benchmarks/reports/README.md",
-      "planned_owner": "M9-T01",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M9",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Explain storage and naming of raw benchmark results and summary reports.",
-      "boundaries": "No fabricated results or unredacted payloads.",
-      "dependency_boundary": "Evaluation protocol, pinned workloads, dataset/model versions and raw evidence; no changes to runtime policy authority.",
-      "verification_expectations": "Review reproducibility and workload provenance.",
-      "task_requirement_context": [
-        "GW-M9-T01-R01"
-      ],
-      "task_prerequisites": [
-        "M8-T02"
-      ],
-      "references": [
-        "docs/EVALUATION_PROTOCOL.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T01-SYSTEM-BENCHMARK/TASK.md",
-      "originally_empty": false
-    },
-    {
-      "path": "benchmarks/workloads/README.md",
-      "planned_owner": "M9-T01",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M9",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Explain approved workload manifest and controlled upstream scenarios.",
-      "boundaries": "No undocumented workload changes between comparisons.",
-      "dependency_boundary": "Evaluation protocol, pinned workloads, dataset/model versions and raw evidence; no changes to runtime policy authority.",
-      "verification_expectations": "Review B01–B12 coverage and workload parameters.",
-      "task_requirement_context": [
-        "GW-M9-T01-R01"
-      ],
-      "task_prerequisites": [
-        "M8-T02"
-      ],
-      "references": [
-        "docs/EVALUATION_PROTOCOL.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T01-SYSTEM-BENCHMARK/TASK.md",
-      "originally_empty": false
     },
     {
       "path": "benchmarks/workloads/manifest.yaml",
@@ -1509,40 +1349,6 @@
       "scaffold_only": true,
       "task_packet": "tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md",
       "originally_empty": true
-    },
-    {
-      "path": "configs/README.md",
-      "planned_owner": "M0-T04",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M0",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Explain configuration sources, precedence and safe defaults.",
-      "boundaries": "Never include secrets or enable inference implicitly.",
-      "dependency_boundary": "Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.",
-      "verification_expectations": "Compare configuration guidance with typed validation.",
-      "task_requirement_context": [
-        "GW-M0-T04-R01",
-        "GW-M0-T04-R02",
-        "GW-M0-T04-R03"
-      ],
-      "task_prerequisites": [
-        "M0-T03"
-      ],
-      "references": [
-        "docs/ARCHITECTURE.md",
-        "docs/CODING_STANDARDS.md",
-        "docs/SECURITY_MODEL.md",
-        "docs/DEPLOYMENT.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE/TASK.md",
-      "originally_empty": false
     },
     {
       "path": "deploy/docker/init-roles.sh",
@@ -2094,7 +1900,7 @@
       "scaffold_only": true,
       "task_packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md",
       "originally_empty": false,
-      "specification_path": "scaffold/deploy/runbooks/backup-restore.md",
+      "specification_path": "scaffold/README.md",
       "active_source": false
     },
     {
@@ -2127,7 +1933,7 @@
       "scaffold_only": true,
       "task_packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md",
       "originally_empty": false,
-      "specification_path": "scaffold/deploy/runbooks/failover.md",
+      "specification_path": "scaffold/README.md",
       "active_source": false
     },
     {
@@ -2160,7 +1966,7 @@
       "scaffold_only": true,
       "task_packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md",
       "originally_empty": false,
-      "specification_path": "scaffold/deploy/runbooks/production-activation.md",
+      "specification_path": "scaffold/README.md",
       "active_source": false
     },
     {
@@ -2193,7 +1999,7 @@
       "scaffold_only": true,
       "task_packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md",
       "originally_empty": false,
-      "specification_path": "scaffold/deploy/runbooks/rollout-drain.md",
+      "specification_path": "scaffold/README.md",
       "active_source": false
     },
     {
@@ -2226,7 +2032,7 @@
       "scaffold_only": true,
       "task_packet": "tasks/M8-PRODUCTION-DEPLOYMENT/M8-T02-OPERATIONAL-GATES/TASK.md",
       "originally_empty": false,
-      "specification_path": "scaffold/deploy/runbooks/secret-rotation.md",
+      "specification_path": "scaffold/README.md",
       "active_source": false
     },
     {
@@ -3055,70 +2861,6 @@
       "packaged": true
     },
     {
-      "path": "evaluation/README.md",
-      "planned_owner": "M9-T02",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M9",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Orient contributors to evaluation datasets, baselines, metrics and experiments.",
-      "boundaries": "No model-quality claims from mock data.",
-      "dependency_boundary": "Evaluation protocol, pinned workloads, dataset/model versions and raw evidence; no changes to runtime policy authority.",
-      "verification_expectations": "Review reproducibility and split policy.",
-      "task_requirement_context": [
-        "GW-M9-T02-R01",
-        "GW-M9-T02-R02"
-      ],
-      "task_prerequisites": [
-        "M6-T02",
-        "M7-T02",
-        "M8-T02"
-      ],
-      "references": [
-        "docs/EVALUATION_PROTOCOL.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T02-ROUTING-EVALUATION/TASK.md",
-      "originally_empty": false
-    },
-    {
-      "path": "evaluation/datasets/README.md",
-      "planned_owner": "M9-T02",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M9",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Document dataset provenance, split hygiene and usage constraints.",
-      "boundaries": "No leaking held-out examples into development or logs.",
-      "dependency_boundary": "Evaluation protocol, pinned workloads, dataset/model versions and raw evidence; no changes to runtime policy authority.",
-      "verification_expectations": "Review dataset manifest and disjoint splits.",
-      "task_requirement_context": [
-        "GW-M9-T02-R01",
-        "GW-M9-T02-R02"
-      ],
-      "task_prerequisites": [
-        "M6-T02",
-        "M7-T02",
-        "M8-T02"
-      ],
-      "references": [
-        "docs/EVALUATION_PROTOCOL.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T02-ROUTING-EVALUATION/TASK.md",
-      "originally_empty": false
-    },
-    {
       "path": "evaluation/datasets/manifest.yaml",
       "planned_owner": "M9-T02",
       "status": "NOT_STARTED",
@@ -3309,38 +3051,6 @@
       "scaffold_only": true,
       "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T02-ROUTING-EVALUATION/TASK.md",
       "originally_empty": true
-    },
-    {
-      "path": "evaluation/reports/README.md",
-      "planned_owner": "M9-T02",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M9",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Explain result artifact structure and comparable evaluation reporting.",
-      "boundaries": "No fabricated quality, cost or uncertainty figures.",
-      "dependency_boundary": "Evaluation protocol, pinned workloads, dataset/model versions and raw evidence; no changes to runtime policy authority.",
-      "verification_expectations": "Review raw evidence and experiment identifiers.",
-      "task_requirement_context": [
-        "GW-M9-T02-R01",
-        "GW-M9-T02-R02"
-      ],
-      "task_prerequisites": [
-        "M6-T02",
-        "M7-T02",
-        "M8-T02"
-      ],
-      "references": [
-        "docs/EVALUATION_PROTOCOL.md",
-        "docs/OBSERVABILITY.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M9-EVALUATION-BENCHMARK/M9-T02-ROUTING-EVALUATION/TASK.md",
-      "originally_empty": false
     },
     {
       "path": "evaluation/tests/test_metrics.py",
@@ -5457,35 +5167,6 @@
       "packaged": true
     },
     {
-      "path": "internal/catalog/testdata/run-postgres.sh",
-      "planned_owner": "M2-T02",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "purpose": "Model catalog implementation, generated queries, verification or approved integration",
-      "boundaries": "Tenant isolation, immutable history, credential redaction, approved endpoint transport; no routing/billing/production activation",
-      "dependency_boundary": "Catalog -> identity/tenant/PostgreSQL/M1 contracts and adapters; app composes features",
-      "verification_expectations": "Real PostgreSQL and actual M1 transport path; see M2-T02 VERIFICATION.json",
-      "task_requirement_context": [
-        "GW-M2-T02-R01",
-        "GW-M2-T02-R02"
-      ],
-      "task_prerequisites": [
-        "M1-T01",
-        "M2-T01"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-010.md"
-      ],
-      "specification_location": "FILE_MANIFEST.json",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "packaged": true
-    },
-    {
       "path": "internal/config/config.go",
       "planned_owner": "M0-T01",
       "status": "IMPLEMENTED_UNVERIFIED",
@@ -6612,38 +6293,6 @@
       "originally_empty": true,
       "specification_path": "scaffold/internal/identity/store.go.txt",
       "active_source": true,
-      "m2_t01_integration_approval": "Explicit user approval on 2026-12-03; see ADR-009 and task verification"
-    },
-    {
-      "path": "internal/identity/testdata/run-postgres.sh",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md",
       "m2_t01_integration_approval": "Explicit user approval on 2026-12-03; see ADR-009 and task verification"
     },
     {
@@ -10642,161 +10291,6 @@
     },
     {
       "path": "scaffold/deploy/helm/gateway/values.yaml",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "scaffold/deploy/runbooks/backup-restore.md",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "scaffold/deploy/runbooks/failover.md",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "scaffold/deploy/runbooks/production-activation.md",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "scaffold/deploy/runbooks/rollout-drain.md",
-      "planned_owner": "M2-T01",
-      "status": "IMPLEMENTED_UNVERIFIED",
-      "ownership": "M2-T01 task or explicit user-approved shared integration",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "ownership_basis": "USER_TASK_AND_INTEGRATION_APPROVAL",
-      "purpose": "M2-T01 tenant identity implementation, verification or release evidence",
-      "boundaries": "No plaintext API key persistence/disclosure outside issuance, tenant bypass, production activation or future-task implementation.",
-      "dependency_boundary": "Feature-first tenant/identity -> PostgreSQL platform and standard library; app composes features.",
-      "verification_expectations": "Task requirement evidence in M2-T01 VERIFICATION.json; real PostgreSQL required for isolation.",
-      "task_requirement_context": [
-        "GW-M2-T01-R01",
-        "GW-M2-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M0-T04"
-      ],
-      "references": [
-        "docs/SECURITY_MODEL.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/adr/ADR-009.md"
-      ],
-      "specification_location": "NATIVE_COMMENTS_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": false,
-      "active_source": false,
-      "empty": false,
-      "task_packet": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/TASK.md"
-    },
-    {
-      "path": "scaffold/deploy/runbooks/secret-rotation.md",
       "planned_owner": "M2-T01",
       "status": "IMPLEMENTED_UNVERIFIED",
       "ownership": "M2-T01 task or explicit user-approved shared integration",
@@ -15072,37 +14566,6 @@
       "scaffold_only": true,
       "task_packet": "tasks/M7-SEMANTIC-ROUTING/M7-T01-SEMANTIC-FEATURES/TASK.md",
       "originally_empty": true
-    },
-    {
-      "path": "services/semantic-router/artifacts/README.md",
-      "planned_owner": "M7-T01",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M7",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Describe versioned classifier/embedding artifact storage and provenance.",
-      "boundaries": "No secrets, unlicensed models or unsupported accuracy claims.",
-      "dependency_boundary": "Approved Python dependencies, versioned artifacts and semantic gRPC contract; privacy gate remains in Go.",
-      "verification_expectations": "Review checksums, licenses and calibration evidence.",
-      "task_requirement_context": [
-        "GW-M7-T01-R01",
-        "GW-M7-T01-R02"
-      ],
-      "task_prerequisites": [
-        "M5-T03"
-      ],
-      "references": [
-        "docs/ROUTING_DESIGN.md",
-        "docs/SECURITY_MODEL.md",
-        "docs/EVALUATION_PROTOCOL.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M7-SEMANTIC-ROUTING/M7-T01-SEMANTIC-FEATURES/TASK.md",
-      "originally_empty": false
     },
     {
       "path": "services/semantic-router/pyproject.toml",
@@ -20966,38 +20429,6 @@
       "active_source": true
     },
     {
-      "path": "tests/contract/inference/testdata/README.md",
-      "planned_owner": "M1-T03",
-      "status": "NOT_STARTED",
-      "empty": false,
-      "ownership": "PROPOSED",
-      "level": "L2_STANDARD",
-      "milestone": "M1",
-      "ownership_basis": "EXISTING_PROPOSED_OWNER",
-      "purpose": "Describe sanitized canonical and provider wire fixtures.",
-      "boundaries": "No production credentials or raw private prompts.",
-      "dependency_boundary": "Owning public contracts and appropriate real dependencies or explicitly controlled fixtures; no production side effects.",
-      "verification_expectations": "Review fixture coverage and reproducibility.",
-      "task_requirement_context": [
-        "GW-M1-T03-R01",
-        "GW-M1-T03-R02"
-      ],
-      "task_prerequisites": [
-        "M1-T01",
-        "M1-T02"
-      ],
-      "references": [
-        "docs/API_CONTRACTS.md",
-        "docs/DATA_CONTRACTS.md",
-        "docs/FAILURE_MODEL.md"
-      ],
-      "specification_location": "INLINE_AND_MANIFEST",
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "scaffold_only": true,
-      "task_packet": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/TASK.md",
-      "originally_empty": false
-    },
-    {
       "path": "tests/e2e/mvp/billing_test.go",
       "planned_owner": "M5-T03",
       "status": "NOT_STARTED",
@@ -21236,36 +20667,6 @@
     },
     {
       "path": "internal/governance/fixture_test.go",
-      "planned_owner": "M2-T03",
-      "status": "BLOCKED",
-      "implementation_status": "IMPLEMENTED_UNVERIFIED",
-      "automated_checks": "PASSED",
-      "empty": false,
-      "ownership": "USER_AUTHORIZED",
-      "level": "L2_STANDARD",
-      "milestone": "M2",
-      "purpose": "Implement or verify typed policy publication, immutable snapshots and transactional audit; generated query files are sqlc output.",
-      "boundaries": "No dispatch, routing strategy or financial execution; fail closed on authorization/state uncertainty.",
-      "dependency_boundary": "Existing tenant/persistence/catalog and canonical M1 contracts only.",
-      "verification_expectations": "Real PostgreSQL, race, runtime, format/vet/build and source/evidence mapping.",
-      "task_requirement_context": [
-        "GW-M2-T03-R01",
-        "GW-M2-T03-R02"
-      ],
-      "task_prerequisites": [
-        "M2-T01",
-        "M2-T02"
-      ],
-      "references": [
-        "docs/M2_T03_LOCAL_SETUP.md",
-        "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/HANDOFF.md"
-      ],
-      "implementation_status_source": "TRACEABILITY_MATRIX.json",
-      "active_source": true,
-      "scaffold_only": false
-    },
-    {
-      "path": "internal/governance/testdata/run-postgres.sh",
       "planned_owner": "M2-T03",
       "status": "BLOCKED",
       "implementation_status": "IMPLEMENTED_UNVERIFIED",
@@ -21853,6 +21254,45 @@
       "implementation_status_source": "TRACEABILITY_MATRIX.json",
       "active_source": false,
       "scaffold_only": false
+    },
+    {
+      "path": "tests/integration/run-postgres.sh",
+      "planned_owner": "M2 integration",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "milestone": "M2",
+      "level": "L2_STANDARD",
+      "purpose": "Run selected M2 packages against a generated loopback PostgreSQL cluster with per-run evidence.",
+      "boundaries": "Never use existing databases; confirm shutdown and bound the generated path before deleting cluster data. Preserve failed test status.",
+      "verification_expectations": "Real PostgreSQL success and failure-path runs; syntax check; verify per-run logs and stopped-cluster deletion.",
+      "scaffold_only": false,
+      "empty": false
+    },
+    {
+      "path": "tests/integration/run-m2-postgres.ps1",
+      "planned_owner": "M2 integration",
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "milestone": "M2",
+      "level": "L2_STANDARD",
+      "purpose": "Run selected M2 packages against a generated loopback PostgreSQL cluster with per-run evidence.",
+      "boundaries": "Never use existing databases; confirm shutdown and bound the generated path before deleting cluster data. Preserve failed test status.",
+      "verification_expectations": "Real PostgreSQL success and failure-path runs; syntax check; verify per-run logs and stopped-cluster deletion.",
+      "scaffold_only": false,
+      "empty": false
+    },
+    {
+      "path": "evidence/m2/REPORT.md",
+      "milestone": "M2",
+      "planned_owner": "integration owner",
+      "level": "L2_STANDARD",
+      "purpose": "Record scoped milestone implementation, command evidence, limitations and remaining work.",
+      "boundaries": "Historical test evidence does not imply current formal acceptance.",
+      "references": [
+        "README.md",
+        "COMPLETION_POLICY.md",
+        "evidence/README.md"
+      ],
+      "scaffold_only": false,
+      "empty": false
     }
   ],
   "specification_standard": "L2_STANDARD",
@@ -21967,7 +21407,6 @@
     "start.cmd",
     "start.sh",
     "README.md",
-    "LOCAL_SETUP_REPORT.md",
     "internal/config/config.go",
     "internal/platform/httpserver/http.go",
     "internal/app/app.go",
@@ -21991,5 +21430,160 @@
     "automated_checks": "PASSED",
     "findings_fixed": 5,
     "milestone_status": "BLOCKED"
+  },
+  "documentation_consolidation": {
+    "note": "Documentation was merged or relocated without changing requirement status or claiming implementation. Former file responsibilities are retained below.",
+    "documents": [
+      {
+        "former_path": "HANDOFF.md",
+        "current_location": "evidence/README.md",
+        "purpose": "Communicate the next executable foundation task and unresolved decisions.",
+        "boundaries": "No implied approval or completion without evidence.",
+        "verification_expectations": "Compare next task and prerequisites against matrix.",
+        "task_requirement_context": []
+      },
+      {
+        "former_path": "benchmarks/reports/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Explain storage and naming of raw benchmark results and summary reports.",
+        "boundaries": "No fabricated results or unredacted payloads.",
+        "verification_expectations": "Review reproducibility and workload provenance.",
+        "task_requirement_context": [
+          "GW-M9-T01-R01"
+        ]
+      },
+      {
+        "former_path": "benchmarks/workloads/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Explain approved workload manifest and controlled upstream scenarios.",
+        "boundaries": "No undocumented workload changes between comparisons.",
+        "verification_expectations": "Review B01–B12 coverage and workload parameters.",
+        "task_requirement_context": [
+          "GW-M9-T01-R01"
+        ]
+      },
+      {
+        "former_path": "configs/README.md",
+        "current_location": "README.md",
+        "purpose": "Explain configuration sources, precedence and safe defaults.",
+        "boundaries": "Never include secrets or enable inference implicitly.",
+        "verification_expectations": "Compare configuration guidance with typed validation.",
+        "task_requirement_context": [
+          "GW-M0-T04-R01",
+          "GW-M0-T04-R02",
+          "GW-M0-T04-R03"
+        ]
+      },
+      {
+        "former_path": "evaluation/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Orient contributors to evaluation datasets, baselines, metrics and experiments.",
+        "boundaries": "No model-quality claims from mock data.",
+        "verification_expectations": "Review reproducibility and split policy.",
+        "task_requirement_context": [
+          "GW-M9-T02-R01",
+          "GW-M9-T02-R02"
+        ]
+      },
+      {
+        "former_path": "evaluation/datasets/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Document dataset provenance, split hygiene and usage constraints.",
+        "boundaries": "No leaking held-out examples into development or logs.",
+        "verification_expectations": "Review dataset manifest and disjoint splits.",
+        "task_requirement_context": [
+          "GW-M9-T02-R01",
+          "GW-M9-T02-R02"
+        ]
+      },
+      {
+        "former_path": "evaluation/reports/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Explain result artifact structure and comparable evaluation reporting.",
+        "boundaries": "No fabricated quality, cost or uncertainty figures.",
+        "verification_expectations": "Review raw evidence and experiment identifiers.",
+        "task_requirement_context": [
+          "GW-M9-T02-R01",
+          "GW-M9-T02-R02"
+        ]
+      },
+      {
+        "former_path": "services/semantic-router/artifacts/README.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Describe versioned classifier/embedding artifact storage and provenance.",
+        "boundaries": "No secrets, unlicensed models or unsupported accuracy claims.",
+        "verification_expectations": "Review checksums, licenses and calibration evidence.",
+        "task_requirement_context": [
+          "GW-M7-T01-R01",
+          "GW-M7-T01-R02"
+        ]
+      },
+      {
+        "former_path": "tests/contract/inference/testdata/README.md",
+        "current_location": "tests/README.md",
+        "purpose": "Describe sanitized canonical and provider wire fixtures.",
+        "boundaries": "No production credentials or raw private prompts.",
+        "verification_expectations": "Review fixture coverage and reproducibility.",
+        "task_requirement_context": [
+          "GW-M1-T03-R01",
+          "GW-M1-T03-R02"
+        ]
+      },
+      {
+        "former_path": "scaffold/deploy/runbooks/backup-restore.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Document backup, restore and accounting consistency verification procedures.",
+        "boundaries": "No destructive production steps without approval; no unsupported RPO/RTO claims.",
+        "verification_expectations": "Perform isolated restore drill and compare durable records.",
+        "task_requirement_context": [
+          "GW-M8-T02-R01",
+          "GW-M8-T02-R02"
+        ]
+      },
+      {
+        "former_path": "scaffold/deploy/runbooks/failover.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Document PostgreSQL/Valkey failure handling and recovery drills.",
+        "boundaries": "No claim of strong Redis consistency or unverified HA.",
+        "verification_expectations": "Exercise actual failover and check strict dispatch gates.",
+        "task_requirement_context": [
+          "GW-M8-T02-R01",
+          "GW-M8-T02-R02"
+        ]
+      },
+      {
+        "former_path": "scaffold/deploy/runbooks/production-activation.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Document evidence-based activation and rollback procedure.",
+        "boundaries": "No activation before MVP and applicable M8/optional feature gates.",
+        "verification_expectations": "Test denied activation and approved configuration path.",
+        "task_requirement_context": [
+          "GW-M8-T02-R01",
+          "GW-M8-T02-R02"
+        ]
+      },
+      {
+        "former_path": "scaffold/deploy/runbooks/rollout-drain.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Describe readiness removal, in-flight stream drain and forced termination.",
+        "boundaries": "Do not lose durable settlement or assume upstream cancellation is confirmed.",
+        "verification_expectations": "Test rolling updates and timeout recovery.",
+        "task_requirement_context": [
+          "GW-M8-T02-R01",
+          "GW-M8-T02-R02"
+        ]
+      },
+      {
+        "former_path": "scaffold/deploy/runbooks/secret-rotation.md",
+        "current_location": "scaffold/README.md",
+        "purpose": "Describe rotation and revocation of provider, database and gateway credentials.",
+        "boundaries": "Never print secret material or preserve unauthorized access.",
+        "verification_expectations": "Exercise rotation and verify revoked credentials fail.",
+        "task_requirement_context": [
+          "GW-M8-T02-R01",
+          "GW-M8-T02-R02"
+        ]
+      }
+    ]
   }
 }

@@ -1,26 +1,6 @@
-<!--
-FILE SPECIFICATION — L2 STANDARD
-Path: CONTRIBUTING.md
-Milestone: CROSS_MILESTONE
-Owner: Architect / integration steward (proposed)
-
-Purpose / responsibilities:
-Guide contributors through review, changes and verification workflow.
-
-Boundaries / invariants:
-Do not bypass task ownership or approval.
-
-Dependency boundary:
-Follow the referenced architecture and task authority; no new dependency or scope implied by this annotation.
-
-Verification expectations:
-Review onboarding steps against AGENTS.md.
-
-Task requirement context: See governing documents; no task ID assigned.
-Task prerequisites: See task/architecture authority.
-References: docs/ARCHITECTURE.md, docs/IMPLEMENTATION_PLAN.md
-Status authority: TRACEABILITY_MATRIX.json; specification only, not implementation evidence.
--->
+<!-- L2 metadata: FILE_MANIFEST.json; verification status: TRACEABILITY_MATRIX.json. -->
 
 # Contributing
-Follow AGENTS.md. Branch `task/<task-id>` from verified dependency merge; use isolated git worktrees. Review task ownership, run `make check` with Docker and supported Go, attach raw evidence. Never commit `.env` or credentials. Coordinate shared contract changes with architect; submit PR and independent review before merge. Squash only after preserving evidence. Update traceability at integration checkpoint.
+Follow [AGENTS.md](AGENTS.md). Use a `codex/` branch and isolate concurrent work in separate worktrees. Respect path ownership and preserve existing changes. Never commit `.env` or credentials.
+
+Run the applicable checks in [tests/README.md](tests/README.md) and retain command results and raw evidence. Coordinate shared contract changes with the integration owner; submit a PR for independent review before merge. Preserve evidence before squashing, and update traceability at the integration checkpoint.

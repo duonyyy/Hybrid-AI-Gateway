@@ -1,6 +1,8 @@
 # Kiểm tra và hoàn thiện M2 Registry/Governance
 
-Kết quả: M2 đã có triển khai và wiring cho cả ba task. Đã sửa ba vấn đề cụ thể và chạy lại kiểm thử trên source hiện tại. Trạng thái nghiệm thu vẫn BLOCKED; không tự chuyển sang COMPLETED_VERIFIED.
+Kết quả tại lượt kiểm chứng M2: đã có triển khai và wiring cho cả ba task. Đã sửa ba vấn đề cụ thể và chạy lại kiểm thử trên source của lượt đó. Trạng thái nghiệm thu được ghi là BLOCKED; không tự chuyển sang COMPLETED_VERIFIED.
+
+Báo cáo ghi lượt kiểm chứng M2; xem [chỉ mục evidence](../README.md) để biết các lượt chạy mới hơn và phần việc còn mở. Các đường dẫn source bên dưới được tính từ gốc repository.
 
 ## Các lỗi đã sửa
 
@@ -22,6 +24,8 @@ Môi trường: Windows amd64, Go 1.26.11, PostgreSQL native 18.6. Runner tạo 
 | Race detector | BLOCKED, CGO_ENABLED=0, exit 2 |
 
 Lệnh chạy lại database: pwsh -File tests/integration/run-m2-postgres.ps1. Có thể thêm -Race sau khi chuẩn bị compiler C/CGO. Runner dùng -p=1 để tránh xung đột role cấp cluster giữa package; các test concurrency bên trong package vẫn chạy. Package timeout 5 phút cho phép build gateway lần đầu trên Windows; không thay request deadline hoặc assertion.
+
+Sau lượt dọn runner, Bash dùng chung tại tests/integration/run-postgres.sh thay cho ba script trong feature/testdata. Hai runner ghi các lượt mới vào evidence/local/postgres/ và tự dừng/xóa cluster khi xác minh shutdown thành công; các log/metadata evidence/m2/current bên dưới vẫn thuộc lượt kiểm chứng ban đầu.
 
 Integration gồm identity/auth, RLS/FK/role, rotate/revoke và expiry, lost COMMIT ACK, audit rollback, migration down/up; catalog capabilities/exact pricing/immutable history, TLS/DNS/redirect/proxy/egress guard; publication đồng thời, aliases, snapshot consistency/cache payload, project/principal binding, local-only/fallback, policy/key revocation và spending feasibility. Hai gateway process thực đã chạy qua TestGatewayIdentityRuntime và TestCatalogGatewayRuntime. Các provider/transport test dùng upstream có kiểm soát, không gọi cloud trả phí.
 
@@ -59,6 +63,6 @@ Không xóa file, không thêm dependency hoặc migration. Các thay đổi/evi
 
 Race chưa chạy được; prerequisite M0/M1, freeze sign-off và review độc lập chưa hoàn tất. PostgreSQL 18.6/Windows của lượt này không thay cho xác nhận lại PostgreSQL 16/Linux. Không kiểm chứng Docker, egress firewall triển khai, secret manager production hoặc các gate production M5/M8. Không chạy lại sqlc hay vulnerability scan vì không sửa query/schema/dependency.
 
-Hai tài liệu được AGENTS tham chiếu là docs/FILE_SPECIFICATION_STANDARD.md và docs/PARALLEL_EXECUTION_PLAN.md hiện không tồn tại; đã dùng header/manifest, domain contracts và task packets sẵn có. Không tự tạo hoặc sửa yêu cầu để đóng gate.
+Tại thời điểm lượt kiểm chứng này, AGENTS cũ tham chiếu hai tài liệu không có sẵn; lượt đó dùng header/manifest và các contract sẵn có, không tự sửa yêu cầu để đóng gate. AGENTS đã được cập nhật sau đó để không phụ thuộc docs/tasks; đây là ghi nhận lịch sử, không phải blocker hiện hành.
 
 Không triển khai M3, không bật production inference. Thay đổi M2 được công bố trên nhánh riêng codex/m2-registry-governance; việc công bố không đóng các gate nghiệm thu còn mở.

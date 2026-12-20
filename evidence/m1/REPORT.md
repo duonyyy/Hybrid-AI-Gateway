@@ -2,6 +2,8 @@
 
 Status: IMPLEMENTED_UNVERIFIED. Formal closure: BLOCKED.
 
+Báo cáo này ghi lượt kiểm chứng M1; xem [chỉ mục evidence](../README.md) để biết các lượt mới hơn và phần việc còn mở. Các đường dẫn source trong inventory được tính từ gốc repository.
+
 Đã hoàn thiện phần code M1 hiện có và sửa các lỗi tích hợp được xác minh. Các file M0 người dùng liệt kê là thiếu đã có sẵn trong working tree trước lượt làm việc này; chúng được giữ nguyên, chỉ sửa phần chặn build/test M1.
 
 ## Thay đổi
@@ -23,7 +25,7 @@ Status: IMPLEMENTED_UNVERIFIED. Formal closure: BLOCKED.
 | PostgreSQL/Valkey integration | BLOCKED: thiếu DSN cô lập và Docker daemon |
 | Independent review / M0 prerequisite closure | Chưa hoàn tất |
 
-Lệnh chính xác, môi trường Windows amd64 / Go 1.26.11, exit status, raw log và hash nguồn: [commands.json](evidence/m1/current/commands.json). Test trước sửa được giữ tại baseline.log và regressions-before.log. Các lượt bị ngắt hoặc lỗi import configuration khi file đang được sửa không được tính là pass; acceptance.log là lượt kiểm tra theo phạm vi đã thành công.
+Lệnh chính xác, môi trường Windows amd64 / Go 1.26.11, exit status, raw log và hash nguồn: [commands.json](current/commands.json). Test trước sửa được giữ tại baseline.log và regressions-before.log. Các lượt bị ngắt hoặc lỗi import configuration khi file đang được sửa không được tính là pass; acceptance.log là lượt kiểm tra theo phạm vi đã thành công.
 
 Provider verification dùng HTTP fixture có server thật trên loopback, không gọi cloud trả phí. Embeddings runtime là dữ liệu synthetic. Production inference vẫn disabled; fixture mode chỉ dùng upstream loopback do app tạo. Không dùng test fixture để tuyên bố đã qua các gate production M5/M8 hoặc hạ tầng M0.
 
@@ -52,12 +54,12 @@ Added source/test:
 - `internal/provider/bounds_test.go`
 - `internal/provider/rich_contract_test.go`
 
-Deleted: không có. Thay đổi có sẵn ngoài các sửa nhỏ nêu trên được bảo toàn; xem evidence/m1/current/changes.json. Tài liệu được cập nhật gồm báo cáo này, TRACEABILITY_MATRIX.json và REPORT/VERIFICATION/HANDOFF/ACCEPTANCE của ba task M1. Không sửa requirement, không duyệt ADR thay người dùng, không commit/push.
+Tại lượt triển khai M1 được ghi nhận: không xóa file; thay đổi có sẵn được bảo toàn, xem [inventory lịch sử](current/changes.json). Lượt đó cập nhật báo cáo, matrix và các artifact của ba task, không sửa requirement hoặc duyệt ADR thay người dùng. Việc commit/push được thực hiện ở lượt công bố sau, không thuộc kết quả kiểm thử này.
 
 ## Handoff
 
-Có thể chạy start.cmd bằng binary Windows vừa build, hoặc GATEWAY_MODE=fixture go run -buildvcs=false ./cmd/gateway. Chế độ native mặc định vẫn disabled khi không chọn fixture.
+Có thể chạy start.cmd hoặc start.sh để chạy source hiện tại bằng Go, hoặc GATEWAY_MODE=fixture go run -buildvcs=false ./cmd/gateway. Launcher không tự chọn binary có sẵn trong bin/. Chế độ native mặc định vẫn disabled khi không chọn fixture.
 
 Để đóng milestone: cung cấp môi trường GCC/CGO cho race và PostgreSQL/Valkey cô lập cho integration; chạy lại các gate bị chặn, hoàn tất prerequisite M0 và review độc lập. Các checkbox acceptance cho yêu cầu chức năng đã được cập nhật; checkbox chứa race, review và prerequisite vẫn để mở.
 
-Các file docs/tasks đang bị gitignore theo cấu hình sẵn có. Chúng tồn tại tại máy nhưng không tự được đưa vào commit; chưa thay đổi quy tắc này.
+Tại thời điểm lượt kiểm chứng này, artifact trong docs/tasks được giữ cục bộ và bị gitignore. Hướng dẫn hiện hành nằm trong README, AGENTS và chỉ mục evidence; các artifact cũ không phải prerequisite hiện tại.

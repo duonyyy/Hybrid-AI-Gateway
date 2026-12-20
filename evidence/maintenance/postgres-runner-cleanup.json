@@ -1,0 +1,178 @@
+{
+  "executions": [
+    {
+      "expected_exit": 0,
+      "name": "powershell_all_m2",
+      "metadata": {
+        "race": false,
+        "cleanup": "removed",
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-97d8f7c73a5c4b1497f69cee8c14323d",
+        "exit_code": 0,
+        "test_exit_code": 0,
+        "run_id": "20261219T075150Z-2fd4148cc37743099481350e3f0b2788",
+        "runner": "powershell",
+        "command": [
+          "go",
+          "test",
+          "-tags=integration",
+          "-p=1",
+          "-count=1",
+          "-timeout=5m",
+          "-v",
+          "./internal/identity",
+          "./internal/tenant",
+          "./internal/catalog",
+          "./internal/governance",
+          "./internal/configuration",
+          "./internal/audit"
+        ],
+        "go_version": "go version go1.26.11 windows/amd64",
+        "isolation": "new cluster; loopback only",
+        "postgres_version": "postgres (PostgreSQL) 18.6"
+      },
+      "raw_evidence_directory": "evidence/local/postgres/20261219T075150Z-2fd4148cc37743099481350e3f0b2788"
+    },
+    {
+      "expected_exit": 0,
+      "name": "bash_governance",
+      "metadata": {
+        "run_id": "20261219T075332Z-wpzVuaJW",
+        "runner": "bash",
+        "postgres_version": "postgres (PostgreSQL) 18.6",
+        "go_version": "go version go1.26.11 windows/amd64",
+        "cluster_path": "/c/Users/Admin/Downloads/hybrid-ai-gateway/bin/m2-postgres-wpzVuaJW",
+        "cleanup": "removed",
+        "test_exit_code": 0,
+        "exit_code": 0
+      },
+      "raw_evidence_directory": "evidence/local/postgres/20261219T075332Z-wpzVuaJW"
+    },
+    {
+      "expected_exit": 1,
+      "name": "powershell_expected_test_failure",
+      "metadata": {
+        "test_exit_code": 1,
+        "run_id": "20261219T075406Z-0793d02e18814d74bf8f46cb8be612e7",
+        "cleanup": "removed",
+        "command": [
+          "go",
+          "test",
+          "-tags=integration",
+          "-p=1",
+          "-count=1",
+          "-timeout=5m",
+          "-v",
+          "-run",
+          "[",
+          "./internal/audit"
+        ],
+        "postgres_version": "postgres (PostgreSQL) 18.6",
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-f97c2e9c7a754cff85610ec159cc6ef6",
+        "runner": "powershell",
+        "race": false,
+        "go_version": "go version go1.26.11 windows/amd64",
+        "exit_code": 1,
+        "isolation": "new cluster; loopback only"
+      },
+      "raw_evidence_directory": "evidence/local/postgres/20261219T075406Z-0793d02e18814d74bf8f46cb8be612e7"
+    },
+    {
+      "expected_exit": 1,
+      "name": "bash_expected_test_failure",
+      "metadata": {
+        "run_id": "20261219T075519Z-RBNNiAHI",
+        "runner": "bash",
+        "postgres_version": "postgres (PostgreSQL) 18.6",
+        "go_version": "go version go1.26.11 windows/amd64",
+        "cluster_path": "/c/Users/Admin/Downloads/hybrid-ai-gateway/bin/m2-postgres-RBNNiAHI",
+        "cleanup": "removed",
+        "test_exit_code": 1,
+        "exit_code": 1
+      },
+      "raw_evidence_directory": "evidence/local/postgres/20261219T075519Z-RBNNiAHI"
+    }
+  ],
+  "source_sha256": {
+    "tests/integration/run-m2-postgres.ps1": "eeaf404a670190dd1e0849b15358927341f0c34e60c89c13400c223a43f6fd24",
+    "tests/integration/run-postgres.sh": "493ec78ffede8c110cbbab62d2755cbc4431675167435fead4b87eb5a05bdd21"
+  },
+  "boundaries": [
+    "Executed on Windows amd64 / Go 1.26.11 / PostgreSQL 18.6; Bash runtime via Git Bash, not native Linux.",
+    "No application Go source, SQL, dependency or production dispatch changes.",
+    "Race, Valkey/Docker and formal milestone closure remain unverified.",
+    "evidence/local is intentionally ignored; raw logs/backups remain local.",
+    "PowerShell failure-path harness also verified caller DSN restoration."
+  ],
+  "archived_m1_files": 18,
+  "archive_inventory": "evidence/local/legacy/m1-20261219T064329Z/inventory.json",
+  "scope": "Shared PostgreSQL runners and local evidence/cluster housekeeping",
+  "generated_at": "2026-12-19T07:56:52.9632039Z",
+  "failure_history": [
+    {
+      "result": "INTERRUPTED",
+      "run": "evidence/local/postgres/20261219T074756Z-18f184e09c654b1bb81144be09035c7c",
+      "reason": "PowerShell redirected pg_ctl startup retained inherited handles; fixed by leaving startup attached. Owned process stopped and cluster manually verified absent before deletion."
+    },
+    {
+      "result": "FAILED_BEFORE_FIX",
+      "run": "evidence/local/postgres/20261219T075232Z-joXqmZvX",
+      "reason": "Windows pg_ctl treated shell single quotes in unix_socket_directories as a literal directory. Fixed by writing the configuration file; logs retained and cluster removed."
+    }
+  ],
+  "cluster_cleanup": {
+    "reclaimed_bytes": 168725369.0,
+    "clusters": [
+      {
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-74b9ccb0bcd741ffa99fbeb7878dd074",
+        "stale_pid": null,
+        "deleted_at": "2026-12-19T07:52:47.7238494Z",
+        "pid_absent": true,
+        "bytes": 58931346.0,
+        "pg_ctl_status": 3,
+        "logs_preserved": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\evidence\\local\\legacy\\postgres\\m2-postgres-74b9ccb0bcd741ffa99fbeb7878dd074"
+      },
+      {
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-8789c20c86ae44f9a49ff2e620ed38eb",
+        "stale_pid": 18476,
+        "deleted_at": "2026-12-19T07:52:48.2148658Z",
+        "pid_absent": true,
+        "bytes": 68021152.0,
+        "pg_ctl_status": 3,
+        "logs_preserved": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\evidence\\local\\legacy\\postgres\\m2-postgres-8789c20c86ae44f9a49ff2e620ed38eb"
+      },
+      {
+        "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-65a21dad10794d83a421e8192c5f240f",
+        "stale_pid": 31056,
+        "deleted_at": "2026-12-19T07:52:48.6392186Z",
+        "pid_absent": true,
+        "bytes": 41772871.0,
+        "pg_ctl_status": 3,
+        "logs_preserved": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\evidence\\local\\legacy\\postgres\\m2-postgres-65a21dad10794d83a421e8192c5f240f"
+      }
+    ]
+  },
+  "files": {
+    "added": [
+      "tests/integration/run-postgres.sh",
+      "evidence/maintenance/postgres-runner-cleanup.json"
+    ],
+    "modified": [
+      "tests/integration/run-m2-postgres.ps1",
+      ".gitignore",
+      "Makefile",
+      "README.md",
+      "tests/README.md",
+      "evidence/README.md",
+      "M2_REPORT.md",
+      "HANDOFF.md",
+      "FILE_MANIFEST.json",
+      "PROJECT_TREE.txt",
+      "SHA256SUMS"
+    ],
+    "deleted": [
+      "internal/identity/testdata/run-postgres.sh",
+      "internal/catalog/testdata/run-postgres.sh",
+      "internal/governance/testdata/run-postgres.sh"
+    ]
+  }
+}
