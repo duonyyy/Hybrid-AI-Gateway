@@ -14,3 +14,9 @@ evidence
 bin
 *.zip
 *.log
+web/node_modules
+web/dist
+web/.runtime
+web/test-results
+web/playwright-report
+**/.local

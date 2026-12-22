@@ -1,0 +1,46 @@
+[
+  {
+    "expected": 200,
+    "status": 200,
+    "body": "{\"mode\":\"disabled\",\"production_dispatch\":false,\"status\":\"ready\"}\n",
+    "path": "/readyz"
+  },
+  {
+    "expected": 404,
+    "status": 404,
+    "body": "404 page not found\n",
+    "path": "/admin/v1/tenant"
+  },
+  {
+    "expected": 404,
+    "status": 404,
+    "body": "404 page not found\n",
+    "path": "/metrics"
+  },
+  {
+    "expected": 503,
+    "status": 503,
+    "body": "{\"status\":\"not_ready\"}",
+    "path": "/readyz"
+  },
+  {
+    "expected": 200,
+    "status": 200,
+    "body": "{\"mode\":\"disabled\",\"production_dispatch\":false,\"status\":\"alive\"}\n",
+    "path": "/healthz"
+  },
+  {
+    "expected": 200,
+    "status": 200,
+    "body": "{\"mode\":\"disabled\",\"production_dispatch\":false,\"status\":\"ready\"}\n",
+    "path": "/readyz"
+  },
+  {
+    "exit_code": "0",
+    "scenario": "SIGTERM graceful process shutdown"
+  },
+  {
+    "exit_code": 1,
+    "scenario": "unavailable required cache startup rejected"
+  }
+]

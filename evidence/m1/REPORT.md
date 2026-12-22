@@ -1,5 +1,7 @@
 # M1 — Kết quả triển khai và kiểm chứng
 
+**Cập nhật 20/12/2026:** [Lượt M0–M2 mới](../m0-m2/20261220/REPORT.md) bổ sung kiểm chứng Linux race, hạ tầng thật và hồ sơ từng requirement. Phần bên dưới là báo cáo lịch sử, không phải trạng thái môi trường hiện hành. Nghiệm thu chính thức vẫn BLOCKED; không tự đóng review/freeze gate.
+
 Status: IMPLEMENTED_UNVERIFIED. Formal closure: BLOCKED.
 
 Báo cáo này ghi lượt kiểm chứng M1; xem [chỉ mục evidence](../README.md) để biết các lượt mới hơn và phần việc còn mở. Các đường dẫn source trong inventory được tính từ gốc repository.

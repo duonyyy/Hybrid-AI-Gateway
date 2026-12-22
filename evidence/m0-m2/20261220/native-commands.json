@@ -1,0 +1,65 @@
+[
+  {
+    "end_utc": "2026-12-20T10:42:14.1100590Z",
+    "log": "native-mod.log",
+    "exit_code": 0,
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "start_utc": "2026-12-20T10:40:33.1686999Z"
+  },
+  {
+    "end_utc": "2026-12-20T10:46:22.5647859Z",
+    "log": "native-build.log",
+    "exit_code": 0,
+    "command": [
+      "go",
+      "build",
+      "-buildvcs=false",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T10:42:14.1633043Z"
+  },
+  {
+    "end_utc": "2026-12-20T10:47:29.6609901Z",
+    "log": "native-vet.log",
+    "exit_code": 0,
+    "command": [
+      "go",
+      "vet",
+      "-tags=integration",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T10:46:22.5779087Z"
+  },
+  {
+    "end_utc": "2026-12-20T10:49:23.1065002Z",
+    "log": "native-test.log",
+    "exit_code": 0,
+    "command": [
+      "go",
+      "test",
+      "-count=1",
+      "-timeout=90s",
+      "-v",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T10:47:29.6710363Z"
+  },
+  {
+    "end_utc": "2026-12-20T10:49:24.9901221Z",
+    "log": "native-race.log",
+    "exit_code": 2,
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-timeout=5m",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T10:49:23.1145664Z"
+  }
+]

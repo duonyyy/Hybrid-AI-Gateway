@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "plaintext_api_key_found": false,
+  "password_values_found": false,
+  "scope": "Docker evidence including ignored raw logs and live container logs; values never printed"
+}

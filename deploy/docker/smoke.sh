@@ -9,7 +9,7 @@ pub_port="${GATEWAY_PORT:-18080}"
 mgmt_port="${GATEWAY_MANAGEMENT_PORT:-18081}"
 
 cleanup() {
-  COMPOSE_PROJECT_NAME="$project_name" docker compose down >/dev/null 2>&1 || true
+  COMPOSE_PROJECT_NAME="$project_name" docker compose -f compose.fixture.yaml down >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
@@ -18,7 +18,7 @@ export GATEWAY_PORT="$pub_port"
 export GATEWAY_MANAGEMENT_PORT="$mgmt_port"
 export GATEWAY_MODE="${GATEWAY_MODE:-fixture}"
 
-docker compose up --build -d
+docker compose -f compose.fixture.yaml up --build -d
 
 ready=0
 for _ in $(seq 1 40); do
@@ -29,7 +29,7 @@ for _ in $(seq 1 40); do
   sleep 0.25
 done
 if [ "$ready" -ne 1 ]; then
-  docker compose logs gateway >&2 || true
+  docker compose -f compose.fixture.yaml logs gateway >&2 || true
   echo "gateway did not become ready" >&2
   exit 1
 fi

@@ -1,0 +1,44 @@
+[
+  {
+    "started_utc": "2026-12-20T12:01:29.6845954Z",
+    "exit_code": 0,
+    "command": "npm ci",
+    "ended_utc": "2026-12-20T12:01:52.7148497Z",
+    "scope": "frontend"
+  },
+  {
+    "started_utc": "2026-12-20T12:01:52.7232691Z",
+    "exit_code": 0,
+    "command": "npm run lint",
+    "ended_utc": "2026-12-20T12:02:05.2544170Z",
+    "scope": "frontend"
+  },
+  {
+    "started_utc": "2026-12-20T12:02:05.2595610Z",
+    "exit_code": 0,
+    "command": "npm run typecheck",
+    "ended_utc": "2026-12-20T12:02:12.2676465Z",
+    "scope": "frontend"
+  },
+  {
+    "started_utc": "2026-12-20T12:02:12.2700977Z",
+    "exit_code": 0,
+    "command": "npm run test",
+    "ended_utc": "2026-12-20T12:02:19.7070292Z",
+    "scope": "frontend"
+  },
+  {
+    "started_utc": "2026-12-20T12:02:19.7095899Z",
+    "exit_code": 0,
+    "command": "npm run build",
+    "ended_utc": "2026-12-20T12:02:28.3776150Z",
+    "scope": "frontend"
+  },
+  {
+    "started_utc": "2026-12-20T12:02:28.3805754Z",
+    "exit_code": 0,
+    "command": "npm run test:e2e",
+    "ended_utc": "2026-12-20T12:03:25.2828923Z",
+    "scope": "real gateway/PostgreSQL and separately labeled HTTP failure fixtures"
+  }
+]

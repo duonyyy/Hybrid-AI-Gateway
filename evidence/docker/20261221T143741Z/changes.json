@@ -1,0 +1,35 @@
+{
+  "ignored_runtime": "deploy/docker/.local secret files, browser metadata and helper logs under web/.runtime; no API key saved",
+  "deleted": [],
+  "preserved": "All pre-existing M0-M2 changes and native database retained",
+  "added": [
+    "compose.prod.yaml",
+    "compose.fixture.yaml",
+    "deploy/docker/initialize.ps1",
+    "deploy/docker/provision.sh",
+    "web/Dockerfile",
+    "web/nginx.conf",
+    "web/scripts/verify-docker.mjs",
+    "web/scripts/open-docker.mjs",
+    "web/playwright.docker.config.ts",
+    "web/src/lib/api/validators.js",
+    "web/src/lib/api/validators.d.ts",
+    "evidence/docker/"
+  ],
+  "modified": [
+    ".dockerignore",
+    ".gitignore",
+    ".env.example",
+    "Dockerfile",
+    "compose.yaml",
+    "deploy/docker/smoke.sh",
+    "web/scripts/contract.mjs",
+    "web/e2e/console.spec.ts",
+    "web/eslint.config.js",
+    "web/src/lib/api/client.ts",
+    "README.md",
+    "FRONTEND_PLAN.md",
+    "evidence/README.md",
+    "evidence/frontend/REPORT.md"
+  ]
+}

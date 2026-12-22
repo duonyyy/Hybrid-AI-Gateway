@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "started_utc": "2026-12-20T11:55:26.0245091Z",
+  "command": "npm ci",
+  "ended_utc": "2026-12-20T11:55:28.0554784Z",
+  "scope": "frontend"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "shutdown_verified": true,
+    "name": "hgw-acceptance-go",
+    "removed": true
+  },
+  {
+    "shutdown_verified": true,
+    "name": "hgw-acceptance-pg",
+    "removed": true
+  },
+  {
+    "shutdown_verified": true,
+    "name": "hgw-acceptance-valkey",
+    "removed": true
+  }
+]

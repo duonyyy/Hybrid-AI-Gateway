@@ -1,5 +1,7 @@
 # Kiểm tra và hoàn thiện M2 Registry/Governance
 
+**Cập nhật 20/12/2026:** xem [lượt kiểm chứng M0–M2 mới](../m0-m2/20261220/REPORT.md), gồm contract HTTP M2 riêng, migration foundation/backfill, bản vá Go và kiểm chứng runtime/race mới. Nội dung bên dưới được giữ làm lịch sử. Nghiệm thu chính thức vẫn BLOCKED vì review và xác nhận tiên quyết chưa đóng.
+
 Kết quả tại lượt kiểm chứng M2: đã có triển khai và wiring cho cả ba task. Đã sửa ba vấn đề cụ thể và chạy lại kiểm thử trên source của lượt đó. Trạng thái nghiệm thu được ghi là BLOCKED; không tự chuyển sang COMPLETED_VERIFIED.
 
 Báo cáo ghi lượt kiểm chứng M2; xem [chỉ mục evidence](../README.md) để biết các lượt chạy mới hơn và phần việc còn mở. Các đường dẫn source bên dưới được tính từ gốc repository.

@@ -1,0 +1,192 @@
+{
+  "head": "d1fc3a0c8f939f319048b2d672a7cf465017b6a7",
+  "hosted_ci": "NOT_RUN; no commit/push authorized",
+  "scope": "M0-M2 working patch; baseline FRONTEND_PLAN.md untouched",
+  "commands": [
+    {
+      "log": "verified/linux-environment.log",
+      "end_utc": "2026-12-20T11:00:17Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "sh",
+        "-c",
+        "go version; gcc --version; uname -a; go env CGO_ENABLED; cat /etc/os-release"
+      ],
+      "start_utc": "2026-12-20T11:00:16Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-format.log",
+      "end_utc": "2026-12-20T11:00:18Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "sh",
+        "-c",
+        "test -z \"$(gofmt -l cmd internal tests migrations)\""
+      ],
+      "start_utc": "2026-12-20T11:00:17Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-make-check.log",
+      "end_utc": "2026-12-20T11:08:39Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "make",
+        "check"
+      ],
+      "start_utc": "2026-12-20T11:00:18Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-unit.log",
+      "end_utc": "2026-12-20T11:09:00Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=90s",
+        "-v",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:08:39Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-race.log",
+      "end_utc": "2026-12-20T11:09:09Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=5m",
+        "-v",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:09:00Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-integration-serial.log",
+      "end_utc": "2026-12-20T11:10:51Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "go",
+        "test",
+        "-tags=integration",
+        "-race",
+        "-p=1",
+        "-count=1",
+        "-timeout=5m",
+        "-v",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:09:09Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified/linux-vuln.log",
+      "end_utc": "2026-12-20T11:11:05Z",
+      "environment": "Linux amd64; Go 1.26.12; GCC/CGO; PostgreSQL 16.15; Valkey 8.1.3",
+      "command": [
+        "go",
+        "run",
+        "golang.org/x/vuln/cmd/govulncheck@v1.1.4",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:10:51Z",
+      "reproduce_script": "linux-checks.sh",
+      "exit_code": 0
+    },
+    {
+      "log": "verified-native/mod.log",
+      "end_utc": "2026-12-20T10:59:38.6171966Z",
+      "environment": "Windows amd64; Go 1.26.12",
+      "command": [
+        "go",
+        "mod",
+        "verify"
+      ],
+      "start_utc": "2026-12-20T10:57:17.565063Z",
+      "exit_code": 0
+    },
+    {
+      "log": "verified-native/build.log",
+      "end_utc": "2026-12-20T11:08:46.655225Z",
+      "environment": "Windows amd64; Go 1.26.12",
+      "command": [
+        "go",
+        "build",
+        "-buildvcs=false",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T10:59:39.3878763Z",
+      "exit_code": 0
+    },
+    {
+      "log": "verified-native/vet.log",
+      "end_utc": "2026-12-20T11:10:23.3893787Z",
+      "environment": "Windows amd64; Go 1.26.12",
+      "command": [
+        "go",
+        "vet",
+        "-tags=integration",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:08:46.7043276Z",
+      "exit_code": 0
+    },
+    {
+      "log": "verified-native/test.log",
+      "end_utc": "2026-12-20T11:12:05.5621882Z",
+      "environment": "Windows amd64; Go 1.26.12",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-timeout=90s",
+        "-v",
+        "./..."
+      ],
+      "start_utc": "2026-12-20T11:10:23.4005158Z",
+      "exit_code": 0
+    },
+    {
+      "environment": "Windows amd64; PostgreSQL 18.6; Go 1.26.12",
+      "command": "pwsh -NoProfile -File tests/integration/run-m2-postgres.ps1",
+      "runner_evidence": "evidence/local/postgres/20261220T105731Z-0dcebd138ed94c67b7906913665bd23f",
+      "exit_code": 0,
+      "log": "postgres-final.log"
+    },
+    {
+      "environment": "Docker Desktop 24.0.7; Compose 2.23.3; Go 1.26.12 image",
+      "command": "COMPOSE_PROJECT_NAME=hgw-acceptance-smoke-final-20261220 GATEWAY_PORT=18980 GATEWAY_MANAGEMENT_PORT=18981 bash deploy/docker/smoke.sh",
+      "exit_code": 0,
+      "log": "compose-final.log"
+    },
+    {
+      "environment": "Docker isolated network; final gateway image; Valkey 8.1.3",
+      "command": "pwsh -NoProfile -File evidence/m0-m2/20261220/runtime-check.ps1",
+      "exit_code": 0,
+      "log": "runtime-check.log",
+      "observations": "runtime.json"
+    }
+  ],
+  "native_race": {
+    "exit_code": 2,
+    "log": "native-race.log",
+    "reason": "CGO disabled/no native compiler; Linux race and full integration race passed"
+  },
+  "source_hashes": "source-hashes.json",
+  "branch": "codex/m2-registry-governance",
+  "independent_review": "BLOCKED; self-review is not independent"
+}

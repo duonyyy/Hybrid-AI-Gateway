@@ -8,6 +8,7 @@
 *.out
 *.log
 /evidence/local/
+/deploy/docker/.local/
 
 # Excluded local documentation and task tracking
 /docs/

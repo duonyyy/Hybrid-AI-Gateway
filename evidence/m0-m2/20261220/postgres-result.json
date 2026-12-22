@@ -1,0 +1,27 @@
+{
+  "cluster_path": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\bin\\m2-postgres-a18d040dcec342919f65cf1147f44828",
+  "go_version": "go version go1.26.12 windows/amd64",
+  "postgres_version": "postgres (PostgreSQL) 18.6",
+  "run_id": "20261220T105731Z-0dcebd138ed94c67b7906913665bd23f",
+  "race": false,
+  "runner": "powershell",
+  "exit_code": 0,
+  "cleanup": "removed",
+  "test_exit_code": 0,
+  "command": [
+    "go",
+    "test",
+    "-tags=integration",
+    "-p=1",
+    "-count=1",
+    "-timeout=5m",
+    "-v",
+    "./internal/identity",
+    "./internal/tenant",
+    "./internal/catalog",
+    "./internal/governance",
+    "./internal/configuration",
+    "./internal/audit"
+  ],
+  "isolation": "new cluster; loopback only"
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 134217728,
+    "name": "/hybrid-ai-gateway-prod-console-1",
+    "state": "running",
+    "secret_targets": [],
+    "restart": "unless-stopped",
+    "pids_limit": 128,
+    "cap_drop": [
+      "ALL"
+    ],
+    "published_ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "5173"
+        }
+      ]
+    },
+    "image_id": "sha256:84a24f54ae1b5652f62fa87829aadcfccfab49dcd911a7a4d665e1ea032a8112",
+    "read_only": true,
+    "health": "healthy",
+    "user": "101:101"
+  },
+  {
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 268435456,
+    "name": "/hybrid-ai-gateway-prod-gateway-1",
+    "state": "running",
+    "secret_targets": [
+      "/run/secrets/app_pgpass"
+    ],
+    "restart": "unless-stopped",
+    "pids_limit": 128,
+    "cap_drop": [
+      "ALL"
+    ],
+    "published_ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8080"
+        }
+      ],
+      "8081/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8081"
+        }
+      ]
+    },
+    "image_id": "sha256:c12089155fc49bb9dfb275866a52833b38af3b5209330c37096cae1230751975",
+    "read_only": true,
+    "health": "healthy",
+    "user": "10001:10001"
+  },
+  {
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 536870912,
+    "name": "/hybrid-ai-gateway-prod-postgres-1",
+    "state": "running",
+    "secret_targets": [
+      "/run/secrets/postgres_password"
+    ],
+    "restart": "unless-stopped",
+    "pids_limit": 128,
+    "cap_drop": [
+      "ALL"
+    ],
+    "published_ports": {},
+    "image_id": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+    "read_only": true,
+    "health": "healthy",
+    "user": "postgres"
+  },
+  {
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 134217728,
+    "name": "/hybrid-ai-gateway-prod-roles-1",
+    "state": "exited",
+    "secret_targets": [
+      "/run/secrets/operator_pgpass",
+      "/run/secrets/app_password",
+      "/run/secrets/bootstrap_password"
+    ],
+    "restart": "no",
+    "pids_limit": 128,
+    "cap_drop": [
+      "ALL"
+    ],
+    "published_ports": {},
+    "image_id": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+    "read_only": true,
+    "health": null,
+    "user": ""
+  },
+  {
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "memory": 268435456,
+    "name": "/hybrid-ai-gateway-prod-migrate-1",
+    "state": "exited",
+    "secret_targets": [
+      "/run/secrets/operator_pgpass"
+    ],
+    "restart": "no",
+    "pids_limit": 128,
+    "cap_drop": [
+      "ALL"
+    ],
+    "published_ports": {},
+    "image_id": "sha256:c12089155fc49bb9dfb275866a52833b38af3b5209330c37096cae1230751975",
+    "read_only": true,
+    "health": "unhealthy",
+    "user": "10001:10001"
+  }
+]

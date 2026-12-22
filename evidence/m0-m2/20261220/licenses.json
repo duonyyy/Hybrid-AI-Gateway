@@ -1,0 +1,744 @@
+[
+  {
+    "module": "hybrid-ai-gateway",
+    "licenses": [],
+    "version": ""
+  },
+  {
+    "module": "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Copyright (c) Microsoft Corporation. ",
+        "name": "LICENSE.txt",
+        "sha256": "646F8936B8DDCD14E13E578FF6857E368780B0D1A4F6066BEE89211923A373E2"
+      }
+    ],
+    "version": "v1.24.0"
+  },
+  {
+    "module": "github.com/Azure/azure-sdk-for-go/sdk/internal",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Copyright (c) Microsoft Corporation. ",
+        "name": "LICENSE.txt",
+        "sha256": "646F8936B8DDCD14E13E578FF6857E368780B0D1A4F6066BEE89211923A373E2"
+      }
+    ],
+    "version": "v1.13.0"
+  },
+  {
+    "module": "github.com/beorn7/perks",
+    "licenses": [
+      {
+        "excerpt": "Copyright (C) 2013 Blake Mizerany  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the",
+        "name": "LICENSE",
+        "sha256": "0DB7C9EBB3717E526F34F87DD1EE8BC77D36846E29CB0CEC9246F7138FBE962B"
+      }
+    ],
+    "version": "v1.0.1"
+  },
+  {
+    "module": "github.com/bsm/ginkgo/v2",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2013-2014 Onsi Fakhouri  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the",
+        "name": "LICENSE",
+        "sha256": "3DA40F6328F42CBC970672F8129E0ECB6E2CC4F5117A072593BA247276354454"
+      }
+    ],
+    "version": "v2.12.0"
+  },
+  {
+    "module": "github.com/bsm/gomega",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2013-2014 Onsi Fakhouri  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the",
+        "name": "LICENSE",
+        "sha256": "3DA40F6328F42CBC970672F8129E0ECB6E2CC4F5117A072593BA247276354454"
+      }
+    ],
+    "version": "v1.27.10"
+  },
+  {
+    "module": "github.com/cespare/xxhash/v2",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2016 Caleb Spare  MIT License ",
+        "name": "LICENSE.txt",
+        "sha256": "F566A9F97BACDAF00D9F21DD991E81DC11201C4E016C86B470799429A1C9A79C"
+      }
+    ],
+    "version": "v2.3.0"
+  },
+  {
+    "module": "github.com/coder/websocket",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2025 Coder  Permission to use, copy, modify, and distribute this software for any purpose with or without fee is hereby granted, provided that the above",
+        "name": "LICENSE.txt",
+        "sha256": "CC0975A5F6305145BDD7B41CE9479632FDAC3870E6AC4281F28017F18C767C4E"
+      }
+    ],
+    "version": "v1.8.15"
+  },
+  {
+    "module": "github.com/dlclark/regexp2",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) Doug Clark ",
+        "name": "LICENSE",
+        "sha256": "9BE5D04BB4D706914D5BF943710DA4AFEB42048F7C529902FB57C82762A991A9"
+      }
+    ],
+    "version": "v1.11.0"
+  },
+  {
+    "module": "github.com/dustin/go-humanize",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2005-2008  Dustin Sallings <dustin@spy.net>  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal",
+        "name": "LICENSE",
+        "sha256": "A973B4498C13EB74BAA2A8E5C351426A6826F2FCDD909916DBE53EE2E755FD71"
+      }
+    ],
+    "version": "v1.0.1"
+  },
+  {
+    "module": "github.com/go-logr/logr",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "B40930BBCF80744C86C46A12BC9DA056641D722716C378F5659B9E555EF833E1"
+      }
+    ],
+    "version": "v1.4.4"
+  },
+  {
+    "module": "github.com/go-logr/stdr",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      }
+    ],
+    "version": "v1.2.2"
+  },
+  {
+    "module": "github.com/google/go-cmp",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2017 The Go Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "17B5D209BA8F9684257ECFCFF87DF6CEDA6194143A8FBD074F29727CFF6F0C40"
+      }
+    ],
+    "version": "v0.7.0"
+  },
+  {
+    "module": "github.com/google/uuid",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2009,2014 Google Inc. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "0A8D61ED3CBFD5312326E8126C31CE9C627A283ADC99131B56896D29ADA04B2D"
+      }
+    ],
+    "version": "v1.6.0"
+  },
+  {
+    "module": "github.com/jackc/pgpassfile",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2019 Jack Christensen  MIT License ",
+        "name": "LICENSE",
+        "sha256": "ADB1663FDA031DF8F4344AA68F299FD87D80353E31339406742DED21DAE65702"
+      }
+    ],
+    "version": "v1.0.0"
+  },
+  {
+    "module": "github.com/jackc/pgservicefile",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2020 Jack Christensen  MIT License ",
+        "name": "LICENSE",
+        "sha256": "FC505773403FE869ED64CC2235CDD13988A427BB7E3A7E7004A3F4B27420F8FC"
+      }
+    ],
+    "version": "v0.0.0-20240606120523-5a60cdf6a761"
+  },
+  {
+    "module": "github.com/jackc/pgx/v5",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2013-2021 Jack Christensen  MIT License ",
+        "name": "LICENSE",
+        "sha256": "467F95E074FE23079A5623ED652619682692041B8551DA27E3C2DDB9659A1507"
+      }
+    ],
+    "version": "v5.9.2"
+  },
+  {
+    "module": "github.com/jackc/puddle/v2",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2018 Jack Christensen  MIT License ",
+        "name": "LICENSE",
+        "sha256": "2D50E98A4900B4D6457A38D39C1432FDC156FC2F7B365F2E33EC9344ACBB0057"
+      }
+    ],
+    "version": "v2.2.2"
+  },
+  {
+    "module": "github.com/klauspost/compress",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2012 The Go Authors. All rights reserved. Copyright (c) 2019 Klaus Post. All rights reserved.  Redistribution and use in source and binary forms, with or without",
+        "name": "LICENSE",
+        "sha256": "0D9E582EE4BFF57BF1189C9E514E6DA7CE277F9CD3BC2D488B22FBB39A6D87CF"
+      }
+    ],
+    "version": "v1.20.1"
+  },
+  {
+    "module": "github.com/klauspost/cpuid/v2",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2015 Klaus Post ",
+        "name": "LICENSE",
+        "sha256": "5D966570D7A442D4E969892860A914E542C97F262C873BAEE8F0AA48E1F40212"
+      }
+    ],
+    "version": "v2.4.0"
+  },
+  {
+    "module": "github.com/kylelemons/godebug",
+    "licenses": [
+      {
+        "excerpt": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/",
+        "name": "LICENSE",
+        "sha256": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30"
+      }
+    ],
+    "version": "v1.1.0"
+  },
+  {
+    "module": "github.com/mattn/go-isatty",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) Yasuhiro MATSUMOTO <mattn.jp@gmail.com>  MIT License (Expat) ",
+        "name": "LICENSE",
+        "sha256": "08EAB1118C80885FA1FA6A6DD7303F65A379FCB3733E063D20D1BBC2C76E6FA1"
+      }
+    ],
+    "version": "v0.0.20"
+  },
+  {
+    "module": "github.com/mfridman/interpolate",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Copyright (c) 2014-2017 Buildkite Pty Ltd Copyright (c) 2023 Michael Fridman",
+        "name": "LICENSE.txt",
+        "sha256": "21408182C12C98D402FA38A8B678560DC63FD6BADA5A0017722883E4B79E6620"
+      }
+    ],
+    "version": "v0.0.2"
+  },
+  {
+    "module": "github.com/munnerz/goautoneg",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2011, Open Knowledge Foundation Ltd. All rights reserved.  Redistribution and use in source and binary forms, with or without",
+        "name": "LICENSE",
+        "sha256": "AA1376B9BC5DEA6F30CDEFDE40C176A254F247D2814D0A9929395138631B2AE0"
+      }
+    ],
+    "version": "v0.0.0-20191010083416-a7dc8b61c822"
+  },
+  {
+    "module": "github.com/ncruces/go-strftime",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Copyright (c) 2022 Nuno Cruces ",
+        "name": "LICENSE",
+        "sha256": "38AE43959DAF953A393A585B2988672CB65A5A541ACA0D0BE5E72595A0A16883"
+      }
+    ],
+    "version": "v0.1.9"
+  },
+  {
+    "module": "github.com/openai/openai-go/v3",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "636EB7D79DA9BB6D515A4B3FD417AA26679EB3CF16396DDAB4BC55FA74E616E4"
+      }
+    ],
+    "version": "v3.111.0"
+  },
+  {
+    "module": "github.com/pressly/goose/v3",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Original work Copyright (c) 2012 Liam Staskawicz Modified work Copyright (c) 2016 Vojtech Vitek",
+        "name": "LICENSE",
+        "sha256": "F23985556A879C0E68BB4E136EE4B88A550D26FA33DB77A65D76B721C93093EF"
+      }
+    ],
+    "version": "v3.24.2"
+  },
+  {
+    "module": "github.com/prometheus/client_golang",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      },
+      {
+        "excerpt": "Prometheus instrumentation library for Go applications Copyright 2012-2015 The Prometheus Authors  This product includes software developed at",
+        "name": "NOTICE",
+        "sha256": "8548BFB2BC1913396DF38C548A6EC60B8DBCAC3B0800485A40569C8BDD184471"
+      }
+    ],
+    "version": "v1.25.0"
+  },
+  {
+    "module": "github.com/prometheus/client_model",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      },
+      {
+        "excerpt": "Data model artifacts for Prometheus. Copyright 2012-2015 The Prometheus Authors  This product includes software developed at",
+        "name": "NOTICE",
+        "sha256": "6C79FAA15168885FB88A316AE0DF18F486DEAFDDEFDC16826CDC56DFBD421E24"
+      }
+    ],
+    "version": "v0.6.3"
+  },
+  {
+    "module": "github.com/prometheus/common",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      },
+      {
+        "excerpt": "Common libraries shared by Prometheus Go components. Copyright 2015 The Prometheus Authors  This product includes software developed at",
+        "name": "NOTICE",
+        "sha256": "600244C8052C8C1D307043FAFACBC83B429C171DD8E08F5A537C0A54014585EE"
+      }
+    ],
+    "version": "v0.72.0"
+  },
+  {
+    "module": "github.com/prometheus/procfs",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      },
+      {
+        "excerpt": "procfs provides functions to retrieve system, kernel and process metrics from the pseudo-filesystem proc.  Copyright 2014-2015 The Prometheus Authors",
+        "name": "NOTICE",
+        "sha256": "497FCDB9FAE55924C12F55F05CBE83A096662E5C591D79B74E4A8F23BAB5FFEE"
+      }
+    ],
+    "version": "v0.22.0"
+  },
+  {
+    "module": "github.com/redis/go-redis/v9",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2013 The github.com/redis/go-redis Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without",
+        "name": "LICENSE",
+        "sha256": "A3A7DFF87DA3927DB65CB4C87B1CFBC96CA2755704461A485D457BE7AE300A86"
+      }
+    ],
+    "version": "v9.24.1"
+  },
+  {
+    "module": "github.com/remyoudompheng/bigfft",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2012 The Go Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "DD26A7ABDDD02E2D0ABA97805B31F248EF7835D9E10DA289B22E3B8AB78B324D"
+      }
+    ],
+    "version": "v0.0.0-20230129092748-24d4a6f8daec"
+  },
+  {
+    "module": "github.com/santhosh-tekuri/jsonschema/v6",
+    "licenses": [
+      {
+        "excerpt": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/",
+        "name": "LICENSE",
+        "sha256": "C8858A5A76440BBCA484E134CF7DF46385D090DD18B2C58E650F939258802E5B"
+      }
+    ],
+    "version": "v6.0.2"
+  },
+  {
+    "module": "github.com/sethvargo/go-retry",
+    "licenses": [
+      {
+        "excerpt": "                                  Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/",
+        "name": "LICENSE",
+        "sha256": "CFC7749B96F63BD31C3C42B5C471BF756814053E847C10F3EB003417BC523D30"
+      }
+    ],
+    "version": "v0.3.0"
+  },
+  {
+    "module": "github.com/stretchr/testify",
+    "licenses": [
+      {
+        "excerpt": "MIT License  Copyright (c) 2012-2020 Mat Ryer, Tyler Bunnell and contributors. ",
+        "name": "LICENSE",
+        "sha256": "F8E536C1C7B695810427095DC85F5F80D44FF7C10535E8A9486CF393E2599189"
+      }
+    ],
+    "version": "v1.12.1"
+  },
+  {
+    "module": "github.com/tidwall/gjson",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2016 Josh Baker ",
+        "name": "LICENSE",
+        "sha256": "BE83AD53208D03A9FE08C7FAC231CABF79422989EF5706BFF217BD35104EBF07"
+      }
+    ],
+    "version": "v1.20.6"
+  },
+  {
+    "module": "github.com/tidwall/match",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2016 Josh Baker ",
+        "name": "LICENSE",
+        "sha256": "BE83AD53208D03A9FE08C7FAC231CABF79422989EF5706BFF217BD35104EBF07"
+      }
+    ],
+    "version": "v1.1.1"
+  },
+  {
+    "module": "github.com/tidwall/pretty",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2017 Josh Baker ",
+        "name": "LICENSE",
+        "sha256": "0CA70311227FE097C662DECE3F359E3317FA7F9D41F8D29EB45FC5135E216139"
+      }
+    ],
+    "version": "v1.3.0"
+  },
+  {
+    "module": "github.com/tidwall/sjson",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2016 Josh Baker ",
+        "name": "LICENSE",
+        "sha256": "DBF5E2AA91AEE5F19A1CE2CC7891E2AC37204B6461C0ADC539426636E27B208E"
+      }
+    ],
+    "version": "v1.2.5"
+  },
+  {
+    "module": "github.com/zeebo/xxh3",
+    "licenses": [
+      {
+        "excerpt": "BSD 2-Clause License  Copyright (c) 2012-2014, Yann Collet Copyright (c) 2019, Jeff Wendling",
+        "name": "LICENSE",
+        "sha256": "F19854B341534D1F2314C0C70D9CD2BB4FA1F7C86FFFDC4444CA33CCCCE412BA"
+      }
+    ],
+    "version": "v1.1.0"
+  },
+  {
+    "module": "go.opentelemetry.io/auto/sdk",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "C71D239DF91726FC519C6EB72D318EC65820627232B2F796219E87DCF35D0AB4"
+      }
+    ],
+    "version": "v1.2.2"
+  },
+  {
+    "module": "go.opentelemetry.io/otel",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.opentelemetry.io/otel/log",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.opentelemetry.io/otel/metric",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.opentelemetry.io/otel/sdk",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.opentelemetry.io/otel/sdk/metric",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.opentelemetry.io/otel/trace",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "1AE07514BE1D7BB33F0698F8D91FB51B8B9FE1463157EC1C72081A49B9BC6F40"
+      }
+    ],
+    "version": "v1.48.0"
+  },
+  {
+    "module": "go.uber.org/atomic",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2016 Uber Technologies, Inc.  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal",
+        "name": "LICENSE.txt",
+        "sha256": "EDBB5A4D165AC69376C765B551C0662FF42BEA87E1F1EDA85F42AC90C34B09D0"
+      }
+    ],
+    "version": "v1.12.0"
+  },
+  {
+    "module": "go.uber.org/goleak",
+    "licenses": [
+      {
+        "excerpt": "The MIT License (MIT)  Copyright (c) 2018 Uber Technologies, Inc. ",
+        "name": "LICENSE",
+        "sha256": "CEA390BDF643A06FBDD99FBAB18C50E82C34E7BEAD0D55BF1168BD0D65B9FA32"
+      }
+    ],
+    "version": "v1.3.0"
+  },
+  {
+    "module": "go.uber.org/multierr",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2017-2021 Uber Technologies, Inc.  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal",
+        "name": "LICENSE.txt",
+        "sha256": "DCDABE03BEF2382A130640D1C3A4CD5EC42ABA1035095C38272FDE694EB72405"
+      }
+    ],
+    "version": "v1.11.0"
+  },
+  {
+    "module": "go.yaml.in/yaml/v2",
+    "licenses": [
+      {
+        "excerpt": "                                 Apache License                            Version 2.0, January 2004                         http://www.apache.org/licenses/ ",
+        "name": "LICENSE",
+        "sha256": "B40930BBCF80744C86C46A12BC9DA056641D722716C378F5659B9E555EF833E1"
+      },
+      {
+        "excerpt": "The following files were ported to Go from C files of libyaml, and thus are still covered by their original copyright and license:      apic.go",
+        "name": "LICENSE.libyaml",
+        "sha256": "A94710B55E03B5285F77D048C5BA61BB9D6EE04A06C0EB90E68821E11B0C707A"
+      },
+      {
+        "excerpt": "Copyright 2011-2016 Canonical Ltd.  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License.",
+        "name": "NOTICE",
+        "sha256": "F6C2DD3A67B576EAFB89B80200B8B1627230BF3821A0C14CB99A22AC19107D00"
+      }
+    ],
+    "version": "v2.4.4"
+  },
+  {
+    "module": "go.yaml.in/yaml/v3",
+    "licenses": [
+      {
+        "excerpt": " This project is covered by two different licenses: MIT and Apache.  #### MIT License ####",
+        "name": "LICENSE",
+        "sha256": "D18F6323B71B0B768BB5E9616E36DA390FBD39369A81807CCA352DE4E4E6AA0B"
+      },
+      {
+        "excerpt": "Copyright 2011-2016 Canonical Ltd.  Licensed under the Apache License, Version 2.0 (the \"License\"); you may not use this file except in compliance with the License.",
+        "name": "NOTICE",
+        "sha256": "F6C2DD3A67B576EAFB89B80200B8B1627230BF3821A0C14CB99A22AC19107D00"
+      }
+    ],
+    "version": "v3.0.6"
+  },
+  {
+    "module": "golang.org/x/exp",
+    "licenses": [
+      {
+        "excerpt": "Copyright 2009 The Go Authors.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "911F8F5782931320F5B8D1160A76365B83AEA6447EE6C04FA6D5591467DB9DAD"
+      }
+    ],
+    "version": "v0.0.0-20250305212735-054e65f0b394"
+  },
+  {
+    "module": "golang.org/x/net",
+    "licenses": [
+      {
+        "excerpt": "Copyright 2009 The Go Authors.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "911F8F5782931320F5B8D1160A76365B83AEA6447EE6C04FA6D5591467DB9DAD"
+      }
+    ],
+    "version": "v0.62.0"
+  },
+  {
+    "module": "golang.org/x/sync",
+    "licenses": [
+      {
+        "excerpt": "Copyright 2009 The Go Authors.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "911F8F5782931320F5B8D1160A76365B83AEA6447EE6C04FA6D5591467DB9DAD"
+      }
+    ],
+    "version": "v0.24.0"
+  },
+  {
+    "module": "golang.org/x/sys",
+    "licenses": [
+      {
+        "excerpt": "Copyright 2009 The Go Authors.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "911F8F5782931320F5B8D1160A76365B83AEA6447EE6C04FA6D5591467DB9DAD"
+      }
+    ],
+    "version": "v0.50.0"
+  },
+  {
+    "module": "golang.org/x/text",
+    "licenses": [
+      {
+        "excerpt": "Copyright 2009 The Go Authors.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "911F8F5782931320F5B8D1160A76365B83AEA6447EE6C04FA6D5591467DB9DAD"
+      }
+    ],
+    "version": "v0.43.0"
+  },
+  {
+    "module": "google.golang.org/protobuf",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2018 The Go Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "4835612DF0098CA95F8E7D9E3BFFCB02358D435DBB38057C844C99D7F725EB20"
+      }
+    ],
+    "version": "v1.36.12"
+  },
+  {
+    "module": "modernc.org/libc",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2017 The Libc Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "95FF867EB55A56935FA7492406CFA953FB7C13CA73F4C0A86AE05756B4605600"
+      },
+      {
+        "excerpt": "Copyright (c) 2009 The Go Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE-GO",
+        "sha256": "2D36597F7117C38B006835AE7F537487207D8EC407AA9D9980794B2030CBC067"
+      }
+    ],
+    "version": "v1.61.13"
+  },
+  {
+    "module": "modernc.org/mathutil",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2014 The mathutil Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "BFA9BF72A72CA009FD62A8F84FCA3DCA67E51D93AF96352723646599898B6CF5"
+      }
+    ],
+    "version": "v1.7.1"
+  },
+  {
+    "module": "modernc.org/memory",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2017 The Memory Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE",
+        "sha256": "59895E669F48F168B6B858358F6005779CDF40A265F7828813061B56AF67B496"
+      },
+      {
+        "excerpt": "Copyright (c) 2009 The Go Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are",
+        "name": "LICENSE-GO",
+        "sha256": "2D36597F7117C38B006835AE7F537487207D8EC407AA9D9980794B2030CBC067"
+      },
+      {
+        "excerpt": "https://commons.wikimedia.org/wiki/File:Memory_infra_logo.png",
+        "name": "LICENSE-LOGO",
+        "sha256": "5AE5BEE3072A841376451B48D8CFCEC7188E10543926D5870828D36C8A750DC5"
+      },
+      {
+        "excerpt": "Copyright (c) 2011, Evan Shaw <edsrzf@gmail.com> All rights reserved.  Redistribution and use in source and binary forms, with or without",
+        "name": "LICENSE-MMAP-GO",
+        "sha256": "C2EBA69F20D05414538C3A5DF7694DDE392E065FF70882E1625E90F5D6659FFF"
+      }
+    ],
+    "version": "v1.9.1"
+  },
+  {
+    "module": "modernc.org/sqlite",
+    "licenses": [
+      {
+        "excerpt": "Copyright (c) 2017 The Sqlite Authors. All rights reserved.  Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:",
+        "name": "LICENSE",
+        "sha256": "C6FE05491A60AE13BCD223088D2705E36DEDE24E5587226231D2459ADA5C4822"
+      }
+    ],
+    "version": "v1.36.2"
+  }
+]

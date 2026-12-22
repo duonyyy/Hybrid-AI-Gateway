@@ -1,0 +1,9 @@
+{
+  "command": "rg --no-ignore -l gateway-token-pattern web evidence/frontend (excludes dependencies, runtime DB/binaries, dist)",
+  "includes_ignored_raw_logs": true,
+  "passed": true,
+  "plaintext_gateway_tokens_found": 0,
+  "exit_code": 1,
+  "expected_no_match_exit": 1,
+  "diff_check_exit": 0
+}

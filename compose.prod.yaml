@@ -1,0 +1,131 @@
+name: hybrid-ai-gateway-prod
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 128
+  logging:
+    driver: json-file
+    options: {max-size: 5m, max-file: '2'}
+
+x-gateway: &gateway
+  <<: *hardened
+  image: hybrid-ai-gateway:m2-local
+  build: {context: .}
+  networks: [database]
+  mem_limit: 256m
+  cpus: 1
+
+services:
+  postgres:
+    <<: *hardened
+    image: postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    user: postgres
+    restart: unless-stopped
+    command: [postgres, -c, log_statement=none, -c, log_min_error_statement=panic, -c, log_parameter_max_length=0, -c, log_parameter_max_length_on_error=0]
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=trust
+    secrets: [postgres_password]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=16m', '/var/run/postgresql:rw,noexec,nosuid,size=4m,uid=70,gid=70']
+    networks: [database]
+    mem_limit: 512m
+    cpus: 1
+    shm_size: 128m
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d gateway']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    stop_grace_period: 30s
+
+  migrate:
+    <<: *gateway
+    entrypoint: [/migrate]
+    command: [up]
+    restart: 'no'
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      GATEWAY_MIGRATION_DATABASE_URL: postgres://postgres@postgres:5432/gateway?sslmode=disable
+      PGPASSFILE: /run/secrets/operator_pgpass
+    secrets: [operator_pgpass]
+
+  roles:
+    <<: *hardened
+    image: postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    restart: 'no'
+    entrypoint: [bash, /opt/provision.sh]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    volumes:
+      - ./deploy/docker/provision.sh:/opt/provision.sh:ro
+      - ./deploy/docker/init-roles.sh:/opt/init-roles.sh:ro
+    secrets: [operator_pgpass, app_password, bootstrap_password]
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=4m']
+    networks: [database]
+    mem_limit: 128m
+    cpus: 0.5
+
+  gateway:
+    <<: *gateway
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${HGW_PUBLIC_PORT:-8080}:8080'
+      - '127.0.0.1:${HGW_MANAGEMENT_PORT:-8081}:8081'
+    depends_on:
+      roles: {condition: service_completed_successfully}
+    environment:
+      GATEWAY_MODE: disabled
+      GATEWAY_ADDR: 0.0.0.0:8080
+      GATEWAY_MANAGEMENT_ADDR: 0.0.0.0:8081
+      GATEWAY_IDENTITY_DATABASE_URL: postgres://gateway_app@postgres:5432/gateway?sslmode=disable
+      PGPASSFILE: /run/secrets/app_pgpass
+      GATEWAY_CATALOG_POLICY_FILE: /etc/gateway/catalog-policy.json
+    secrets: [app_pgpass]
+    volumes: [./deploy/docker/.local/catalog-policy.json:/etc/gateway/catalog-policy.json:ro]
+    networks: [database, edge]
+    stop_grace_period: 15s
+
+  console:
+    <<: *hardened
+    image: hybrid-ai-gateway-console:m2-local
+    build: {context: ., dockerfile: web/Dockerfile}
+    restart: unless-stopped
+    depends_on:
+      gateway: {condition: service_healthy, restart: true}
+    ports: ['127.0.0.1:${HGW_CONSOLE_PORT:-5173}:8080']
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m,uid=101,gid=101']
+    networks: [edge]
+    mem_limit: 128m
+    cpus: 0.5
+    stop_grace_period: 10s
+
+  bootstrap:
+    <<: *gateway
+    profiles: [tools]
+    entrypoint: [/identity-bootstrap]
+    command: [Docker tenant]
+    logging: {driver: none}
+    depends_on:
+      roles: {condition: service_completed_successfully}
+    environment:
+      GATEWAY_BOOTSTRAP_DATABASE_URL: postgres://gateway_bootstrap@postgres:5432/gateway?sslmode=disable
+      PGPASSFILE: /run/secrets/bootstrap_pgpass
+    secrets: [bootstrap_pgpass]
+
+networks:
+  database: {internal: true}
+  edge: {}
+volumes:
+  postgres_data: {}
+secrets:
+  postgres_password: {file: ./deploy/docker/.local/postgres_password}
+  app_password: {file: ./deploy/docker/.local/app_password}
+  bootstrap_password: {file: ./deploy/docker/.local/bootstrap_password}
+  operator_pgpass: {file: ./deploy/docker/.local/operator_pgpass}
+  app_pgpass: {file: ./deploy/docker/.local/app_pgpass}
+  bootstrap_pgpass: {file: ./deploy/docker/.local/bootstrap_pgpass}

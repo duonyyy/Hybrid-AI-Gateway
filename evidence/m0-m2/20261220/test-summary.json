@@ -1,0 +1,10 @@
+{
+  "real_dependencies": [
+    "PostgreSQL 16.15",
+    "Valkey 8.1.3"
+  ],
+  "skipped_tests": 0,
+  "passed_top_level_tests": 107,
+  "native_race": "blocked; Linux race passed",
+  "passed_packages": 22
+}

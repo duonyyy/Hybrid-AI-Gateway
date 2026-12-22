@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "scope": "unchanged current M2 contract: routes, auth, schemas and redaction",
+  "command": "go test -count=1 ./tests/contract/admin"
+}

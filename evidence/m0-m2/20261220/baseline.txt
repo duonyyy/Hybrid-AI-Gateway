@@ -1,0 +1,7 @@
+?? FRONTEND_PLAN.md
+d1fc3a0c8f939f319048b2d672a7cf465017b6a7
+go version go1.26.11 windows/amd64
+windows
+amd64
+0
+gcc

@@ -73,8 +73,16 @@ func Open(ctx context.Context, rawURL string, opts ...Options) (*Client, error) 
 	parsed.ReadTimeout = cfg.ReadTimeout
 	parsed.WriteTimeout = cfg.WriteTimeout
 	parsed.PoolSize = cfg.PoolSize
+	// PoolSize is only the base size in go-redis, not a hard connection cap.
+	// Override URL options so callers cannot disable cancellation or lift limits.
+	parsed.MaxActiveConns = cfg.PoolSize
+	parsed.MaxIdleConns = cfg.PoolSize
+	parsed.PipelinePoolSize = -1
+	parsed.PoolTimeout = cfg.DialTimeout
+	parsed.ContextTimeoutEnabled = true
 	parsed.MinIdleConns = 0
-	parsed.MaxRetries = 0
+	// Zero selects the library default (three retries); -1 disables retries.
+	parsed.MaxRetries = -1
 	parsed.DisableIndentity = true
 
 	rdb := redis.NewClient(parsed)

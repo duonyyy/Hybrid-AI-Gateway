@@ -1,0 +1,5442 @@
+{
+  "components": {
+    "schemas": {
+      "Alias": {
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "type": "integer"
+          },
+          "id": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "owned_by": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "object",
+          "created",
+          "owned_by"
+        ],
+        "type": "object"
+      },
+      "AliasPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Alias"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_after": {
+            "type": "string"
+          },
+          "object": {
+            "const": "list"
+          }
+        },
+        "required": [
+          "data",
+          "object"
+        ],
+        "type": "object"
+      },
+      "AuditEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "Action": {
+            "type": "string"
+          },
+          "ActorKeyID": {
+            "type": "string"
+          },
+          "CorrelationID": {
+            "type": "string"
+          },
+          "NewVersion": {
+            "type": "string"
+          },
+          "OccurredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "OperationID": {
+            "type": "string"
+          },
+          "Outcome": {
+            "type": "string"
+          },
+          "PreviousVersion": {
+            "type": "string"
+          },
+          "ProjectID": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ResourceID": {
+            "type": "string"
+          },
+          "TenantID": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "TenantID",
+          "OperationID",
+          "ActorKeyID",
+          "ProjectID",
+          "Action",
+          "ResourceID",
+          "PreviousVersion",
+          "NewVersion",
+          "CorrelationID",
+          "OccurredAt",
+          "Outcome"
+        ],
+        "type": "object"
+      },
+      "AuditPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/AuditEvent"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Capabilities": {
+        "additionalProperties": false,
+        "properties": {
+          "audio": {
+            "type": "boolean"
+          },
+          "chat": {
+            "type": "boolean"
+          },
+          "context_tokens": {
+            "type": "integer"
+          },
+          "embedding_dimensions": {
+            "type": "boolean"
+          },
+          "embeddings": {
+            "type": "boolean"
+          },
+          "images": {
+            "type": "boolean"
+          },
+          "max_output_tokens": {
+            "type": "integer"
+          },
+          "sampling": {
+            "type": "boolean"
+          },
+          "stop": {
+            "type": "boolean"
+          },
+          "streaming": {
+            "type": "boolean"
+          },
+          "structured_output": {
+            "type": "boolean"
+          },
+          "tools": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "embedding_dimensions",
+          "chat",
+          "embeddings",
+          "streaming",
+          "images",
+          "audio",
+          "tools",
+          "structured_output",
+          "sampling",
+          "stop",
+          "context_tokens",
+          "max_output_tokens"
+        ],
+        "type": "object"
+      },
+      "CreateCredential": {
+        "additionalProperties": false,
+        "properties": {
+          "provider_id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider_id",
+          "reference"
+        ],
+        "type": "object"
+      },
+      "CreateEndpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "base_url": {
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "capacity_domain": {
+            "type": "string"
+          },
+          "credential_id": {
+            "type": "string"
+          },
+          "policy_id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "usage_reporting": {
+            "type": "string"
+          },
+          "version_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version_id",
+          "base_url",
+          "policy_id",
+          "region",
+          "capacity_domain",
+          "capabilities",
+          "usage_reporting"
+        ],
+        "type": "object"
+      },
+      "CreateModel": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "provider_id",
+          "name",
+          "capabilities"
+        ],
+        "type": "object"
+      },
+      "CreateModelVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "upstream_model": {
+            "type": "string"
+          },
+          "usage_reporting": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_id",
+          "version",
+          "upstream_model",
+          "capabilities",
+          "usage_reporting"
+        ],
+        "type": "object"
+      },
+      "CreatePolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreatePolicyVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "type": "integer"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/PolicySpec"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "spec"
+        ],
+        "type": "object"
+      },
+      "CreatePricing": {
+        "additionalProperties": false,
+        "properties": {
+          "cache_micros": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "effective_from": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "input_micros": {
+            "type": "integer"
+          },
+          "output_micros": {
+            "type": "integer"
+          },
+          "reasoning_micros": {
+            "type": "integer"
+          },
+          "unit_tokens": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "version_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version_id",
+          "version",
+          "currency",
+          "unit_tokens",
+          "effective_from"
+        ],
+        "type": "object"
+      },
+      "CreateProvider": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "openai",
+              "anthropic",
+              "gemini",
+              "vllm",
+              "sglang",
+              "ollama",
+              "openai-compatible"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "CreatedPolicyVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/Policy"
+          },
+          "version": {
+            "$ref": "#/components/schemas/PolicyVersion"
+          }
+        },
+        "required": [
+          "policy",
+          "version"
+        ],
+        "type": "object"
+      },
+      "Credential": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "provider_id",
+          "active",
+          "revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "CredentialPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Credential"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Endpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "capabilities": {
+            "additionalProperties": false,
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "context_tokens": {
+                "type": "integer"
+              },
+              "embedding_dimensions": {
+                "type": "boolean"
+              },
+              "embeddings": {
+                "type": "boolean"
+              },
+              "images": {
+                "type": "boolean"
+              },
+              "max_output_tokens": {
+                "type": "integer"
+              },
+              "sampling": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "boolean"
+              },
+              "streaming": {
+                "type": "boolean"
+              },
+              "structured_output": {
+                "type": "boolean"
+              },
+              "tools": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "embedding_dimensions",
+              "chat",
+              "embeddings",
+              "streaming",
+              "images",
+              "audio",
+              "tools",
+              "structured_output",
+              "sampling",
+              "stop",
+              "context_tokens",
+              "max_output_tokens"
+            ],
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "usage_reporting": {
+            "type": "string"
+          },
+          "version_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "provider_id",
+          "model_id",
+          "version_id",
+          "region",
+          "capabilities",
+          "usage_reporting",
+          "active",
+          "revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "EndpointPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Endpoint"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Error": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "operation_id": {
+                "type": "string"
+              },
+              "resource_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      },
+      "IssueRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "scopes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "scopes"
+        ],
+        "type": "object"
+      },
+      "IssuedKey": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "$ref": "#/components/schemas/Key"
+          },
+          "secret": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "secret"
+        ],
+        "type": "object"
+      },
+      "Key": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scopes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tenant_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "scopes",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "KeyPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Key"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Model": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "capabilities": {
+            "additionalProperties": false,
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "context_tokens": {
+                "type": "integer"
+              },
+              "embedding_dimensions": {
+                "type": "boolean"
+              },
+              "embeddings": {
+                "type": "boolean"
+              },
+              "images": {
+                "type": "boolean"
+              },
+              "max_output_tokens": {
+                "type": "integer"
+              },
+              "sampling": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "boolean"
+              },
+              "streaming": {
+                "type": "boolean"
+              },
+              "structured_output": {
+                "type": "boolean"
+              },
+              "tools": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "embedding_dimensions",
+              "chat",
+              "embeddings",
+              "streaming",
+              "images",
+              "audio",
+              "tools",
+              "structured_output",
+              "sampling",
+              "stop",
+              "context_tokens",
+              "max_output_tokens"
+            ],
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "provider_id",
+          "name",
+          "capabilities",
+          "visible",
+          "active",
+          "revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ModelPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Model"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "ModelVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "capabilities": {
+            "additionalProperties": false,
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "context_tokens": {
+                "type": "integer"
+              },
+              "embedding_dimensions": {
+                "type": "boolean"
+              },
+              "embeddings": {
+                "type": "boolean"
+              },
+              "images": {
+                "type": "boolean"
+              },
+              "max_output_tokens": {
+                "type": "integer"
+              },
+              "sampling": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "boolean"
+              },
+              "streaming": {
+                "type": "boolean"
+              },
+              "structured_output": {
+                "type": "boolean"
+              },
+              "tools": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "embedding_dimensions",
+              "chat",
+              "embeddings",
+              "streaming",
+              "images",
+              "audio",
+              "tools",
+              "structured_output",
+              "sampling",
+              "stop",
+              "context_tokens",
+              "max_output_tokens"
+            ],
+            "type": "object"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "provider_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "supported_parameters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "usage_reporting": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "provider_id",
+          "model_id",
+          "version",
+          "capabilities",
+          "usage_reporting",
+          "active",
+          "revision",
+          "created_at",
+          "supported_parameters"
+        ],
+        "type": "object"
+      },
+      "ModelVersionPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ModelVersion"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "NameRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "Policy": {
+        "additionalProperties": false,
+        "properties": {
+          "active_version_id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "revocation_epoch": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "revision",
+          "revocation_epoch",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "PolicyError": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Error"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "error": {
+                "enum": [
+                  "policy_conflict",
+                  "policy_snapshot_unavailable"
+                ]
+              }
+            },
+            "required": [
+              "error"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "PolicySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "aliases": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allow_cloud": {
+            "type": "boolean"
+          },
+          "allowed_endpoints": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allowed_models": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "allowed_providers": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidates": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "endpoint_id": {
+                      "type": "string"
+                    },
+                    "model_id": {
+                      "type": "string"
+                    },
+                    "model_version_id": {
+                      "type": "string"
+                    },
+                    "pricing_id": {
+                      "type": "string"
+                    },
+                    "provider_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "provider_id",
+                    "model_id",
+                    "model_version_id",
+                    "endpoint_id",
+                    "pricing_id"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fallback_endpoints": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_only": {
+            "type": "boolean"
+          },
+          "regions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "required_capabilities": {
+            "additionalProperties": false,
+            "properties": {
+              "audio": {
+                "type": "boolean"
+              },
+              "chat": {
+                "type": "boolean"
+              },
+              "context_tokens": {
+                "type": "integer"
+              },
+              "embedding_dimensions": {
+                "type": "boolean"
+              },
+              "embeddings": {
+                "type": "boolean"
+              },
+              "images": {
+                "type": "boolean"
+              },
+              "max_output_tokens": {
+                "type": "integer"
+              },
+              "sampling": {
+                "type": "boolean"
+              },
+              "stop": {
+                "type": "boolean"
+              },
+              "streaming": {
+                "type": "boolean"
+              },
+              "structured_output": {
+                "type": "boolean"
+              },
+              "tools": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "embedding_dimensions",
+              "chat",
+              "embeddings",
+              "streaming",
+              "images",
+              "audio",
+              "tools",
+              "structured_output",
+              "sampling",
+              "stop",
+              "context_tokens",
+              "max_output_tokens"
+            ],
+            "type": "object"
+          },
+          "spending": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "currency": {
+                    "type": "string"
+                  },
+                  "max_period_micros": {
+                    "type": "integer"
+                  },
+                  "max_request_micros": {
+                    "type": "integer"
+                  },
+                  "period_seconds": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "currency",
+                  "max_request_micros",
+                  "max_period_micros",
+                  "period_seconds"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "strategies": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "aliases",
+          "allowed_providers",
+          "allowed_models",
+          "allowed_endpoints",
+          "candidates",
+          "local_only",
+          "allow_cloud",
+          "regions",
+          "required_capabilities",
+          "strategies",
+          "fallback_endpoints"
+        ],
+        "type": "object"
+      },
+      "PolicyVersion": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "ordinal": {
+            "type": "integer"
+          },
+          "policy_id": {
+            "type": "string"
+          },
+          "spec": {
+            "additionalProperties": false,
+            "properties": {
+              "aliases": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "allow_cloud": {
+                "type": "boolean"
+              },
+              "allowed_endpoints": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "allowed_models": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "allowed_providers": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "candidates": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "endpoint_id": {
+                          "type": "string"
+                        },
+                        "model_id": {
+                          "type": "string"
+                        },
+                        "model_version_id": {
+                          "type": "string"
+                        },
+                        "pricing_id": {
+                          "type": "string"
+                        },
+                        "provider_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "provider_id",
+                        "model_id",
+                        "model_version_id",
+                        "endpoint_id",
+                        "pricing_id"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "fallback_endpoints": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "local_only": {
+                "type": "boolean"
+              },
+              "regions": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "required_capabilities": {
+                "additionalProperties": false,
+                "properties": {
+                  "audio": {
+                    "type": "boolean"
+                  },
+                  "chat": {
+                    "type": "boolean"
+                  },
+                  "context_tokens": {
+                    "type": "integer"
+                  },
+                  "embedding_dimensions": {
+                    "type": "boolean"
+                  },
+                  "embeddings": {
+                    "type": "boolean"
+                  },
+                  "images": {
+                    "type": "boolean"
+                  },
+                  "max_output_tokens": {
+                    "type": "integer"
+                  },
+                  "sampling": {
+                    "type": "boolean"
+                  },
+                  "stop": {
+                    "type": "boolean"
+                  },
+                  "streaming": {
+                    "type": "boolean"
+                  },
+                  "structured_output": {
+                    "type": "boolean"
+                  },
+                  "tools": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "embedding_dimensions",
+                  "chat",
+                  "embeddings",
+                  "streaming",
+                  "images",
+                  "audio",
+                  "tools",
+                  "structured_output",
+                  "sampling",
+                  "stop",
+                  "context_tokens",
+                  "max_output_tokens"
+                ],
+                "type": "object"
+              },
+              "spending": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "currency": {
+                        "type": "string"
+                      },
+                      "max_period_micros": {
+                        "type": "integer"
+                      },
+                      "max_request_micros": {
+                        "type": "integer"
+                      },
+                      "period_seconds": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "currency",
+                      "max_request_micros",
+                      "max_period_micros",
+                      "period_seconds"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "strategies": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "aliases",
+              "allowed_providers",
+              "allowed_models",
+              "allowed_endpoints",
+              "candidates",
+              "local_only",
+              "allow_cloud",
+              "regions",
+              "required_capabilities",
+              "strategies",
+              "fallback_endpoints"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "policy_id",
+          "ordinal",
+          "spec",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "Pricing": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "cache_micros": {
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "effective_from": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "input_micros": {
+            "type": "integer"
+          },
+          "model_id": {
+            "type": "string"
+          },
+          "output_micros": {
+            "type": "integer"
+          },
+          "reasoning_micros": {
+            "type": "integer"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "unit_tokens": {
+            "type": "integer"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "version_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "model_id",
+          "version_id",
+          "version",
+          "currency",
+          "unit_tokens",
+          "input_micros",
+          "output_micros",
+          "cache_micros",
+          "reasoning_micros",
+          "effective_from",
+          "active",
+          "revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "PricingPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Pricing"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Project": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tenant_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "tenant_id",
+          "name",
+          "active",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ProjectPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Project"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "Provider": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "active",
+          "revision",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "ProviderPage": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Provider"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "const": 100
+          },
+          "next_after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data",
+          "limit"
+        ],
+        "type": "object"
+      },
+      "PublishRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "type": "integer"
+          },
+          "version_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "version_id"
+        ],
+        "type": "object"
+      },
+      "RevokeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_revision"
+        ],
+        "type": "object"
+      },
+      "StateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "revision",
+          "active"
+        ],
+        "type": "object"
+      },
+      "TargetHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "endpoint": {
+            "$ref": "#/components/schemas/Endpoint"
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/Provider"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ModelVersion"
+          }
+        },
+        "required": [
+          "provider",
+          "model",
+          "version",
+          "endpoint"
+        ],
+        "type": "object"
+      },
+      "Tenant": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revocation_epoch": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "active",
+          "revocation_epoch",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "UpdateRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "active"
+        ],
+        "type": "object"
+      },
+      "VisibilityRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "revision",
+          "visible"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "M2 current wire contract. Admin routes use the management listener only. Bearer scopes are exact; tenant/project binding is derived from the credential. No production inference or M5 usage/budget endpoints. Business validation also applies. Audit rows retain sqlc Go field names. Policy conflict errors retain the existing string shape.",
+    "title": "Hybrid AI Gateway M2 administration",
+    "version": "0.2.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/admin/v1/api-keys": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/api-keys",
+        "x-required-scope": "identity:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuedKey"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/api-keys",
+        "x-required-scope": "keys:write"
+      }
+    },
+    "/admin/v1/api-keys/{id}": {
+      "delete": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "DELETE /admin/v1/api-keys/{id}",
+        "x-required-scope": "keys:write"
+      }
+    },
+    "/admin/v1/api-keys/{id}/rotate": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssuedKey"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/api-keys/{id}/rotate",
+        "x-required-scope": "keys:write"
+      }
+    },
+    "/admin/v1/audit": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/audit",
+        "x-required-scope": "audit:read"
+      }
+    },
+    "/admin/v1/endpoints": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EndpointPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/endpoints",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEndpoint"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Endpoint"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/endpoints",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/endpoints/{id}/history": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetHistory"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/endpoints/{id}/history",
+        "x-required-scope": "catalog:read"
+      }
+    },
+    "/admin/v1/endpoints/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Endpoint"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/endpoints/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/model-pricing": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PricingPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/model-pricing",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePricing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pricing"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/model-pricing",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/model-pricing/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pricing"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/model-pricing/{id}",
+        "x-required-scope": "catalog:read"
+      }
+    },
+    "/admin/v1/model-pricing/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pricing"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/model-pricing/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/model-versions": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelVersionPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/model-versions",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateModelVersion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelVersion"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/model-versions",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/model-versions/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelVersion"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/model-versions/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/models": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/models",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateModel"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Model"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/models",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/models/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Model"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/models/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/models/{id}/visibility": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Model"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/models/{id}/visibility",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/policies": {
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/policies",
+        "x-required-scope": "policy:write"
+      }
+    },
+    "/admin/v1/policies/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/policies/{id}",
+        "x-required-scope": "policy:read"
+      }
+    },
+    "/admin/v1/policies/{id}/publish": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/policies/{id}/publish",
+        "x-required-scope": "policy:write"
+      }
+    },
+    "/admin/v1/policies/{id}/revoke": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Policy"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/policies/{id}/revoke",
+        "x-required-scope": "policy:write"
+      }
+    },
+    "/admin/v1/policies/{id}/versions": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePolicyVersion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedPolicyVersion"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/policies/{id}/versions",
+        "x-required-scope": "policy:write"
+      }
+    },
+    "/admin/v1/policies/{id}/versions/{version}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyVersion"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/policies/{id}/versions/{version}",
+        "x-required-scope": "policy:read"
+      }
+    },
+    "/admin/v1/projects": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/projects",
+        "x-required-scope": "identity:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/projects",
+        "x-required-scope": "projects:write"
+      }
+    },
+    "/admin/v1/projects/{id}": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/projects/{id}",
+        "x-required-scope": "projects:write"
+      }
+    },
+    "/admin/v1/provider-credentials": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/provider-credentials",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCredential"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/provider-credentials",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/provider-credentials/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/provider-credentials/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/providers": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProviderPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/providers",
+        "x-required-scope": "catalog:read"
+      },
+      "post": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProvider"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "POST /admin/v1/providers",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/providers/{id}/state": {
+      "patch": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Provider"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/providers/{id}/state",
+        "x-required-scope": "catalog:write"
+      }
+    },
+    "/admin/v1/tenant": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tenant"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /admin/v1/tenant",
+        "x-required-scope": "identity:read"
+      },
+      "patch": {
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tenant"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "PATCH /admin/v1/tenant",
+        "x-required-scope": "tenant:write"
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AliasPage"
+                }
+              }
+            },
+            "description": "Success; responses are private and no-store"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyError"
+                }
+              }
+            },
+            "description": "Request denied, conflict or unavailable; outcome_unknown must be reconciled before retry"
+          }
+        },
+        "summary": "GET /v1/models",
+        "x-required-scope": "inference:invoke"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "command": [
+      "go",
+      "mod",
+      "verify"
+    ],
+    "start_utc": "2026-12-20T10:57:17.5650630Z",
+    "log": "mod.log",
+    "end_utc": "2026-12-20T10:59:38.6171966Z",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "build",
+      "-buildvcs=false",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T10:59:39.3878763Z",
+    "log": "build.log",
+    "end_utc": "2026-12-20T11:08:46.6552250Z",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "vet",
+      "-tags=integration",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T11:08:46.7043276Z",
+    "log": "vet.log",
+    "end_utc": "2026-12-20T11:10:23.3893787Z",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-count=1",
+      "-timeout=90s",
+      "-v",
+      "./..."
+    ],
+    "start_utc": "2026-12-20T11:10:23.4005158Z",
+    "log": "test.log",
+    "end_utc": "2026-12-20T11:12:05.5621882Z",
+    "exit_code": 0
+  }
+]

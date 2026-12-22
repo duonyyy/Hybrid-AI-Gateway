@@ -29,7 +29,7 @@ Hệ thống được thiết kế theo hướng **Modular Monolith** (tách rõ
 
 | Thành phần | Công nghệ / Thiết kế |
 |---|---|
-| **Ngôn ngữ & Runtime** | Go **1.26.11** (`cmd/gateway`, `cmd/migrate`, `cmd/identity-bootstrap`, `cmd/healthcheck`) |
+| **Ngôn ngữ & Runtime** | Go **1.26.12** (`cmd/gateway`, `cmd/migrate`, `cmd/identity-bootstrap`, `cmd/healthcheck`) |
 | **Cơ sở dữ liệu & SQL** | PostgreSQL 16+ (`pgx/v5`, `goose/v3`, `sqlc`), áp dụng `FORCE RLS` và tách quyền operator / bootstrap / runtime |
 | **Provider hỗ trợ (Catalog/Adapter)** | Local (`vLLM`, `SGLang`, `Ollama`), Cloud (`OpenAI`, `Anthropic`, `Gemini`) và dịch vụ tương thích OpenAI được phê duyệt |
 | **Quan sát & Triển khai** | OpenTelemetry, Prometheus, Grafana (thiết kế chuẩn); Docker & Compose (cấu hình đi kèm) |
@@ -58,7 +58,7 @@ Dự án được chia thành **10 milestone (M0–M9)**, trong đó **M0–M5**
 ## Bắt đầu nhanh (Local Quickstart)
 
 ### 1. Yêu cầu môi trường
-- **Go 1.26.11**.
+- **Go 1.26.12**.
 - **PostgreSQL 16+** trên mạng riêng (khi chạy các tính năng Identity, Catalog và Policy).
 
 ### 2. Build và chạy ở chế độ Fixture (không cần PostgreSQL cho inference giả lập cơ bản)
@@ -99,7 +99,7 @@ Trong PowerShell có thể dùng `Invoke-RestMethod http://127.0.0.1:8081/readyz
 
 ### 3. Thiết lập PostgreSQL cho Identity, Catalog & Policy (M2)
 
-Đây là thiết lập **native cho development**; Compose đi kèm chỉ chạy fixture và chưa cấu hình PostgreSQL M2. Cần PostgreSQL 16+, `psql` và database riêng. Tạo database mới bằng operator trên máy phát triển:
+Đây là thiết lập **native cho development**, dùng khi kiểm thử riêng. Để chạy ứng dụng thường ngày, dùng stack Docker bên dưới. Với native cần PostgreSQL 16+, `psql` và database riêng. Tạo database mới bằng operator trên máy phát triển:
 
 ```sh
 createdb -h 127.0.0.1 -U postgres hgw_dev
@@ -184,9 +184,107 @@ Lệnh unit, contract và PostgreSQL integration cho từng hệ điều hành n
 [evidence/README.md](evidence/README.md).
 
 > [!NOTE]
-> Có thể build và chạy nhanh chế độ giả lập (`GATEWAY_MODE=fixture`) bằng Docker Compose (`docker compose up --build`). Việc chạy thực tế toàn bộ stack PostgreSQL M2 trên Docker và Windows chưa được xác minh đầy đủ.
+> Fixture tối giản trước đây được giữ ở `compose.fixture.yaml`: `docker compose -f compose.fixture.yaml up --build`. Compose mặc định hiện chạy đầy đủ console, gateway và PostgreSQL M2 với production build.
 
 ---
+
+## Docker — đường chạy mặc định
+
+Docker Linux containers, Compose 2.20+ (đã chạy trên Desktop/Compose 2.23.3 Windows).
+Không cần Go/Node/PostgreSQL trên host để chạy stack. Từ gốc repository, khởi tạo secret một lần bằng PowerShell 7:
+
+```powershell
+pwsh -File deploy/docker/initialize.ps1
+docker compose up --build -d
+docker compose ps -a
+docker compose run --rm --no-deps bootstrap 'My tenant'
+```
+
+Bootstrap trả key đúng một lần cho operator: lưu riêng, nhập vào [console](http://127.0.0.1:5173),
+không redirect output vào log/Git. Job bootstrap tắt Docker log driver.
+Tùy chọn khi có Node/Playwright: từ `web/`, `node scripts/open-docker.mjs` mở browser;
+thêm `--bootstrap` để **tạo tenant mới** và kết nối bằng key trong memory. Đóng browser không dừng Docker.
+
+`compose.yaml` bao gồm `compose.prod.yaml`: Nginx non-root phục vụ build tĩnh, không chạy Vite;
+gateway scratch non-root; PostgreSQL chỉ ở network nội bộ, không publish cổng host.
+Console/public/management bind loopback 5173/8080/8081, đổi qua `HGW_CONSOLE_PORT`, `HGW_PUBLIC_PORT`, `HGW_MANAGEMENT_PORT`.
+Startup: DB healthy → migrate → restricted roles → gateway healthy → console. `migrate`/`roles` Exited (0) là bình thường.
+Container có filesystem read-only, tmpfs, cap_drop, no-new-privileges, giới hạn CPU/RAM/PID/log và restart policy.
+Password mount theo service tại `/run/secrets/`, pgx dùng `PGPASSFILE`; không nhúng password vào image hoặc DSN environment.
+File host trong `deploy/docker/.local/` có ACL riêng, gitignore/build-ignore; đây là file secret local, không phải vault mã hóa.
+Initializer giữ nguyên secret có sẵn; giữ thư mục này cùng volume khi restart.
+
+Database dùng volume `hybrid-ai-gateway-prod_postgres_data`.
+`docker compose restart` khởi động lại; `docker compose down` dừng nhưng giữ dữ liệu.
+Không dùng `down -v` nếu muốn giữ database. Log: `docker compose logs --tail 50 gateway console`.
+Catalog mặc định deny endpoint: operator sửa `.local/catalog-policy.json` đúng tenant/kind/URL/CIDR rồi restart gateway.
+`127.0.0.1` trong container không phải máy Windows; các target loopback của verification chỉ kiểm tra registration,
+không chứng minh có vLLM hoặc provider khỏe. Không bật production inference.
+
+Kiểm chứng Docker từ `web/`: đặt `HGW_DOCKER_ORIGIN=http://127.0.0.1:5173`,
+`HGW_MANAGEMENT_ORIGIN=http://127.0.0.1:8081`, `HGW_PUBLIC_ORIGIN=http://127.0.0.1:8080`
+rồi `node scripts/verify-docker.mjs`. Verifier tạo tenant riêng và recreate PostgreSQL để thử volume;
+chỉ chạy trong môi trường kiểm chứng riêng, không chạy giữa phiên vận hành có người dùng.
+[Báo cáo Docker](evidence/docker/REPORT.md) phân biệt kết quả thật và giới hạn còn lại.
+TLS/domain/backup vận hành, hosted CI, M3–M9 và nghiệm thu production toàn hệ thống chưa được chứng nhận bởi lượt này.
+
+## Console quản trị local M2 (native, tùy chọn)
+
+Console trong `web/` dùng React/TypeScript/Vite, tiếng Việt. Cần Node.js 22.12+
+(lượt triển khai dùng 22.23.2), npm, gateway và PostgreSQL theo bước 3 ở trên.
+Fixture không database không có API quản trị.
+
+Trong PowerShell, từ gốc repository, sau khi migration/bootstrap và đặt
+`GATEWAY_IDENTITY_DATABASE_URL`, `GATEWAY_CATALOG_POLICY_FILE` như bước 3:
+
+```powershell
+$env:GATEWAY_MODE = 'disabled'
+$env:GATEWAY_ADDR = '127.0.0.1:8080'
+$env:GATEWAY_MANAGEMENT_ADDR = '127.0.0.1:8081'
+go run -buildvcs=false ./cmd/gateway
+```
+
+Mở PowerShell thứ hai từ gốc repository:
+
+```powershell
+Set-Location web
+npm ci
+npm run dev
+```
+
+Mở [console local](http://127.0.0.1:5173), nhập key quản trị đã bootstrap.
+Tạo project, cấp key theo scope cần thiết, rồi cấu hình Catalog theo thứ tự
+provider → credential reference (nếu cần) → model → model version → endpoint → pricing.
+Sao chép ID từ metadata server trả về khi tạo tài nguyên liên quan. Endpoint chỉ
+được tạo khi khớp allowlist do operator cấu hình. Credential reference có dạng
+`secret://TENANT_ID/PROVIDER_ID/VERSION` do operator cung cấp; không nhập cloud secret.
+Ở Policy, tạo policy, chọn endpoint/pricing từ catalog thật, thêm candidate,
+soạn alias/hard constraints, preview, tạo immutable version rồi publish.
+Xem alias ở Tổng quan và sự kiện ở Audit. Lưu Policy ID/Version ID để mở lại;
+không có API liệt kê toàn bộ policy/version. Revoke publication làm alias mất hiệu lực.
+
+Key chỉ giữ trong memory; refresh/ngắt kết nối xóa key và cache. Nhập lại key sau
+refresh rồi mở resource bằng ID/URL. Secret cấp/rotate chỉ hiện một lần trong dialog;
+đóng dialog là xóa khỏi UI. Không có API lấy lại secret. Vite chỉ bind loopback,
+proxy cố định admin sang 8081, alias sang 8080; không cần CORS wildcard.
+Dev proxy không phải cấu hình triển khai production. Production inference vẫn đóng.
+
+Nếu thấy 409, đọc trạng thái đã refresh và quyết định lại; không ghi đè revision.
+Nếu “Chưa xác định kết quả”, giữ operation/resource ID, đọc lại resource và Audit,
+không gửi lại create/rotate/publish khi chưa đối soát. Mất response không chứng minh rollback.
+
+Kiểm chứng từ `web/`: `npm run lint`, `npm run typecheck`, `npm run test`,
+`npm run build`, `npm run test:e2e`. Cài browser một lần bằng
+`npx playwright install chromium`. E2E cần Go, PostgreSQL native 16+ với
+`initdb`, `pg_ctl`, `psql` trên PATH; cổng 8080/8081/5173 phải rảnh.
+Runner tạo cluster trust **mới chỉ trên loopback**, restricted roles, bootstrap tenant
+và gateway disabled riêng; không dùng database cá nhân. Sau test dừng gateway/cluster,
+giữ cluster đã dừng trong `web/.runtime/` để điều tra; Vite chặn truy cập thư mục này.
+Không bật screenshot/video/trace cho bước có secret. Chạy toàn bộ với raw evidence:
+`pwsh -File scripts/verify.ps1` từ `web/`; kết quả ở `evidence/frontend/<run>/`.
+Các test HTTP lỗi được ghi nhãn riêng, không được coi là bằng chứng PostgreSQL.
+
+Trạng thái kiểm chứng hiện hành: [evidence frontend](evidence/frontend/REPORT.md).
 
 ## Cấu trúc thư mục chính
 
@@ -194,6 +292,7 @@ Lệnh unit, contract và PostgreSQL integration cho từng hệ điều hành n
 - `internal/` — Các module lõi theo kiến trúc feature-first (`app`, `tenant`, `identity`, `catalog`, `governance`, `configuration`, `audit`, `provider`, `inference`, `streaming`, `config`, `platform`).
 - `migrations/` & `queries/` — Schema PostgreSQL (`goose`) và truy vấn sinh mã (`sqlc`).
 - `api/` — Hợp đồng OpenAPI (`admin.yaml`, `inference.yaml`) và Protobuf (`semantic.proto`).
+- Hợp đồng HTTP quản trị M2 hiện hành: [admin-m2.yaml](api/openapi/admin-m2.yaml). `admin.yaml` dành cho M5 chưa triển khai.
 - `tests/` — Kiểm thử contract cho Inference API và streaming.
 - `evidence/` — Báo cáo M1/M2, metadata kiểm thử và chỉ mục kết quả hiện hành.
 - `scaffold/` — Đặc tả dự kiến cho phần chưa triển khai; không phải runtime đã nghiệm thu.

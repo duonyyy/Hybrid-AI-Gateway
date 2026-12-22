@@ -9,7 +9,7 @@
       "role": "Go Backend Engineer",
       "dependencies": [],
       "owned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
-      "status": "NOT_STARTED",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "packet": "tasks/M0-FOUNDATION/M0-T01-BOOTSTRAP",
       "planned_files": [
         "cmd/gateway/main.go",
@@ -20,7 +20,8 @@
         "internal/platform/httpserver/upgrade_test.go",
         "internal/platform/lifecycle/serve.go",
         "internal/platform/lifecycle/serve_test.go"
-      ]
+      ],
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M0-T02",
@@ -31,7 +32,7 @@
         "M0-T01"
       ],
       "owned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
-      "status": "NOT_STARTED",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "packet": "tasks/M0-FOUNDATION/M0-T02-DEPENDENCIES",
       "planned_files": [
         "cmd/migrate/main.go",
@@ -39,7 +40,8 @@
         "internal/platform/persistence/postgres.go",
         "migrations/00001_foundation.sql",
         "migrations/00002_app_schema_usage.sql"
-      ]
+      ],
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M0-T03",
@@ -51,13 +53,14 @@
         "M0-T02"
       ],
       "owned_paths": "internal/app/, internal/platform/observability/",
-      "status": "NOT_STARTED",
+      "status": "IMPLEMENTED_UNVERIFIED",
       "packet": "tasks/M0-FOUNDATION/M0-T03-TELEMETRY-AND-WIRING",
       "planned_files": [
         "internal/app/app.go",
         "internal/platform/observability/telemetry.go",
         "internal/platform/observability/telemetry_test.go"
-      ]
+      ],
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M0-T04",
@@ -68,7 +71,7 @@
         "M0-T03"
       ],
       "owned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "packet": "tasks/M0-FOUNDATION/M0-T04-DEVEX-AND-CLOSURE",
       "planned_files": [
         ".dockerignore",
@@ -89,7 +92,8 @@
         "go.sum",
         "tests/README.md",
         "tests/integration/dependencies_test.go"
-      ]
+      ],
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M1-T01",
@@ -112,7 +116,7 @@
       "local_code_checks": "PASSED",
       "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T01-CANONICAL-CONTRACTS/VERIFICATION.json",
       "closure_status": "BLOCKED",
-      "current_evidence": "evidence/m1/current/commands.json"
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M1-T02",
@@ -143,7 +147,7 @@
       "local_code_checks": "PASSED",
       "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T02-PROVIDER-ADAPTERS/VERIFICATION.json",
       "closure_status": "BLOCKED",
-      "current_evidence": "evidence/m1/current/commands.json"
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M1-T03",
@@ -174,7 +178,7 @@
       "local_code_checks": "PASSED",
       "verification": "tasks/M1-PROVIDER-INFERENCE/M1-T03-STREAMING-AND-API/VERIFICATION.json",
       "closure_status": "BLOCKED",
-      "current_evidence": "evidence/m1/current/commands.json"
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M2-T01",
@@ -211,7 +215,7 @@
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T01-TENANT-IDENTITY/VERIFICATION.json",
       "integration_approval": "Explicit user approval to supplement PostgreSQL foundations and shared integration",
       "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
-      "current_evidence": "evidence/m2/current/commands.json"
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M2-T02",
@@ -246,7 +250,7 @@
       "local_code_checks": "PASSED",
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T02-MODEL-CATALOG/VERIFICATION.json",
       "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
-      "current_evidence": "evidence/m2/current/commands.json"
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M2-T03",
@@ -282,8 +286,8 @@
       "verification": "tasks/M2-REGISTRY-GOVERNANCE/M2-T03-POLICY-PUBLICATION/VERIFICATION.json",
       "integration_approval": "User explicitly approved minimal integration; prerequisites retain their existing statuses.",
       "subsequent_review": "tasks/M2-REGISTRY-GOVERNANCE/REVIEW/VERIFICATION.json",
-      "current_evidence": "evidence/m2/current/commands.json",
-      "local_code_checks": "PASSED"
+      "local_code_checks": "PASSED",
+      "current_evidence": "evidence/m0-m2/20261220/REPORT.md"
     },
     {
       "id": "M3-T01",
@@ -633,11 +637,35 @@
       "task": "M0-T01",
       "requirement": "Typed env configuration with bounded values and inference disabled",
       "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/config/config.go",
+        "cmd/gateway/main.go",
+        "internal/platform/httpserver/http.go",
+        "internal/platform/lifecycle/serve.go"
+      ],
       "acceptance": "Invalid/missing config rejected; defaults valid; cannot activate inference",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "internal/config/config_test.go",
+        "internal/platform/httpserver/http_test.go",
+        "internal/platform/httpserver/upgrade_test.go",
+        "internal/platform/lifecycle/serve_test.go",
+        "internal/app/app_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T01-R02",
@@ -645,11 +673,35 @@
       "task": "M0-T01",
       "requirement": "Isolated public/management listeners; request ID, recovery, limits, timeouts, safe logging",
       "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/config/config.go",
+        "cmd/gateway/main.go",
+        "internal/platform/httpserver/http.go",
+        "internal/platform/lifecycle/serve.go"
+      ],
       "acceptance": "HTTP contract: oversize, panic, spoofed ID, chunked limits, status and public isolation",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "internal/config/config_test.go",
+        "internal/platform/httpserver/http_test.go",
+        "internal/platform/httpserver/upgrade_test.go",
+        "internal/platform/lifecycle/serve_test.go",
+        "internal/app/app_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T01-R03",
@@ -657,11 +709,35 @@
       "task": "M0-T01",
       "requirement": "Context-aware bounded shutdown; readiness drain; deterministic cleanup",
       "planned_paths": "internal/config/, internal/platform/httpserver/, internal/platform/lifecycle/, cmd/gateway/",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/config/config.go",
+        "cmd/gateway/main.go",
+        "internal/platform/httpserver/http.go",
+        "internal/platform/lifecycle/serve.go"
+      ],
       "acceptance": "Bind collision, in-flight drain, signal, timeout, no leak; real process smoke",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "internal/config/config_test.go",
+        "internal/platform/httpserver/http_test.go",
+        "internal/platform/httpserver/upgrade_test.go",
+        "internal/platform/lifecycle/serve_test.go",
+        "internal/app/app_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T02-R01",
@@ -669,11 +745,37 @@
       "task": "M0-T02",
       "requirement": "pgx pool, startup ping, bounded pool, context-aware transaction and tenant-local state",
       "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/platform/persistence/postgres.go",
+        "internal/platform/cache/redis.go",
+        "cmd/migrate/main.go",
+        "migrations/migrations.go",
+        "migrations/00001_foundation.sql",
+        "migrations/00002_app_schema_usage.sql"
+      ],
       "acceptance": "Real PostgreSQL ping, transaction rollback, pool reuse tenant isolation, startup failure",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "internal/platform/cache/bounds_test.go",
+        "internal/platform/cache/redis_test.go",
+        "internal/identity/postgres_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T02-R02",
@@ -681,11 +783,37 @@
       "task": "M0-T02",
       "requirement": "Goose migration up/down; app and migration role separation; no business tables",
       "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/platform/persistence/postgres.go",
+        "internal/platform/cache/redis.go",
+        "cmd/migrate/main.go",
+        "migrations/migrations.go",
+        "migrations/00001_foundation.sql",
+        "migrations/00002_app_schema_usage.sql"
+      ],
       "acceptance": "Real PostgreSQL migrate up/down/up, role denies schema writes/bypass, app connects",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "internal/platform/cache/bounds_test.go",
+        "internal/platform/cache/redis_test.go",
+        "internal/identity/postgres_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T02-R03",
@@ -693,11 +821,37 @@
       "task": "M0-T02",
       "requirement": "Valkey client bounded timeout, validation and cleanup; required dependency fails closed",
       "planned_paths": "internal/platform/persistence/, internal/platform/cache/, cmd/migrate/, migrations/00001_foundation.sql",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/platform/persistence/postgres.go",
+        "internal/platform/cache/redis.go",
+        "cmd/migrate/main.go",
+        "migrations/migrations.go",
+        "migrations/00001_foundation.sql",
+        "migrations/00002_app_schema_usage.sql"
+      ],
       "acceptance": "Real cache roundtrip, unavailable startup, timeout, outage and close",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "internal/platform/cache/bounds_test.go",
+        "internal/platform/cache/redis_test.go",
+        "internal/identity/postgres_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T03-R01",
@@ -705,11 +859,33 @@
       "task": "M0-T03",
       "requirement": "Composition root connects dependency checks, liveness, readiness and private metrics",
       "planned_paths": "internal/app/, internal/platform/observability/",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/app/app.go",
+        "internal/app/identity.go",
+        "internal/platform/observability/telemetry.go"
+      ],
       "acceptance": "Run actual gateway, probe healthy/outage/recovery/drain; no public metrics/inference",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "internal/app/app_test.go",
+        "internal/platform/observability/telemetry_test.go",
+        "evidence/m0-m2/20261220/runtime-check.ps1",
+        "tests/integration/quickstart_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T03-R02",
@@ -717,11 +893,33 @@
       "task": "M0-T03",
       "requirement": "slog correlation, OpenTelemetry spans, bounded Prometheus metrics; no sensitive payload",
       "planned_paths": "internal/app/, internal/platform/observability/",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "internal/app/app.go",
+        "internal/app/identity.go",
+        "internal/platform/observability/telemetry.go"
+      ],
       "acceptance": "Inspect captured logs/traces/metrics, bounded label set and redaction; exporter optional with verified wiring",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "internal/app/app_test.go",
+        "internal/platform/observability/telemetry_test.go",
+        "evidence/m0-m2/20261220/runtime-check.ps1",
+        "tests/integration/quickstart_test.go"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "IMPLEMENTED_UNVERIFIED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T04-R01",
@@ -729,11 +927,37 @@
       "task": "M0-T04",
       "requirement": "Supported pinned dependencies, lockfile, license/advisory review; repeatable Docker/Compose",
       "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "go.mod",
+        "go.sum",
+        "Dockerfile",
+        "compose.yaml",
+        "Makefile",
+        ".github/workflows/ci.yml",
+        "deploy/docker/init-roles.sh",
+        "deploy/docker/smoke.sh",
+        "README.md"
+      ],
       "acceptance": "Resolve modules; go mod verify; image pull/build; actual compose startup and role checks",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "evidence/m0-m2/20261220/linux-checks.sh"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M0-T04-R02",
@@ -741,11 +965,37 @@
       "task": "M0-T04",
       "requirement": "Working make targets and pinned least-privilege CI; unit/race/vet/integration/security",
       "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "go.mod",
+        "go.sum",
+        "Dockerfile",
+        "compose.yaml",
+        "Makefile",
+        ".github/workflows/ci.yml",
+        "deploy/docker/init-roles.sh",
+        "deploy/docker/smoke.sh",
+        "README.md"
+      ],
       "acceptance": "Execute make check, validate CI and no bypass; attach exit codes and logs",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "evidence/m0-m2/20261220/linux-checks.sh"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Hosted CI NOT_RUN; independent review open"
     },
     {
       "id": "GW-M0-T04-R03",
@@ -753,11 +1003,37 @@
       "task": "M0-T04",
       "requirement": "Authoritative docs, requirement traceability, dependency graph, ownership and independent M0 closure",
       "planned_paths": "go.mod, go.sum, Makefile, Dockerfile, compose.yaml, deploy/docker/, .github/, tests/integration/, docs/, tasks/, TRACEABILITY_MATRIX.json",
-      "implementation_locations": [],
+      "implementation_locations": [
+        "go.mod",
+        "go.sum",
+        "Dockerfile",
+        "compose.yaml",
+        "Makefile",
+        ".github/workflows/ci.yml",
+        "deploy/docker/init-roles.sh",
+        "deploy/docker/smoke.sh",
+        "README.md"
+      ],
       "acceptance": "Audit all IDs and runtime wiring; resolve proposed ADRs; no unverified status promoted",
-      "tests": [],
-      "evidence": [],
-      "status": "NOT_STARTED"
+      "tests": [
+        "tests/integration/dependencies_test.go",
+        "tests/integration/quickstart_test.go",
+        "evidence/m0-m2/20261220/linux-checks.sh"
+      ],
+      "evidence": [
+        "evidence/m0-m2/20261220/commands.json"
+      ],
+      "status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and milestone acceptance open"
     },
     {
       "id": "GW-M1-T01-R01",
@@ -784,7 +1060,17 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M1-T01-R02",
@@ -811,7 +1097,17 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M1-T02-R01",
@@ -848,7 +1144,18 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M1-T02-R02",
@@ -885,7 +1192,18 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M1-T03-R01",
@@ -918,7 +1236,18 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M1-T03-R02",
@@ -951,7 +1280,18 @@
       ],
       "status": "IMPLEMENTED_UNVERIFIED",
       "local_code_checks": "PASSED",
-      "closure_status": "BLOCKED"
+      "closure_status": "BLOCKED",
+      "current_verification": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_TEST",
+        "VERIFIED_RUNTIME"
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Canonical contract freeze and predecessor acceptance sign-off open"
     },
     {
       "id": "GW-M2-T01-R01",
@@ -993,16 +1333,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M2-T01-R02",
@@ -1041,16 +1382,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M2-T02-R01",
@@ -1090,16 +1432,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M2-T02-R02",
@@ -1138,16 +1481,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M2-T03-R01",
@@ -1195,16 +1539,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M2-T03-R02",
@@ -1242,16 +1587,17 @@
         "local_result": "PASSED_WITH_FIXES",
         "formal_status": "BLOCKED"
       },
-      "current_evidence": [
-        "evidence/m2/current/commands.json",
-        "evidence/m2/current/unit.log",
-        "evidence/m2/current/postgres.log"
-      ],
       "current_verification": [
         "VERIFIED_SOURCE",
         "VERIFIED_TEST",
         "VERIFIED_RUNTIME"
-      ]
+      ],
+      "current_evidence": [
+        "evidence/m0-m2/20261220/REPORT.md",
+        "evidence/m0-m2/20261220/commands.json",
+        "evidence/m0-m2/20261220/requirements.json"
+      ],
+      "remaining_gate": "Independent review and predecessor acceptance open"
     },
     {
       "id": "GW-M3-T01-R01",
@@ -1542,5 +1888,5 @@
       "status": "NOT_STARTED"
     }
   ],
-  "artifact_type": "IMPLEMENTED_M1_M2_T01_M2_T02_WITH_PRESERVED_FUTURE_SPECIFICATIONS"
+  "artifact_type": "IMPLEMENTED_M0_M2_WITH_PRESERVED_FUTURE_SPECIFICATIONS"
 }

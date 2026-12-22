@@ -9,8 +9,10 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"os/exec"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -67,12 +69,19 @@ func TestPostgreSQLFoundationMigrationsAndRoles(t *testing.T) {
 		t.Fatalf("goose up failed: %v", err)
 	}
 	for {
+		version, err := provider.GetDBVersion(ctx)
+		if err != nil {
+			t.Fatalf("read goose version failed: %v", err)
+		}
+		if version == 0 {
+			break
+		}
 		res, err := provider.Down(ctx)
 		if err != nil {
 			t.Fatalf("goose down failed: %v", err)
 		}
 		if res == nil {
-			break
+			t.Fatal("goose down returned no result before reaching version zero")
 		}
 	}
 	if _, err := provider.Up(ctx); err != nil {
@@ -178,6 +187,73 @@ func TestValkeyClientIntegration(t *testing.T) {
 	}
 	if _, err := client.Get(ctx, key); !errors.Is(err, cache.ErrMiss) {
 		t.Fatalf("expected ErrMiss after delete, got %v", err)
+	}
+}
+
+// Existing M2 databases must receive the two formerly omitted foundation
+// migrations without rewriting immutable M2 records or the migration history.
+func TestFoundationBackfillOnM2Database(t *testing.T) {
+	dsn := os.Getenv("M2_TEST_ADMIN_DSN")
+	if dsn == "" {
+		t.Fatal("isolated M2_TEST_ADMIN_DSN required")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
+	defer cancel()
+	admin, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatal("admin pool failed")
+	}
+	defer admin.Close()
+	name := "upgrade_" + strings.ReplaceAll(newUUID(t), "-", "")[:12]
+	if _, err = admin.Exec(ctx, "CREATE DATABASE "+pgx.Identifier{name}.Sanitize()); err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		c, stop := context.WithTimeout(context.Background(), 10*time.Second)
+		defer stop()
+		if _, err := admin.Exec(c, "DROP DATABASE "+pgx.Identifier{name}.Sanitize()+" WITH (FORCE)"); err != nil {
+			t.Error("cleanup failed")
+		}
+	}()
+	cfg, err := pgxpool.ParseConfig(dsn)
+	if err != nil {
+		t.Fatal("invalid isolated DSN")
+	}
+	cfg.ConnConfig.Database = name
+	sqlDB := stdlib.OpenDB(*cfg.ConnConfig)
+	defer sqlDB.Close()
+	legacy := fstest.MapFS{}
+	for _, file := range []string{"00200_identity.sql", "00210_catalog.sql", "00220_routing_audit.sql"} {
+		b, err := migrations.Files.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		legacy[file] = &fstest.MapFile{Data: b}
+	}
+	p, err := goose.NewProvider(goose.DialectPostgres, sqlDB, legacy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = p.Up(ctx); err != nil {
+		t.Fatal(err)
+	}
+	u, err := url.Parse(dsn)
+	if err != nil {
+		t.Fatal("invalid isolated DSN")
+	}
+	u.Path = "/" + name
+	cmd := exec.CommandContext(ctx, "go", "run", "-buildvcs=false", "./cmd/migrate", "up")
+	cmd.Dir = "../.."
+	cmd.Env = append(os.Environ(), "GATEWAY_MIGRATION_DATABASE_URL="+u.String())
+	if _, err = cmd.CombinedOutput(); err != nil {
+		t.Fatal("CLI foundation backfill failed (output redacted)", err)
+	}
+	var count int
+	if err = sqlDB.QueryRowContext(ctx, "SELECT count(*) FROM gateway_meta.foundation_info WHERE id=1").Scan(&count); err != nil || count != 1 {
+		t.Fatal("foundation backfill missing", err)
+	}
+	if err = sqlDB.QueryRowContext(ctx, "SELECT count(*) FROM goose_db_version WHERE is_applied AND version_id IN (1,2,200,210,220)").Scan(&count); err != nil || count != 5 {
+		t.Fatal("migration history incomplete", err)
 	}
 }
 

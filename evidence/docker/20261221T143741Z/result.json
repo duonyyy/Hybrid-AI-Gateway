@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "real_docker": true,
+  "origin": "http://127.0.0.1:15173",
+  "nginx_static_build": true,
+  "volume_persistence": true,
+  "api_key_saved": false,
+  "source_inference": "disabled",
+  "project_id": "910e9d21-86a0-4724-8149-10f0f0caaff3"
+}

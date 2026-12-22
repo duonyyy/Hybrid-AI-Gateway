@@ -1,0 +1,4 @@
+{
+  "command": "bash deploy/docker/smoke.sh (compose.fixture.yaml; isolated project and ports 18180/18181)",
+  "exit_code": 0
+}

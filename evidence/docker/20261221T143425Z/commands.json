@@ -1,0 +1,21 @@
+[
+  {
+    "command": "docker compose -p hybrid-ai-gateway-prod -f compose.prod.yaml run --rm --no-deps bootstrap Docker verification",
+    "exit_code": 0,
+    "output": "credential output intentionally excluded"
+  },
+  {
+    "command": "docker compose -p hybrid-ai-gateway-prod -f compose.prod.yaml run --rm --no-deps bootstrap Docker isolation",
+    "exit_code": 0,
+    "output": "credential output intentionally excluded"
+  },
+  {
+    "command": "docker compose -p hybrid-ai-gateway-prod -f compose.prod.yaml restart gateway",
+    "exit_code": 0,
+    "output": " Container hybrid-ai-gateway-prod-gateway-1  Restarting\n Container hybrid-ai-gateway-prod-gateway-1  Started\n"
+  },
+  {
+    "command": "playwright test -c playwright.docker.config.ts (real Docker Nginx/gateway/PostgreSQL)",
+    "exit_code": 1
+  }
+]

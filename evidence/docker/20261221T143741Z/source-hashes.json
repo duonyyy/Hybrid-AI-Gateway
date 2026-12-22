@@ -1,0 +1,106 @@
+[
+  {
+    "sha256": "13e5225e15e73742e6ce3780201b67eef8f25505affd00595dd0c977cf79a724",
+    "path": ".dockerignore"
+  },
+  {
+    "sha256": "51388127cfc2c349c5ee0976c177772ba5a5f94e9f7d31bca283fad687ea12af",
+    "path": ".gitignore"
+  },
+  {
+    "sha256": "1a3e854b512708b32b7bad618281232c77d8faa0441a7418a709feaefae06311",
+    "path": ".env.example"
+  },
+  {
+    "sha256": "b7944c94c085a7f586a98f2658d44db80dbe830f7bd853a69e0c1c64d85a6e29",
+    "path": "Dockerfile"
+  },
+  {
+    "sha256": "473cd4a0763eb75f9b18c6b65007714b7bab4987ce2a7faed2d1ae0279fbcdad",
+    "path": "compose.yaml"
+  },
+  {
+    "sha256": "0658c37100b827f4d34dd87e376ef6997005e4dc7f67fcd11c46f15c5812fdf0",
+    "path": "compose.prod.yaml"
+  },
+  {
+    "sha256": "cbece69fbb370c50a29df285102786bb6e31795f86028263a5c60c3bd77621f6",
+    "path": "compose.fixture.yaml"
+  },
+  {
+    "sha256": "59193d9f54cfae4a287f5cf4d4b90a1147a09eeed4667a6857217cee4d615d2f",
+    "path": "deploy/docker/initialize.ps1"
+  },
+  {
+    "sha256": "9bbfa65465c94abaa5d8cb45e9ae2c2a3317891cec0f94b76c3043039025d0e9",
+    "path": "deploy/docker/provision.sh"
+  },
+  {
+    "sha256": "a843e2e72f53ecbd43c566afcf383fab0177d802c32303ad27c70fa974d7fade",
+    "path": "deploy/docker/smoke.sh"
+  },
+  {
+    "sha256": "8f626861cfe82b50fab9fbaa46dda4c8ffe9286e52cdb52a34bf0e1bcaaec0f7",
+    "path": "web/Dockerfile"
+  },
+  {
+    "sha256": "23bc74ed50c920c350041f938b0fb6897c5fd21b2e8ae6c355529f44092849ab",
+    "path": "web/nginx.conf"
+  },
+  {
+    "sha256": "7bddbcd7cf9ef056ee6592eeeb337c7eb4a116a392777f0915d0ca49e7919f34",
+    "path": "web/scripts/contract.mjs"
+  },
+  {
+    "sha256": "a49ca44ba884c72c54e6a202e33027544e5370661260fddb0369d6247a52c19f",
+    "path": "web/scripts/verify-docker.mjs"
+  },
+  {
+    "sha256": "10e619462e92905225396a46ba6b684bc02203361621ff3df5ff0c2a3d79fa6b",
+    "path": "web/scripts/open-docker.mjs"
+  },
+  {
+    "sha256": "62293ad98f271cb8446c66895afeb436886ad86ce975e006047d1a6de853de8f",
+    "path": "web/playwright.docker.config.ts"
+  },
+  {
+    "sha256": "b3556f93fcdceae6dc292f8a0790b65c0ea62ec4302eb983b989f12367610caa",
+    "path": "web/e2e/console.spec.ts"
+  },
+  {
+    "sha256": "0fd98ca5336c7b708c6734fdfbabb03da85e99c84a983977d863e326cc5adc21",
+    "path": "web/eslint.config.js"
+  },
+  {
+    "sha256": "251fc34b051342a0ecc1ac2a78b89d088c458bb1e5e28087c28883b34f54945f",
+    "path": "web/src/lib/api/client.ts"
+  },
+  {
+    "sha256": "72944cb4146edc567c86db4503f2259ea9d1e95fb1b0d17fd131fd1d397cab12",
+    "path": "web/src/lib/api/validators.js"
+  },
+  {
+    "sha256": "1f87de1026fb247d92555290ee49ed938d98d9170dc6b007b7881205165cb6f2",
+    "path": "web/src/lib/api/validators.d.ts"
+  },
+  {
+    "sha256": "d9fdc29916ec320d5cbb2243733ec832d73d8f03f32662de63866e32ff21b856",
+    "path": "README.md"
+  },
+  {
+    "sha256": "5d4aa9eb5d7746372f79a33d7017155eafdaf990b599bbbcac1a98abe7a0555f",
+    "path": "FRONTEND_PLAN.md"
+  },
+  {
+    "sha256": "93ee919797561e2bb88f5a8e5478125fc5c9d6ff7ae025e9d41dff4f2b9fae25",
+    "path": "evidence/README.md"
+  },
+  {
+    "sha256": "c7ac6d70d091e42bfaff6e6f6f8b3e3d6bcf248d56c51abaad623d48a0f7b970",
+    "path": "evidence/frontend/REPORT.md"
+  },
+  {
+    "sha256": "8c99799986073604698cdcd95942a26ee40878b4a6541ec9f8436cb1449b508c",
+    "path": "evidence/docker/REPORT.md"
+  }
+]

@@ -1,0 +1,520 @@
+{
+  "baseline_preserved": [
+    "FRONTEND_PLAN.md"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "action": "modified"
+    },
+    {
+      "path": "Dockerfile",
+      "action": "modified"
+    },
+    {
+      "path": "FILE_MANIFEST.json",
+      "action": "modified"
+    },
+    {
+      "path": "README.md",
+      "action": "modified"
+    },
+    {
+      "path": "TRACEABILITY_MATRIX.json",
+      "action": "modified"
+    },
+    {
+      "path": "cmd/migrate/main.go",
+      "action": "modified"
+    },
+    {
+      "path": "evidence/README.md",
+      "action": "modified"
+    },
+    {
+      "path": "evidence/m1/REPORT.md",
+      "action": "modified"
+    },
+    {
+      "path": "evidence/m2/REPORT.md",
+      "action": "modified"
+    },
+    {
+      "path": "go.mod",
+      "action": "modified"
+    },
+    {
+      "path": "internal/platform/cache/redis.go",
+      "action": "modified"
+    },
+    {
+      "path": "migrations/migrations.go",
+      "action": "modified"
+    },
+    {
+      "path": "tests/integration/dependencies_test.go",
+      "action": "modified"
+    },
+    {
+      "path": "api/openapi/admin-m2.yaml",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/REPORT.md",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/admin-m2-generated.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-checks.sh",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-environment.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-environment.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-integration-parallel.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-integration-parallel.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-integration-serial.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-integration-serial.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-make-check.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline-linux/linux-make-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/baseline.txt",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/changes.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/commands.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/compose-final.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/compose-smoke.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/diff-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/docker-cleanup.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/docker-environment.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-environment.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-environment.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-integration-serial.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-integration-serial.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-make-check.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-make-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-race.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-race.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-unit.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-unit.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-vuln.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/final-linux-vuln.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/finalize-records.ps1",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/licenses.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-checks.sh",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-environment.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-environment.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-integration-parallel.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-integration-parallel.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-integration-serial.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-integration-serial.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-make-check.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/linux-make-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/map-requirements.ps1",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/native-commands.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/postgres-final.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/postgres-result.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/requirements.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/runtime-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/runtime-check.ps1",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/runtime.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/source-hashes.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/test-summary.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-environment.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-environment.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-environment.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-environment.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-format.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-format.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-format.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-format.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-integration-serial.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-integration-serial.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-integration-serial.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-integration-serial.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-make-check.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-make-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-make-check.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-make-check.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-race.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-race.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-race.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-race.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-unit.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-unit.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-unit.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-unit.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-vuln.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-vuln.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-vuln.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/toolchain-local-failed/linux-vuln.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified-native/commands.json",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-environment.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-environment.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-environment.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-environment.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-format.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-format.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-format.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-format.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-integration-serial.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-integration-serial.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-integration-serial.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-integration-serial.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-make-check.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-make-check.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-make-check.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-make-check.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-race.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-race.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-race.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-race.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-unit.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-unit.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-unit.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-unit.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-vuln.command",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-vuln.exit",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-vuln.finished",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0-m2/20261220/verified/linux-vuln.started",
+      "action": "added"
+    },
+    {
+      "path": "evidence/m0/REPORT.md",
+      "action": "added"
+    },
+    {
+      "path": "internal/platform/cache/bounds_test.go",
+      "action": "added"
+    },
+    {
+      "path": "tests/contract/admin/contract_test.go",
+      "action": "added"
+    },
+    {
+      "path": "tests/contract/admin/generate.go",
+      "action": "added"
+    },
+    {
+      "path": "tests/integration/quickstart_test.go",
+      "action": "added"
+    }
+  ],
+  "deleted": []
+}

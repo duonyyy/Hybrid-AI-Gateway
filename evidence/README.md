@@ -2,6 +2,35 @@
 
 # Evidence
 
+## Docker M2 production build — 2026-12-21
+
+[Docker report](docker/REPORT.md), [real browser/database verification](docker/20261221T143741Z/result.json),
+[commands](docker/20261221T143741Z/commands.json), [runtime hardening](docker/20261221T143741Z/hardening.json).
+Default Compose now runs static Nginx console, gateway and persistent PostgreSQL; native session stopped.
+Docker E2E, volume persistence, 17 unit tests and fixture regression passed. Full production acceptance and inference gates remain unchanged.
+
+## Local M2 console — 2026-12-20
+
+[Frontend report](frontend/REPORT.md), [commands/exit status](frontend/20261220T120128Z/commands.json),
+[runtime shutdown](frontend/20261220T120128Z/runtime.json) and [file inventory](frontend/20261220T120128Z/changes.json).
+UI-01–UI-06 local scope passed npm ci/lint/typecheck, 17 unit tests, build and 8 Chromium browser tests.
+Real native PostgreSQL/gateway lifecycle and outage/recovery are distinguished from controlled HTTP failure fixtures.
+This does not close M0–M2 formal acceptance or enable production inference. Earlier frontend failure runs are retained.
+
+## Current M0-M2 acceptance run — 2026-12-20
+
+[Full report](m0-m2/20261220/REPORT.md), [all 23 requirement mappings](m0-m2/20261220/requirements.json),
+[commands and exit status](m0-m2/20261220/commands.json), [source hashes](m0-m2/20261220/source-hashes.json),
+and [change inventory](m0-m2/20261220/changes.json).
+Milestones remain **BLOCKED for formal acceptance** pending independent review,
+contract/acceptance sign-off and hosted CI of the working patch. See the report
+for the verified runtime scope and remaining gates. The sections below and the
+original M1/M2 report bodies are historical results, including their old environment blockers.
+
+Current milestone pointers: [M0](m0/REPORT.md), [M1](m1/REPORT.md), [M2](m2/REPORT.md).
+
+## Historical verification index
+
 Latest recorded verification is indexed below. Reports describe the scope of each
 run; command metadata records the environment, exit status and source hashes.
 

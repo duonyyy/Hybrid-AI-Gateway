@@ -1,0 +1,74 @@
+[
+  {
+    "image": "sha256:700238531223c52ae1d664d7568dd343614e8cc9752a11520123519c636f85a8",
+    "name": "hgw-acceptance-go",
+    "state": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-20T10:57:58.077162543Z",
+      "FinishedAt": "2026-12-20T11:11:05.429024052Z"
+    }
+  },
+  {
+    "image": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+    "name": "hgw-acceptance-pg",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 4506,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-20T10:41:41.666601918Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  {
+    "image": "sha256:8c04e462c12008e3f9b974deedbd8252f2825657c58f75483643554f3686a7b1",
+    "name": "hgw-acceptance-valkey",
+    "state": {
+      "Status": "running",
+      "Running": true,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 4718,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-12-20T10:41:42.117984609Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  {
+    "id": "sha256:fda68b39a0cb7474829f05e14cca8ea29fd6183e00514033e0c7608e14966699",
+    "repo_digests": null,
+    "tag": "hgw-acceptance-smoke-final-20261220-gateway"
+  },
+  {
+    "id": "sha256:4278d7b1e3deb3193ddc803158f6532963f059fc25a2eefaee4b5a9e71741873",
+    "repo_digests": "postgres@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139",
+    "tag": "postgres:16-alpine"
+  },
+  {
+    "id": "sha256:8c04e462c12008e3f9b974deedbd8252f2825657c58f75483643554f3686a7b1",
+    "repo_digests": "valkey/valkey@sha256:fea8b3e67b15729d4bb70589eb03367bab9ad1ee89c876f54327fc7c6e618571",
+    "tag": "valkey/valkey:bookworm"
+  },
+  {
+    "id": "",
+    "repo_digests": null,
+    "tag": "golang:1.26.12-bookworm",
+    "note": "BuildKit base is not loaded as a standalone local image tag; resolved digest is in compose-final.log. Test container uses its original Go base plus GOTOOLCHAIN=go1.26.12, verified by go version."
+  }
+]

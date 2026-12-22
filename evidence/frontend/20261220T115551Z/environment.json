@@ -1,0 +1,10 @@
+{
+  "isolation": "fresh native PostgreSQL cluster per browser run; gateway disabled; fixed loopback listeners",
+  "postgres": "postgres (PostgreSQL) 18.6",
+  "node": "v22.23.2",
+  "branch": "codex/m2-registry-governance",
+  "npm": "10.9.8",
+  "head": "d1fc3a0c8f939f319048b2d672a7cf465017b6a7",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "go": "go version go1.26.12 windows/amd64"
+}

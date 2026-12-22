@@ -36,7 +36,9 @@ func run() error {
 	db.SetMaxIdleConns(1)
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
-	provider, err := goose.NewProvider(goose.DialectPostgres, db, migrations.Files)
+	// Earlier M2-only binaries omitted foundation migrations 1 and 2. Backfill
+	// those additive migrations on existing M2 databases as well as fresh ones.
+	provider, err := goose.NewProvider(goose.DialectPostgres, db, migrations.Files, goose.WithAllowOutofOrder(true))
 	if err != nil {
 		return err
 	}
