@@ -9,11 +9,23 @@ import {
   type ReactNode,
   type FormEvent,
 } from "react";
-import { explain, json } from "../lib/api/client";
-export function ErrorBox({ error }: { error: unknown }) {
+import { Link } from "react-router-dom";
+import { ApiError, explain, json } from "../lib/api/client";
+export function ErrorBox({
+  error,
+  connecting = false,
+}: {
+  error: unknown;
+  connecting?: boolean;
+}) {
   return error ? (
     <div role="alert" className="error">
-      {explain(error)} <a href="/audit">Mở Audit</a>
+      {explain(error, connecting)}{" "}
+      {!connecting &&
+        error instanceof ApiError &&
+        error.code === "outcome_unknown" && (
+          <Link to="/audit">Mở nhật ký Audit</Link>
+        )}
     </div>
   ) : null;
 }
@@ -40,21 +52,41 @@ export function Form({
   children,
   onSubmit,
   pending = false,
+  submit,
+  blocked,
+  onChange,
 }: {
   children: ReactNode;
   onSubmit: (form: FormData, element: HTMLFormElement) => void;
   pending?: boolean;
+  submit: string;
+  blocked?: string;
+  onChange?: () => void;
 }) {
+  const reason = useId();
   return (
     <form
+      onChange={onChange}
       onSubmit={(e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!pending) onSubmit(new FormData(e.currentTarget), e.currentTarget);
+        if (!pending && !blocked)
+          onSubmit(new FormData(e.currentTarget), e.currentTarget);
       }}
     >
       <fieldset disabled={pending}>
         {children}
-        <button type="submit">{pending ? "Đang gửi…" : "Lưu"}</button>
+        {blocked && (
+          <p id={reason} role="status">
+            {blocked}
+          </p>
+        )}
+        <button
+          type="submit"
+          aria-describedby={blocked ? reason : undefined}
+          disabled={!!blocked}
+        >
+          {pending ? "Đang gửi…" : submit}
+        </button>
       </fieldset>
     </form>
   );
@@ -148,9 +180,10 @@ export function SecretDialog({
 }) {
   const [copyStatus, setCopyStatus] = useState("");
   return (
-    <Dialog title="Secret chỉ hiển thị một lần" onClose={onClose}>
+    <Dialog title="API key chỉ hiển thị một lần" onClose={onClose}>
       <p>
-        Lưu secret ở nơi riêng. Đóng cửa sổ sẽ xóa secret; không thể lấy lại.
+        Sao chép và lưu API key ở nơi an toàn trước khi đóng. Bạn sẽ không thể
+        xem lại giá trị này.
       </p>
       <output className="secret">{secret}</output>
       <button
@@ -160,7 +193,7 @@ export function SecretDialog({
             setCopyStatus("Đã sao chép");
           } catch {
             setCopyStatus(
-              "Không thể sao chép tự động. Hãy chọn và sao chép secret thủ công.",
+              "Không thể sao chép tự động. Hãy chọn và sao chép API key thủ công.",
             );
           }
         }}
@@ -172,18 +205,19 @@ export function SecretDialog({
   );
 }
 export function Confirm({
+  action,
+  children,
   onConfirm,
   onClose,
 }: {
+  action: string;
+  children: ReactNode;
   onConfirm: () => void;
   onClose: () => void;
 }) {
   return (
-    <Dialog title="Xác nhận thay đổi quyền truy cập" onClose={onClose}>
-      <p>
-        Thao tác có thể làm mất quyền ngay, kể cả phiên đang dùng. Bạn có thể
-        cần key quản trị khác để khôi phục.
-      </p>
+    <Dialog title={action + "?"} onClose={onClose}>
+      <p>{children}</p>
       <button
         className="danger"
         onClick={() => {
@@ -191,15 +225,17 @@ export function Confirm({
           onConfirm();
         }}
       >
-        Xác nhận
+        {action}
       </button>
     </Dialog>
   );
 }
 export function Table<T>({
+  empty,
   rows,
   columns,
 }: {
+  empty: ReactNode;
   rows: T[];
   columns: { label: string; cell: (row: T) => ReactNode }[];
 }) {
@@ -230,6 +266,8 @@ export function Table<T>({
       </table>
     </div>
   ) : (
-    <p className="empty">Chưa có dữ liệu.</p>
+    <p className="empty" role="status">
+      {empty}
+    </p>
   );
 }

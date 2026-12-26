@@ -4,29 +4,38 @@ import { useRead } from "../../lib/api/hooks";
 import { ErrorBox, Inspect, Table } from "../../components/common";
 export function Audit() {
   const [after, setAfter] = useState(""),
-    q = useRead<AuditPage>(`/gateway-admin/audit?after=${after}`, "AuditPage");
+    q = useRead<AuditPage>(
+      `/gateway-admin/audit?after=${encodeURIComponent(after)}`,
+      "AuditPage",
+    );
   const rows = q.data?.data ?? [];
   return (
     <>
-      <h1>Audit</h1>
+      <h1>Nhật ký Audit</h1>
       <p>
-        Sự kiện đã lưu; phân trang theo OperationID, không cam kết thứ tự thời
-        gian.
+        Đối chiếu mã thao tác (operation_id) và mã tài nguyên (resource_id) với
+        thông báo của gateway. Sự kiện được phân trang theo mã thao tác, có thể
+        không theo thứ tự thời gian.
       </p>
       <ErrorBox error={q.error} />
-      {q.isPending && <p>Đang tải…</p>}
+      {q.isPending && <p role="status">Đang tải nhật ký…</p>}
       {q.isSuccess && (
         <Table
+          empty={
+            after
+              ? "Đã hết nhật ký. Chọn Về trang đầu để xem lại."
+              : "Chưa có sự kiện nào trong nhật ký."
+          }
           rows={rows}
           columns={[
-            { label: "Action", cell: (r) => r.Action },
+            { label: "Thao tác", cell: (r) => r.Action },
             {
-              label: "Resource / operation",
+              label: "Mã đối chiếu",
               cell: (r) => (
                 <>
-                  <code>{r.ResourceID}</code>
+                  Tài nguyên · <code>{r.ResourceID}</code>
                   <p>
-                    <code>{r.OperationID}</code>
+                    Thao tác · <code>{r.OperationID}</code>
                   </p>
                 </>
               ),
@@ -55,11 +64,11 @@ export function Audit() {
       <div className="actions">
         <button
           onClick={() => {
-            setAfter("");
-            void q.refetch();
+            if (after) setAfter("");
+            else void q.refetch();
           }}
         >
-          Đọc lại từ đầu
+          {after ? "Về trang đầu" : "Tải lại nhật ký"}
         </button>
         <button
           disabled={!rows.length || q.isFetching}

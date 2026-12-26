@@ -48,17 +48,26 @@ describe("M2 wire and exact integers", () => {
   });
 });
 describe("requests, cancellation, failures", () => {
+  it("keeps unexpected exception text out of user errors", () => {
+    expect(
+      explain(new Error("private response with credentials")),
+    ).not.toContain("credentials");
+    expect(explain(new ApiError(503, "raw secret with spaces"))).not.toContain(
+      "raw secret",
+    );
+    expect(
+      explain(new ApiError(503, "outcome_unknown", "op-1", "resource-1")),
+    ).toContain("resource-1");
+  });
   for (const status of [401, 403, 404, 409, 503])
     it(`reports ${status} without masking it as empty`, async () => {
       vi.stubGlobal(
         "fetch",
-        vi
-          .fn()
-          .mockResolvedValue(
-            new Response('{"error":{"code":"denied","message":"denied"}}', {
-              status,
-            }),
-          ),
+        vi.fn().mockResolvedValue(
+          new Response('{"error":{"code":"denied","message":"denied"}}', {
+            status,
+          }),
+        ),
       );
       await expect(
         new Session("key").request("/gateway-admin/projects", "ProjectPage"),

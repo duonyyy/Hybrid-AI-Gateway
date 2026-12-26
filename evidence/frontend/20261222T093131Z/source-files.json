@@ -1,0 +1,92 @@
+[
+  {
+    "path": "web/e2e/console.spec.ts",
+    "status": "modified",
+    "sha256": "D95AF7A86F8D2407277A3BB51869418402EC08FF9F72A993995B48FB04F1DA7C"
+  },
+  {
+    "path": "web/e2e/failures.spec.ts",
+    "status": "modified",
+    "sha256": "A927F0A92D39C2DB1326F336728A0400D95670B0E82BADE9C70537378CDD5B66"
+  },
+  {
+    "path": "web/src/app/main.tsx",
+    "status": "modified",
+    "sha256": "D5C47F59B651A8DC45E080306950119F881BF013ABA587233EC49AD8916C0301"
+  },
+  {
+    "path": "web/src/components/common.tsx",
+    "status": "modified",
+    "sha256": "B77E812738D7564AD2CA8F0D3D37250AAFA7CFC79ADEB5A8A15FA13331CC4B0F"
+  },
+  {
+    "path": "web/src/features/api-keys/Keys.tsx",
+    "status": "modified",
+    "sha256": "3C49E5BBC1456C4A6120AECCF3A9430443FE3D5183F0C06C12AFBE9291FEB23E"
+  },
+  {
+    "path": "web/src/features/audit/Audit.tsx",
+    "status": "modified",
+    "sha256": "1B02F526694E8A8384734C2CD2099585110B9A0720BBB546EF0D377E3F39B8F0"
+  },
+  {
+    "path": "web/src/features/catalog/Capabilities.tsx",
+    "status": "modified",
+    "sha256": "D59B89B2E859C06F60C6C25BCE54D8F89814CC490BE050E3C0926AA0801676E7"
+  },
+  {
+    "path": "web/src/features/catalog/Catalog.tsx",
+    "status": "modified",
+    "sha256": "607EA892FFE3DDE6ADF69FD1B6DEF0C4E441F2BA1CAAED8242A68FC21BCB8FDE"
+  },
+  {
+    "path": "web/src/features/catalog/ResourceField.test.tsx",
+    "status": "added",
+    "sha256": "9CBE8246774B3AF69BA903C640B729D8631CC7B5912E8A7EFCCE85E7A5DDC031"
+  },
+  {
+    "path": "web/src/features/catalog/ResourceField.tsx",
+    "status": "added",
+    "sha256": "8FC45FCB226847A43686D38C15FB708CF9E53E9228EF75FEF3E5222C9A77C6EE"
+  },
+  {
+    "path": "web/src/features/connection/Connection.tsx",
+    "status": "modified",
+    "sha256": "2C9B5182C22C7C86FF2ACF474FF2006B618F0F9B6E395AB3E94CF6E823E91DA4"
+  },
+  {
+    "path": "web/src/features/overview/Overview.tsx",
+    "status": "modified",
+    "sha256": "7BD332FC4E6CC69D80E05AEFFBF22D604D7F3E586BE02EBA18AC45FB3BEBFC8B"
+  },
+  {
+    "path": "web/src/features/policies/Policies.tsx",
+    "status": "modified",
+    "sha256": "4250C7067BA005B5672F5D238544ED8FAC321292E0C5D4D20EDBD642B58A7719"
+  },
+  {
+    "path": "web/src/features/projects/Projects.tsx",
+    "status": "modified",
+    "sha256": "A07E5E0A99429075C85EDDA7DEF50EA73654A9C10A27BEFEB745E0B4F0898D89"
+  },
+  {
+    "path": "web/src/features/tenant/Tenant.tsx",
+    "status": "modified",
+    "sha256": "41F6F5C7C312E3CF2D292E9014B866AF218356EB5A08168DF13344A745572A8A"
+  },
+  {
+    "path": "web/src/lib/api/client.test.ts",
+    "status": "modified",
+    "sha256": "576D4DBA2656D3BD4DC31EEC44DBBDF58456B0D77E3DEDC72436CFB4FE8A30D8"
+  },
+  {
+    "path": "web/src/lib/api/client.ts",
+    "status": "modified",
+    "sha256": "2F76EE0636014DED68DBB1D84825182580762B7AD273A8B1F6725C0ABCC519A1"
+  },
+  {
+    "path": "web/src/styles/main.css",
+    "status": "modified",
+    "sha256": "DA9DA75CDB789FAAEBEC271C248B5AD70BA0FE5EA20C03FC80B07D60ABD44E75"
+  }
+]

@@ -44,21 +44,57 @@ export class ApiError extends Error {
     super(code);
   }
 }
-export function explain(error: unknown): string {
-  if (!(error instanceof ApiError))
-    return error instanceof Error ? error.message : "Không thể xử lý";
+export function explain(error: unknown, connecting = false): string {
+  if (!(error instanceof ApiError)) return "Không thể xử lý yêu cầu.";
   const labels: Record<number, string> = {
-    401: "Key không hợp lệ hoặc đã hết hiệu lực. Hãy ngắt kết nối và nhập lại.",
-    403: "Không có quyền thực hiện thao tác này",
-    404: "Không tìm thấy resource hoặc management API chưa được bật",
-    409: "Revision đã thay đổi. Đã yêu cầu đọc lại; hãy xem trạng thái mới trước khi gửi lại.",
-    503: "Dịch vụ chưa sẵn sàng",
+    400: "Dữ liệu chưa hợp lệ. Kiểm tra các trường đã nhập.",
+    401: connecting
+      ? "API key không hợp lệ hoặc đã hết hiệu lực. Hãy nhập lại API key quản trị."
+      : "API key không còn hợp lệ. Ngắt kết nối rồi nhập API key khác.",
+    403: connecting
+      ? "API key không có quyền đọc tenant. Hãy dùng API key có quyền identity:read."
+      : "Bạn không có quyền thực hiện thao tác này. Kiểm tra phạm vi và quyền của API key.",
+    404: connecting
+      ? "Không tìm thấy API quản trị. Kiểm tra cấu hình gateway và kết nối PostgreSQL."
+      : "Không tìm thấy tài nguyên hoặc API quản trị. Kiểm tra ID và cấu hình gateway.",
+    409: "Dữ liệu bị xung đột. Kiểm tra revision mới nhất và các giá trị trùng trước khi tiếp tục.",
+    503: "Dịch vụ chưa sẵn sàng. Kiểm tra trạng thái gateway.",
   };
+  const messages = new Map([
+    [
+      "outcome_unknown",
+      "Chưa xác định kết quả. Lưu các mã bên dưới và kiểm tra tài nguyên cùng nhật ký Audit trước khi gửi lại.",
+    ],
+    [
+      "endpoint_denied",
+      "Gateway từ chối endpoint. Đối chiếu URL, provider và mã quy tắc với danh sách cho phép của quản trị viên.",
+    ],
+    [
+      "policy_conflict",
+      "Policy có xung đột. Kiểm tra revision và alias đã xuất bản trước khi tiếp tục.",
+    ],
+    [
+      "network_unavailable",
+      "Không kết nối được với gateway. Kiểm tra dịch vụ rồi thử lại.",
+    ],
+    [
+      "invalid_response",
+      "Không đọc được phản hồi của gateway. Kiểm tra phiên bản API.",
+    ],
+  ]);
   const message =
-    error.code === "outcome_unknown"
-      ? "Chưa xác định kết quả. Không gửi lại thao tác; hãy đọc lại resource và Audit để đối soát."
-      : (labels[error.status] ?? "Không thể hoàn tất yêu cầu");
-  return `${message} (${error.code})${error.operationID ? ` · operation_id: ${error.operationID}` : ""}${error.resourceID ? ` · resource_id: ${error.resourceID}` : ""}`;
+    messages.get(error.code) ??
+    labels[error.status] ??
+    "Không thể hoàn tất yêu cầu.";
+  const code =
+    typeof error.code === "string" && /^[a-z][a-z0-9_]{0,63}$/.test(error.code)
+      ? error.code
+      : "http_error";
+  const identifier = (label: string, id?: string) =>
+    typeof id === "string" && /^[a-zA-Z0-9_-]{1,80}$/.test(id)
+      ? ` · ${label}: ${id}`
+      : "";
+  return `${message} (${code})${identifier("operation_id", error.operationID)}${identifier("resource_id", error.resourceID)}`;
 }
 export class Session {
   private key: string;

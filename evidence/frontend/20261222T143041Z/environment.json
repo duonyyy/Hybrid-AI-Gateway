@@ -1,0 +1,9 @@
+{
+  "go": "go version go1.26.12 windows/amd64",
+  "postgres": "pg_ctl (PostgreSQL) 18.6",
+  "node": "v22.23.2",
+  "head": "847acfa918e065bc76625ccd15c3b745e8fe1423",
+  "branch": "main",
+  "npm": "10.9.8",
+  "os": "Microsoft Windows NT 10.0.26300.0"
+}

@@ -255,14 +255,28 @@ npm run dev
 Mở [console local](http://127.0.0.1:5173), nhập key quản trị đã bootstrap.
 Tạo project, cấp key theo scope cần thiết, rồi cấu hình Catalog theo thứ tự
 provider → credential reference (nếu cần) → model → model version → endpoint → pricing.
-Sao chép ID từ metadata server trả về khi tạo tài nguyên liên quan. Endpoint chỉ
+Các trường liên quan có danh sách chọn từ API và cho nhập ID khác nếu cần. Chi tiết endpoint hiển thị provider, mô hình, phiên bản và bảng giá cùng phiên bản. Endpoint chỉ
 được tạo khi khớp allowlist do operator cấu hình. Credential reference có dạng
 `secret://TENANT_ID/PROVIDER_ID/VERSION` do operator cung cấp; không nhập cloud secret.
-Ở Policy, tạo policy, chọn endpoint/pricing từ catalog thật, thêm candidate,
-soạn alias/hard constraints, preview, tạo immutable version rồi publish.
+Ở Policy, mở bằng ID hoặc tạo mới, sau đó đi qua bốn bước Chọn endpoint → Soạn cấu hình → Xem trước → Xuất bản.
+Quay lại giữa các bước giữ dữ liệu đang soạn trong tab; tải lại trang sẽ mất bản soạn chưa lưu.
+Tạo phiên bản lưu nội dung bất biến; xuất bản là thao tác riêng sau đó.
 Xem alias ở Tổng quan và sự kiện ở Audit. Lưu Policy ID/Version ID để mở lại;
 không có API liệt kê toàn bộ policy/version. Revoke publication làm alias mất hiệu lực.
 
+Bấm tên project để xem API key và mô hình liên quan, rồi bấm tên mô hình để chọn phiên bản,
+xem endpoint và bảng giá trong cùng ngữ cảnh. Các liên kết giữ ID và cursor cần thiết trong URL để mở lại.
+API key từ trang project được lọc theo project và điền sẵn phạm vi cấp key.
+Tóm tắt Policy hiển thị khả năng bắt buộc, fallback và hạn mức bằng số tiền chính xác, cả trước khi tạo phiên bản lẫn trước khi xuất bản.
+
+Tổng quan đọc trang đầu của các danh mục để gợi ý bước thiết lập tiếp theo.
+Số mục chỉ phản ánh trang đã tải trong phạm vi quyền của API key, không phải tổng tài nguyên.
+Danh sách project/API key hiện tối đa 100 và chưa có tải tiếp. Catalog có phân trang, việc lọc theo project/phiên bản thực hiện trên từng trang.
+API chưa hỗ trợ tra riêng project bằng GET theo ID, liệt kê policy theo project, hoặc báo cáo usage/lỗi/độ trễ/chi phí cho console.
+Các giới hạn này được hiển thị tại màn hình liên quan.
+
+Form cấp API key cho chọn quyền bằng checkbox, ngày/giờ hết hạn và độ lệch UTC.
+Độ lệch mặc định lấy từ trình duyệt; giờ được chuyển sang UTC RFC3339 khi gửi. Quyền cấp key vẫn do backend kiểm tra.
 Key chỉ giữ trong memory; refresh/ngắt kết nối xóa key và cache. Nhập lại key sau
 refresh rồi mở resource bằng ID/URL. Secret cấp/rotate chỉ hiện một lần trong dialog;
 đóng dialog là xóa khỏi UI. Không có API lấy lại secret. Vite chỉ bind loopback,

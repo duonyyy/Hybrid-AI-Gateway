@@ -1,0 +1,8 @@
+{
+  "postgres_stopped": true,
+  "gateway_stopped": true,
+  "cluster": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\web\\.runtime\\d6b8bdaa-7477-4b3a-8c94-b81bf92a7bde",
+  "isolated": true,
+  "mode": "disabled",
+  "credentials_persisted": false
+}

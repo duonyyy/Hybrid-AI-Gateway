@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import type {
   Provider,
   Model,
@@ -20,16 +20,25 @@ import {
   Table,
   value,
 } from "../../components/common";
+import {
+  CopyID,
+  EndpointIdentity,
+  EndpointDetails,
+  PriceDetails,
+  ModelRelations,
+} from "./Relations";
+import { ModelWorkspace } from "./ModelWorkspace";
+import { ResourceField, VersionField } from "./ResourceField";
 import { Capabilities, capabilities } from "./Capabilities";
 type Row = Provider | Model | ModelVersion | Endpoint | Pricing | Credential;
 type Page = { data: Row[] | null; next_after?: string; limit: number };
 const resources = [
   ["providers", "Provider", "Provider"],
-  ["provider-credentials", "Credential reference", "Credential"],
-  ["models", "Model", "Model"],
-  ["model-versions", "Model version", "ModelVersion"],
+  ["provider-credentials", "Tham chiếu xác thực", "Credential"],
+  ["models", "Mô hình", "Model"],
+  ["model-versions", "Phiên bản mô hình", "ModelVersion"],
   ["endpoints", "Endpoint", "Endpoint"],
-  ["model-pricing", "Pricing", "Pricing"],
+  ["model-pricing", "Bảng giá", "Pricing"],
 ] as const;
 const redacted: Record<string, string> = {
   "provider-credentials": "reference",
@@ -38,15 +47,18 @@ const redacted: Record<string, string> = {
 };
 export function Catalog() {
   const [params, setParams] = useSearchParams();
-  const resource = params.get("resource") || "providers";
+  if (params.get("view") === "model")
+    return <ModelWorkspace key={params.get("model_id")} />;
+  const resource =
+    resources.find(([r]) => r === params.get("resource"))?.[0] ?? "providers";
   return (
     <>
       <h1>Catalog</h1>
       <p>
-        Quản lý cấu hình đã lưu. Bật catalog và publish policy chưa kích hoạt
-        inference.
+        Đăng ký provider và mô hình, sau đó tạo phiên bản để cấu hình endpoint
+        và bảng giá. Bật một mục trong Catalog chưa kích hoạt việc gọi mô hình.
       </p>
-      <nav className="tabs">
+      <nav className="tabs" aria-label="Danh mục cấu hình">
         {resources.map(([r, l]) => (
           <button
             key={r}
@@ -57,15 +69,19 @@ export function Catalog() {
           </button>
         ))}
       </nav>
-      <CatalogResource key={resource} resource={resource} />
+      <CatalogResource
+        key={resource + ":" + (params.get("model_id") || "")}
+        resource={resource}
+      />
     </>
   );
 }
 function CatalogResource({ resource }: { resource: string }) {
   const [params, setParams] = useSearchParams(),
     [after, setAfter] = useState(""),
-    [detail, setDetail] = useState<unknown>(null),
-    [localError, setLocalError] = useState<unknown>(null);
+    [detail, setDetail] = useState<Row | null>(null),
+    [localError, setLocalError] = useState(""),
+    [credentialReset, resetCredential] = useState(0);
   const modelID = params.get("model_id") || "",
     historyID = params.get("history_id") || "";
   const descriptor = resources.find((r) => r[0] === resource) ?? resources[0],
@@ -81,48 +97,71 @@ function CatalogResource({ resource }: { resource: string }) {
     resource === "endpoints" ? "TargetHistory" : "Pricing",
     !!historyID && (resource === "endpoints" || resource === "model-pricing"),
   );
+  const title = descriptor[1];
+  const listEnabled = resource !== "model-versions" || !!modelID;
   return (
     <>
-      <ErrorBox error={localError || q.error || w.error || history.error} />
+      <ErrorBox error={q.error} />
+      <ErrorBox error={w.error} />
       {redacted[resource] && (
         <p>
-          Server đã ẩn các trường {redacted[resource]} trong metadata; không thể
-          suy ra chúng là rỗng hoặc khôi phục giá trị.
+          Gateway ẩn các trường <code>{redacted[resource]}</code>. Bạn không thể
+          xem lại các giá trị này tại đây.
         </p>
       )}
       {resource === "model-versions" && (
         <Form
+          submit="Xem phiên bản"
           onSubmit={(f) => {
             setParams({ resource, model_id: value(f, "model_id") });
             setAfter("");
           }}
         >
-          <Input
-            label="Model ID để tải version"
-            name="model_id"
-            defaultValue={modelID}
-          />
+          <ResourceField source="models" name="model_id" selected={modelID} />
         </Form>
       )}
       {q.isFetching && <p role="status">Đang tải…</p>}
       {q.isSuccess && (
         <Table
+          empty={
+            after
+              ? "Đã hết danh sách. Chọn Về trang đầu để xem lại."
+              : `Chưa có mục nào trong danh sách ${title}.`
+          }
           rows={q.data.data ?? []}
           columns={[
             {
-              label: "Resource",
+              label: title,
               cell: (r) => (
                 <>
-                  <strong>
-                    {"name" in r
-                      ? r.name
-                      : "version" in r
-                        ? String(r.version)
-                        : r.id}
-                  </strong>
-                  <p>
-                    <code>{r.id}</code>
-                  </p>
+                  {"region" in r ? (
+                    <EndpointIdentity endpoint={r} />
+                  ) : (
+                    <>
+                      <strong>
+                        {"name" in r ? (
+                          resource === "models" ? (
+                            <Link
+                              to={`/catalog?view=model&model_id=${encodeURIComponent(r.id)}&model_after=${encodeURIComponent(after)}`}
+                            >
+                              {r.name}
+                            </Link>
+                          ) : (
+                            r.name
+                          )
+                        ) : "version" in r ? (
+                          "currency" in r ? (
+                            `${r.currency} · Bản ${r.version}`
+                          ) : (
+                            String(r.version)
+                          )
+                        ) : (
+                          "Thông tin xác thực"
+                        )}
+                      </strong>
+                      <CopyID id={r.id} />
+                    </>
+                  )}
                 </>
               ),
             },
@@ -130,7 +169,7 @@ function CatalogResource({ resource }: { resource: string }) {
               label: "Trạng thái",
               cell: (r) => (
                 <>
-                  {r.active ? "Hoạt động" : "Vô hiệu hóa"}
+                  {r.active ? "Hoạt động" : "Đã tắt"}
                   <p>Revision {String(r.revision)}</p>
                 </>
               ),
@@ -140,9 +179,29 @@ function CatalogResource({ resource }: { resource: string }) {
               cell: (r) => (
                 <div className="actions">
                   <button onClick={() => setDetail(r)}>Chi tiết</button>
+                  {resource === "models" && (
+                    <Link
+                      to={`/catalog?view=model&model_id=${encodeURIComponent(r.id)}&model_after=${encodeURIComponent(after)}`}
+                    >
+                      Mở mô hình
+                    </Link>
+                  )}
+                  {resource === "models" && (
+                    <button
+                      onClick={() =>
+                        setParams({
+                          resource: "model-versions",
+                          model_id: r.id,
+                        })
+                      }
+                    >
+                      Xem phiên bản
+                    </button>
+                  )}
                   <button
                     disabled={w.pending}
                     onClick={() => {
+                      setDetail(null);
                       void w.run(
                         `/gateway-admin/${resource}/${r.id}/state`,
                         schema,
@@ -157,6 +216,7 @@ function CatalogResource({ resource }: { resource: string }) {
                     <button
                       disabled={w.pending}
                       onClick={() => {
+                        setDetail(null);
                         void w.run(
                           `/gateway-admin/models/${r.id}/visibility`,
                           "Model",
@@ -165,7 +225,7 @@ function CatalogResource({ resource }: { resource: string }) {
                         );
                       }}
                     >
-                      {r.visible ? "Ẩn model" : "Hiện model"}
+                      {r.visible ? "Ẩn mô hình" : "Hiện mô hình"}
                     </button>
                   )}
                   {(resource === "endpoints" ||
@@ -173,7 +233,7 @@ function CatalogResource({ resource }: { resource: string }) {
                     <button
                       onClick={() => setParams({ resource, history_id: r.id })}
                     >
-                      Lịch sử theo ID
+                      Xem lịch sử
                     </button>
                   )}
                 </div>
@@ -182,57 +242,103 @@ function CatalogResource({ resource }: { resource: string }) {
           ]}
         />
       )}
-      <div className="actions">
-        <button
-          onClick={() => {
-            setAfter("");
-            void q.refetch();
-          }}
-        >
-          Đọc lại từ đầu
-        </button>
-        <button
-          disabled={!q.data?.next_after || q.isFetching}
-          onClick={() => setAfter(q.data!.next_after!)}
-        >
-          Trang tiếp
-        </button>
-      </div>
-      <p>Mỗi trang tối đa 100; cursor có thể dẫn tới trang rỗng.</p>
+      {listEnabled && (
+        <div className="actions">
+          <button
+            onClick={() => {
+              setDetail(null);
+              if (after) setAfter("");
+              else void q.refetch();
+            }}
+          >
+            {after ? "Về trang đầu" : "Tải lại danh sách"}
+          </button>
+          <button
+            disabled={!q.data?.next_after || q.isFetching}
+            onClick={() => setAfter(q.data!.next_after!)}
+          >
+            Trang tiếp
+          </button>
+        </div>
+      )}
       {detail !== null && (
         <details open>
-          <summary>Metadata server trả về</summary>
-          <Inspect data={detail} />
-          <p>
-            Trường nhạy cảm bị ẩn không có nghĩa là rỗng; không thể khôi phục từ
-            metadata này.
-          </p>
+          <summary>Chi tiết · {detail.id}</summary>
+          {"region" in detail ? (
+            <EndpointDetails id={detail.id} />
+          ) : (
+            <>
+              {"currency" in detail && <PriceDetails price={detail} />}
+              <ModelRelations
+                modelID={
+                  "model_id" in detail
+                    ? detail.model_id
+                    : resource === "models"
+                      ? detail.id
+                      : undefined
+                }
+                providerID={
+                  "provider_id" in detail ? detail.provider_id : undefined
+                }
+                versionID={
+                  "version_id" in detail ? detail.version_id : undefined
+                }
+              />
+              <details>
+                <summary>Dữ liệu kỹ thuật</summary>
+                <Inspect data={detail} />
+              </details>
+            </>
+          )}
         </details>
       )}
       {(resource === "endpoints" || resource === "model-pricing") && (
         <section>
-          <h2>Đọc dữ liệu lịch sử theo ID</h2>
+          <h2>Tra cứu lịch sử</h2>
           <Form
+            key={historyID}
+            submit="Tra cứu"
             onSubmit={(f) =>
               setParams({ resource, history_id: value(f, "history_id") })
             }
           >
             <Input
               name="history_id"
-              label="Resource ID"
+              label={"ID · " + title}
               defaultValue={historyID}
             />
           </Form>
-          {history.data !== undefined && <Inspect data={history.data} />}
+          <ErrorBox error={history.error} />
+          {history.isFetching && <p role="status">Đang tải lịch sử…</p>}
+          {history.isSuccess &&
+            (resource === "endpoints" ? (
+              <EndpointDetails id={historyID} />
+            ) : (
+              <>
+                <PriceDetails price={history.data as Pricing} />
+                <details>
+                  <summary>Dữ liệu kỹ thuật</summary>
+                  <Inspect data={history.data} />
+                </details>
+              </>
+            ))}
         </section>
       )}
       <section>
-        <h2>Tạo {descriptor[1]}</h2>
-        <p>Version và pricing bất biến: tạo bản mới khi thay nội dung.</p>
+        <h2>Tạo {title.toLowerCase()}</h2>
+        {["model-versions", "model-pricing"].includes(resource) && (
+          <p>Sau khi tạo, bạn cần tạo bản mới nếu muốn thay đổi nội dung.</p>
+        )}
+        {localError && (
+          <p className="error" role="alert">
+            {localError}
+          </p>
+        )}
         <Form
+          submit={"Tạo " + title.toLowerCase()}
           pending={w.pending}
           onSubmit={(f, el) => {
-            setLocalError(null);
+            setLocalError("");
             let body: unknown;
             try {
               switch (resource) {
@@ -297,11 +403,14 @@ function CatalogResource({ resource }: { resource: string }) {
                   };
                   break;
               }
-            } catch (e) {
-              setLocalError(e);
+            } catch {
+              setLocalError(
+                "Kiểm tra số token, phiên bản và đơn giá. Mỗi giá trị phải là số nguyên trong phạm vi int64.",
+              );
               return;
             }
             // Clear redacted inputs immediately, including uncertain outcomes.
+            if (resource === "endpoints") resetCredential((n) => n + 1);
             for (const k of [
               "reference",
               "upstream_model",
@@ -316,6 +425,12 @@ function CatalogResource({ resource }: { resource: string }) {
               .then((v) => {
                 if (v) {
                   setDetail(v);
+                  if (
+                    resource === "model-versions" &&
+                    "model_id" in v &&
+                    v.model_id !== modelID
+                  )
+                    setParams({ resource, model_id: v.model_id });
                   setAfter("");
                 }
               });
@@ -325,7 +440,7 @@ function CatalogResource({ resource }: { resource: string }) {
             <Input name="name" label="Tên" />
           )}
           {resource === "providers" && (
-            <Field label="Kind">
+            <Field label="Loại provider">
               <select name="kind">
                 {[
                   "vllm",
@@ -342,59 +457,59 @@ function CatalogResource({ resource }: { resource: string }) {
             </Field>
           )}
           {(resource === "provider-credentials" || resource === "models") && (
-            <Input name="provider_id" label="Provider ID" />
+            <ResourceField source="providers" name="provider_id" />
           )}
           {resource === "provider-credentials" && (
             <>
               <p>
-                Nhập reference do operator cung cấp, không nhập cloud API
-                secret.
+                Nhập đường dẫn <code>secret://</code> do quản trị viên cung cấp.
+                Không dán API key của provider vào đây.
               </p>
-              <Input name="reference" label="Credential reference" />
+              <Input name="reference" label="Đường dẫn tham chiếu" />
             </>
           )}
           {resource === "models" && (
             <>
-              <Input
-                name="project_id"
-                label="Project ID (tùy chọn)"
-                required={false}
-              />
-              <Check name="visible" label="Visible" defaultChecked />
+              <ResourceField source="projects" name="project_id" optional />
+              <Check name="visible" label="Hiển thị mô hình" defaultChecked />
             </>
           )}
           {resource === "model-versions" && (
             <>
-              <Input name="model_id" label="Model ID" defaultValue={modelID} />
-              <Input name="version" label="Version" />
-              <Input name="upstream_model" label="Upstream model" />
+              <ResourceField
+                source="models"
+                name="model_id"
+                selected={modelID}
+              />
+              <Input name="version" label="Tên phiên bản" />
+              <Input name="upstream_model" label="Tên mô hình tại provider" />
             </>
           )}
           {(resource === "endpoints" || resource === "model-pricing") && (
-            <Input name="version_id" label="Model version ID" />
+            <VersionField />
           )}
           {resource === "endpoints" && (
             <>
-              <Input
+              <ResourceField
+                key={credentialReset}
+                source="provider-credentials"
                 name="credential_id"
-                label="Credential ID (tùy chọn)"
-                required={false}
+                optional
               />
+              <Input name="base_url" label="URL gốc được phép" type="url" />
+              <Input name="policy_id" label="ID quy tắc cho phép endpoint" />
+              <Input name="region" label="Khu vực" defaultValue="local" />
               <Input
-                name="base_url"
-                label="Base URL theo allowlist"
-                type="url"
+                name="capacity_domain"
+                label="Nhóm dùng chung công suất (capacity domain)"
               />
-              <Input name="policy_id" label="Operator policy ID" />
-              <Input name="region" label="Region" defaultValue="local" />
-              <Input name="capacity_domain" label="Capacity domain" />
             </>
           )}
           {["models", "model-versions", "endpoints"].includes(resource) && (
             <Capabilities />
           )}
           {["model-versions", "endpoints"].includes(resource) && (
-            <Field label="Usage reporting">
+            <Field label="Báo cáo mức sử dụng">
               <select name="usage_reporting">
                 <option>optional</option>
                 <option>available</option>
@@ -406,26 +521,35 @@ function CatalogResource({ resource }: { resource: string }) {
             <>
               <Input
                 name="version"
-                label="Pricing version (số nguyên)"
+                label="Phiên bản bảng giá (số nguyên)"
                 defaultValue="1"
               />
-              <Input name="currency" label="Currency" defaultValue="USD" />
+              <Input name="currency" label="Mã tiền tệ" defaultValue="USD" />
               <Input
                 name="unit_tokens"
-                label="Unit tokens"
+                label="Số token mỗi đơn vị tính giá"
                 defaultValue="1000000"
               />
-              {["input", "output", "cache", "reasoning"].map((k) => (
+              <p>
+                Nhập đơn giá bằng số nguyên. Một micro bằng một phần triệu đơn
+                vị tiền tệ.
+              </p>
+              {Object.entries({
+                input: "Đầu vào",
+                output: "Đầu ra",
+                cache: "Bộ nhớ đệm",
+                reasoning: "Suy luận",
+              }).map(([k, label]) => (
                 <Input
                   key={k}
                   name={k + "_micros"}
-                  label={k + " micros (số nguyên chính xác)"}
+                  label={label + " (micro)"}
                   defaultValue="0"
                 />
               ))}
               <Input
                 name="effective_from"
-                label="Effective from (RFC3339 UTC)"
+                label="Có hiệu lực từ (RFC3339 UTC)"
                 defaultValue={new Date().toISOString()}
               />
             </>

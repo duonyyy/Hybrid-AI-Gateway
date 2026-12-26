@@ -1,0 +1,7 @@
+{
+  "state": "INTERRUPTED",
+  "runtime_started": false,
+  "reason": "Sandbox Windows invocations did not progress. Stopped before runtime startup and repeated verification outside sandbox.",
+  "exit_code": 1,
+  "raw_log_available": false
+}

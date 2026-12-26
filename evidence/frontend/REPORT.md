@@ -1,5 +1,11 @@
 # Console quản trị M2 local
 
+**Cập nhật 22/12/2026, lượt 144502Z** — [Project, Mô hình, Policy và Tổng quan](20261222T144502Z/REPORT.md) đã đạt lint/typecheck, 23 unit test, build, 10 Chromium test và contract M2. Luồng native gateway/PostgreSQL và bố cục 390/768/1440px đã kiểm chứng. Báo cáo ghi rõ các API còn thiếu và giới hạn danh sách. Docker chưa chạy lại.
+
+**Cập nhật 22/12/2026, lượt 143041Z** — [Ba ưu tiên giao diện](20261222T143041Z/REPORT.md) đã triển khai Policy theo bước, quan hệ tài nguyên có tên và form cấp key bằng checkbox/ngày giờ. Lint/typecheck, 21 unit test, build và 8 Chromium test đạt. Gateway/PostgreSQL native được kiểm chứng, Docker chưa chạy lại.
+
+**Cập nhật 22/12/2026** — [Rà soát câu chữ và luồng thao tác](20261222T093131Z/REPORT.md) đã đạt 19 unit test và 8 Chromium test trên gateway/PostgreSQL native. Lượt này chưa chạy lại Docker. Các kết quả và hash bên dưới là lịch sử.
+
 **Cập nhật 21/12/2026:** đường chạy mặc định hiện là [Docker production build](../docker/REPORT.md).
 Validator được biên dịch sẵn để đáp ứng CSP không unsafe-eval; 17 unit test và browser Docker đã chạy lại.
 Các run/hash bên dưới là bằng chứng native lịch sử 20/12, không phải hash của bản Docker mới.

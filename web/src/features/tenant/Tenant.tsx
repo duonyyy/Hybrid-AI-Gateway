@@ -17,14 +17,22 @@ export function Tenant() {
   return (
     <>
       <h1>Tenant</h1>
-      <ErrorBox error={q.error || w.error} />
+      <ErrorBox error={w.error} />
       {q.isPending && <p>Đang tải…</p>}
-      {q.data && (
+      {q.isSuccess && (
         <>
-          <Inspect data={q.data} />
+          <p>
+            ID tenant · <code>{q.data.id}</code> ·{" "}
+            {q.data.active ? "Hoạt động" : "Đã tắt"}
+          </p>
+          <details>
+            <summary>Thông tin kỹ thuật</summary>
+            <Inspect data={q.data} />
+          </details>
           <section>
             <h2>Cập nhật tenant</h2>
             <Form
+              submit="Lưu thay đổi"
               key={String(q.data.revocation_epoch) + q.data.name}
               pending={w.pending}
               onSubmit={(f) => {
@@ -54,7 +62,15 @@ export function Tenant() {
         </>
       )}
       {confirm && (
-        <Confirm onClose={() => setConfirm(null)} onConfirm={confirm} />
+        <Confirm
+          action="Tắt tenant"
+          onClose={() => setConfirm(null)}
+          onConfirm={confirm}
+        >
+          Tất cả API key của tenant <strong>{q.data?.name}</strong> sẽ mất quyền
+          truy cập, bao gồm cả phiên này. Bạn sẽ cần quản trị viên hệ thống hỗ
+          trợ để bật lại.
+        </Confirm>
       )}
     </>
   );

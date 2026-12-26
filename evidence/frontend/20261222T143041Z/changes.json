@@ -1,0 +1,62 @@
+[
+  {
+    "path": "README.md",
+    "change": "modified",
+    "sha256": "65C1F59EE725F61839DA5DADFF5D41DDDD7D7B3F1C440E021AD2C9ACE9602FED",
+    "previous_ui_run_sha256": null
+  },
+  {
+    "path": "web/src/features/policies/Policies.tsx",
+    "change": "modified",
+    "sha256": "4EBFBC8EB1FA45FED942B003B1DAD7A301762998C413A9A38E87DB8014763DF6",
+    "previous_ui_run_sha256": "4250C7067BA005B5672F5D238544ED8FAC321292E0C5D4D20EDBD642B58A7719"
+  },
+  {
+    "path": "web/src/features/catalog/Catalog.tsx",
+    "change": "modified",
+    "sha256": "625412D34A2418472866810BA278FE37B28B9243625EB658299D5F5C8807A6B6",
+    "previous_ui_run_sha256": "607EA892FFE3DDE6ADF69FD1B6DEF0C4E441F2BA1CAAED8242A68FC21BCB8FDE"
+  },
+  {
+    "path": "web/src/features/catalog/Relations.tsx",
+    "change": "added",
+    "sha256": "DD778A7A2E16ED98EF84BA6D770C5569A2E7519EFF1056ED6EC76CA5FA7C871A",
+    "previous_ui_run_sha256": null
+  },
+  {
+    "path": "web/src/features/catalog/ResourceField.tsx",
+    "change": "modified",
+    "sha256": "783E6FCCA5FB857C9BCE315223608CA4344EE2A351256904E48B92D7795225FB",
+    "previous_ui_run_sha256": "8FC45FCB226847A43686D38C15FB708CF9E53E9228EF75FEF3E5222C9A77C6EE"
+  },
+  {
+    "path": "web/src/features/api-keys/Keys.tsx",
+    "change": "modified",
+    "sha256": "4514CE2EE0578F487DA97BE93EEB7397C3C85958D573D2038D36B9DB802C3B00",
+    "previous_ui_run_sha256": "3C49E5BBC1456C4A6120AECCF3A9430443FE3D5183F0C06C12AFBE9291FEB23E"
+  },
+  {
+    "path": "web/src/features/api-keys/key-form.ts",
+    "change": "added",
+    "sha256": "05DF09E91D1751414B0BE1BF4B56437ED3323BC6AC61A0C29A9550818C7B180D",
+    "previous_ui_run_sha256": null
+  },
+  {
+    "path": "web/src/features/api-keys/key-form.test.ts",
+    "change": "added",
+    "sha256": "3C7DC3D58220C1962AC53C3F582AD565CB4A248926C425AA1600D642CF077AD2",
+    "previous_ui_run_sha256": null
+  },
+  {
+    "path": "web/src/styles/main.css",
+    "change": "modified",
+    "sha256": "4E1EF1DA545AE64BF77241F21318A83F05DEB71E4374E6AA3C9AA46648CA383C",
+    "previous_ui_run_sha256": "DA9DA75CDB789FAAEBEC271C248B5AD70BA0FE5EA20C03FC80B07D60ABD44E75"
+  },
+  {
+    "path": "web/e2e/console.spec.ts",
+    "change": "modified",
+    "sha256": "DDD2711205488912A044369A842F4D8E474876C210E21899E78E4F96134736FD",
+    "previous_ui_run_sha256": "D95AF7A86F8D2407277A3BB51869418402EC08FF9F72A993995B48FB04F1DA7C"
+  }
+]

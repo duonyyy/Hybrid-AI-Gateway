@@ -1,0 +1,104 @@
+[
+  {
+    "path": "README.md",
+    "change": "modified",
+    "sha256": "04742C5FF4823FEFBF2AB08C5B8B51B22E04DCCECFF982DA63320B62B6BC477F",
+    "baseline_sha256": "65C1F59EE725F61839DA5DADFF5D41DDDD7D7B3F1C440E021AD2C9ACE9602FED"
+  },
+  {
+    "path": "web/src/features/projects/Projects.tsx",
+    "change": "modified",
+    "sha256": "327F2ED27BE41CA7EAEB34E62C26597036B4724A4CF8742E4A288AF93988C19B",
+    "baseline_sha256": "A07E5E0A99429075C85EDDA7DEF50EA73654A9C10A27BEFEB745E0B4F0898D89"
+  },
+  {
+    "path": "web/src/features/catalog/Catalog.tsx",
+    "change": "modified",
+    "sha256": "9089D5136814F8E430137BF597A4D07379F7DFA718AF930FA31216BEB282B79C",
+    "baseline_sha256": "625412D34A2418472866810BA278FE37B28B9243625EB658299D5F5C8807A6B6"
+  },
+  {
+    "path": "web/src/features/catalog/Relations.tsx",
+    "change": "modified",
+    "sha256": "8148BC8061950C42D335045FE5A5DFDFBB3150BD062E7138BE90752F61EE8693",
+    "baseline_sha256": "DD778A7A2E16ED98EF84BA6D770C5569A2E7519EFF1056ED6EC76CA5FA7C871A"
+  },
+  {
+    "path": "web/src/features/policies/Policies.tsx",
+    "change": "modified",
+    "sha256": "6928526D2CA62CCFE62DC1761DDB34B54B56DA2B3271098CE09A8AF4E9E9BFBD",
+    "baseline_sha256": "4EBFBC8EB1FA45FED942B003B1DAD7A301762998C413A9A38E87DB8014763DF6"
+  },
+  {
+    "path": "web/src/features/catalog/Capabilities.tsx",
+    "change": "modified",
+    "sha256": "EE3E8961800F1745D215FD5EACD6BD9ED94C3118FC41F063DC6A59D1869FB8FA",
+    "baseline_sha256": "D59B89B2E859C06F60C6C25BCE54D8F89814CC490BE050E3C0926AA0801676E7"
+  },
+  {
+    "path": "web/src/features/api-keys/Keys.tsx",
+    "change": "modified",
+    "sha256": "62C1970E9993ACB616A488F9965C705DA33AB37CEB2AA1CF1FF16E33F9379D66",
+    "baseline_sha256": "4514CE2EE0578F487DA97BE93EEB7397C3C85958D573D2038D36B9DB802C3B00"
+  },
+  {
+    "path": "web/src/features/overview/Overview.tsx",
+    "change": "modified",
+    "sha256": "E82A4434214212BD78443C0958A1F519091D28526FA9EF92085AEEE1D37965A7",
+    "baseline_sha256": "7BD332FC4E6CC69D80E05AEFFBF22D604D7F3E586BE02EBA18AC45FB3BEBFC8B"
+  },
+  {
+    "path": "web/src/styles/main.css",
+    "change": "modified",
+    "sha256": "4462E188EA254454BB0BD3A52A8530061BAA8B8F29272793B797E28AC1D935A9",
+    "baseline_sha256": "4E1EF1DA545AE64BF77241F21318A83F05DEB71E4374E6AA3C9AA46648CA383C"
+  },
+  {
+    "path": "web/e2e/console.spec.ts",
+    "change": "modified",
+    "sha256": "823C60FC99E3F9AF455258127B309FAB4628CD535C19343CBE32E6E60371D322",
+    "baseline_sha256": "DDD2711205488912A044369A842F4D8E474876C210E21899E78E4F96134736FD"
+  },
+  {
+    "path": "web/e2e/failures.spec.ts",
+    "change": "modified",
+    "sha256": "E1F4EFC6994470C6289F4F8C5E3543B148C37F4406E5B29515BC2B2C364E0F39",
+    "baseline_sha256": "A927F0A92D39C2DB1326F336728A0400D95670B0E82BADE9C70537378CDD5B66"
+  },
+  {
+    "path": "web/src/components/PageControls.tsx",
+    "change": "added",
+    "sha256": "F184952EC6B97D933DF1EE6FE5FE43EE03B306596E4E266384D4C2093CFB2E5E",
+    "baseline_sha256": null
+  },
+  {
+    "path": "web/src/features/projects/ProjectDetails.tsx",
+    "change": "added",
+    "sha256": "54B410BB2D39DD4D54FA92C47CED117B66CE0279C38133108A9B6414A9E84674",
+    "baseline_sha256": null
+  },
+  {
+    "path": "web/src/features/catalog/ModelWorkspace.tsx",
+    "change": "added",
+    "sha256": "4BCFCDCF9DFF74758C24CDB7D6CB5F08DF64FC144850E0B3F6580CDBD9B03C28",
+    "baseline_sha256": null
+  },
+  {
+    "path": "web/src/features/policies/PolicySummary.tsx",
+    "change": "added",
+    "sha256": "C8407B7B2873CCBC3FEA8C8EBCE50F6E525902DE4839CDBCB84232B809FBCB4B",
+    "baseline_sha256": null
+  },
+  {
+    "path": "web/src/features/policies/PolicySummary.test.tsx",
+    "change": "added",
+    "sha256": "DD22C6DC1C427C63939DEFFF99F265FB0919D162736B9035E97E7A55B7DCA3C8",
+    "baseline_sha256": null
+  },
+  {
+    "path": "web/src/features/overview/SetupStatus.tsx",
+    "change": "added",
+    "sha256": "5DDBF4BB9BD0E021D11AFDE108A137348CB8FDC2941B63AA20935971A66CB74B",
+    "baseline_sha256": null
+  }
+]

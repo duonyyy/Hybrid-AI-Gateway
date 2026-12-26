@@ -13,11 +13,11 @@ export function Connection({ onConnect }: { onConnect: (s: Session) => void }) {
   );
   return (
     <main className="connect">
-      <div className="brand">G / HYBRID GATEWAY</div>
-      <h1>Console quản trị</h1>
+      <div className="brand">HYBRID AI GATEWAY</div>
+      <h1>Kết nối với gateway</h1>
       <p>
-        Kết nối tenant bằng API key đã bootstrap. Key chỉ giữ trong tab; tải lại
-        trang cần nhập lại.
+        Nhập API key quản trị có quyền <code>identity:read</code> để mở tenant
+        tương ứng. Bạn cần nhập lại khi tải lại trang hoặc ngắt kết nối.
       </p>
       <form
         onSubmit={async (e) => {
@@ -26,7 +26,9 @@ export function Connection({ onConnect }: { onConnect: (s: Session) => void }) {
           setPending(true);
           setError(null);
           const form = e.currentTarget;
-          const s = new Session(String(new FormData(form).get("key") ?? ""));
+          const s = new Session(
+            String(new FormData(form).get("key") ?? "").trim(),
+          );
           form.reset();
           inflight.current = s;
           try {
@@ -38,6 +40,7 @@ export function Connection({ onConnect }: { onConnect: (s: Session) => void }) {
           } catch (e) {
             s.close();
             setError(e);
+            form.querySelector("input")?.focus();
           } finally {
             setPending(false);
           }
@@ -49,14 +52,15 @@ export function Connection({ onConnect }: { onConnect: (s: Session) => void }) {
             name="key"
             autoComplete="off"
             required
-            disabled={pending}
+            readOnly={pending}
+            spellCheck={false}
           />
         </Field>
         <button disabled={pending}>
           {pending ? "Đang kết nối…" : "Kết nối"}
         </button>
       </form>
-      <ErrorBox error={error} />
+      <ErrorBox connecting error={error} />
     </main>
   );
 }

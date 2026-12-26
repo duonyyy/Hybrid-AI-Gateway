@@ -1,0 +1,21 @@
+{
+  "extracted_to": "C:\\Users\\Admin\\Downloads\\hybrid-ai-gateway\\evidence\\local\\skills/product-ui-language",
+  "archive": "C:/Users/Admin/Desktop/advanced-rag-langchain/artifacts/skills/product-ui-language.zip",
+  "entries": [
+    {
+      "matches_installed": true,
+      "file": "SKILL.md",
+      "sha256": "12F3C9271B5E3A764ABD29F820D8D611918341CDAEE5909F78531898FE7A1286"
+    },
+    {
+      "matches_installed": true,
+      "file": "references/examples.md",
+      "sha256": "7C3FD88918DB4A92505D28B31626F25B98D0F43D0DC5C4ABEA4A810682567A5E"
+    },
+    {
+      "matches_installed": true,
+      "file": "agents/openai.yaml",
+      "sha256": "C4645055381446D9A14626F18D67D24150F34DEEA95F250C55DAF3406EB3131A"
+    }
+  ]
+}

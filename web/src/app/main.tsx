@@ -57,7 +57,7 @@ function Shell({ disconnect }: { disconnect: () => void }) {
         Đến nội dung
       </a>
       <aside>
-        <div className="brand">G / GATEWAY</div>
+        <div className="brand">Hybrid AI Gateway</div>
         <p className="sidebar-label">QUẢN TRỊ</p>
         <nav aria-label="Điều hướng chính">
           {nav.map(([path, label]) => (
@@ -66,7 +66,7 @@ function Shell({ disconnect }: { disconnect: () => void }) {
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-foot">Console nội bộ · Local</div>
+        <div className="sidebar-foot">Quản trị cục bộ</div>
       </aside>
       <div className="workspace">
         <header>
@@ -75,11 +75,18 @@ function Shell({ disconnect }: { disconnect: () => void }) {
               className="dot"
               style={q.error ? { background: "#ad3024" } : undefined}
             />{" "}
-            {q.data?.name || "Đang đọc tenant…"}
+            {q.data?.name ||
+              (q.error ? "Không tải được tenant" : "Đang tải tenant…")}
             <small>{q.data?.id}</small>
           </div>
           <div className="actions">
-            <span>{q.error ? "Cần kiểm tra kết nối" : "Kết nối local"}</span>
+            <span>
+              {q.error
+                ? "Không xác minh được kết nối"
+                : q.isPending
+                  ? "Đang kiểm tra…"
+                  : "Đã kết nối cục bộ"}
+            </span>
             <button onClick={disconnect}>Ngắt kết nối</button>
           </div>
         </header>
